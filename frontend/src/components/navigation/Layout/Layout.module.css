@@ -1,0 +1,25 @@
+.content {
+  box-sizing: border-box;
+  min-height: 100vh;
+  margin-top: 3rem;
+  padding-top: 3rem;
+  transition: width 180ms ease, margin-left 180ms ease;
+}
+
+.withMenu {
+  width: calc(100% - var(--navigation-menu-width, 280px));
+  margin-left: var(--navigation-menu-width, 280px);
+}
+
+.withoutMenu {
+  width: 100%;
+  margin-left: 0;
+}
+
+@media (max-width: 768px) {
+  .withMenu,
+  .withoutMenu {
+    width: 100%;
+    margin-left: 0;
+  }
+}

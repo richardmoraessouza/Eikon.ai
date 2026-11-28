@@ -40,6 +40,7 @@ const DiscoveryCards = ({
   const router = useRouter();
   const { carouselRef, hasDragged, dragProps } = useDragScroll();
   const loadMoreRequestedRef = useRef(false);
+  const fetchedCreatorIdsRef = useRef(new Set<number>());
   const [creatorNames, setCreatorNames] = useState<Record<number, string>>({});
   const [creatorUsernames, setCreatorUsernames] = useState<Record<number, string | null>>({});
   const [scrollFade, setScrollFade] = useState({ left: false, right: false });
@@ -57,7 +58,10 @@ const DiscoveryCards = ({
     async function loadCreatorNames() {
       const idsToFetch = Array.from(
         new Set(characters.map(({ usuario_id }) => usuario_id).filter((id): id is number => !!id))
-      ).filter((id) => !(id in creatorNames));
+      ).filter((id) => !fetchedCreatorIdsRef.current.has(id));
+
+      if (idsToFetch.length === 0) return;
+      idsToFetch.forEach((id) => fetchedCreatorIdsRef.current.add(id));
 
       const results = await Promise.all(
         idsToFetch.map(async (id) => {
@@ -85,7 +89,7 @@ const DiscoveryCards = ({
     return () => {
       cancelled = true;
     };
-  }, [characters, creatorNames]);
+  }, [characters]);
 
   const updateScrollFade = (target: HTMLDivElement) => {
     setScrollFade({

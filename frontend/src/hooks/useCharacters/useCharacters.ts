@@ -8,7 +8,8 @@ import {
   fetchTagsService,
   fetchCharactersByCategoryService,
   recentCharactersService,
-  updateCharacterVisibilityService
+  updateCharacterVisibilityService,
+  deleteCharacterService
 } from "../../services/characters/characters";
 import { useCallback } from "react";
 import { useCharacterSearch } from "./useCharacterSearch";
@@ -115,6 +116,10 @@ export function useCharacters() {
     []
   );
 
+  const deleteCharacter = useCallback(async (publicId: string, token?: string | null) => {
+    return await deleteCharacterService(publicId, token);
+  }, []);
+
   return {
     searchCharacterById,
     incrementChatViews,
@@ -124,6 +129,7 @@ export function useCharacters() {
     loadCharactersByCategory,
     recentCharacters,
     updateVisibility,
+    deleteCharacter,
     searchResults,
     searchLoading,
     searchError,

@@ -8,6 +8,7 @@ html, body {
 
 html {
   overflow-x: hidden; /* Mantém aqui */
+  --navigation-menu-width: 280px;
 }
 
 body {

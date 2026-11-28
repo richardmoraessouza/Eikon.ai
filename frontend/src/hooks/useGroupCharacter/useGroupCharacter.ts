@@ -10,6 +10,7 @@ import {
     getGroupCharacterService,
     getGroupChatMessagesService,
     postGroupCharacterService,
+    updateGroupCharacterService,
     sendGroupChatMessageService,
 } from "@/services/groupCharacter/groupCharacterService";
 
@@ -26,6 +27,13 @@ export function useGroupCharacter() {
     const postGroupCharacter = useCallback(
         async (group: CreateGroupPayload): Promise<CreateGroupResponse> => {
             return await postGroupCharacterService(group);
+        },
+        []
+    );
+
+    const updateGroupCharacter = useCallback(
+        async (groupId: string | number, group: CreateGroupPayload): Promise<GroupChat> => {
+            return await updateGroupCharacterService(groupId, group);
         },
         []
     );
@@ -53,5 +61,12 @@ export function useGroupCharacter() {
         []
     );
 
-    return { getGroupCharacter, getGroupChatMessages, postGroupCharacter, sendGroupChatMessage, getGroupChat };
+    return {
+        getGroupCharacter,
+        getGroupChatMessages,
+        postGroupCharacter,
+        updateGroupCharacter,
+        sendGroupChatMessage,
+        getGroupChat,
+    };
 }

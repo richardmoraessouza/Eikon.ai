@@ -220,6 +220,7 @@
   inset: 0;
   border: 0;
   cursor: default;
+  pointer-events: none;
 }
 
 .profilePanel {
@@ -272,6 +273,8 @@
 }
 
 .panelContent {
+  min-height: 0;
+  flex: 1;
   overflow-y: auto;
   padding-bottom: 24px;
 }
@@ -507,6 +510,23 @@
   to { transform: translateX(0); opacity: 1; }
 }
 
+@media (max-width: 768px) {
+  .page.profileOpen {
+    z-index: 10000;
+  }
+
+  .profilePanel {
+    z-index: 10000;
+    width: 100vw;
+    max-width: none;
+    height: 100dvh;
+  }
+
+  .content.profileOpen {
+    margin-right: 0;
+  }
+}
+
 @media (min-width: 800px) {
   .content.menuOpen {
     margin-left: 280px;
@@ -531,10 +551,6 @@
     padding: 22px 16px;
   }
 
-  .profilePanel {
-    width: 100%;
-    border-left: 0;
-  }
 }
 
 @media (prefers-reduced-motion: reduce) {

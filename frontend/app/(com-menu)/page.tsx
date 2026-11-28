@@ -1,7 +1,7 @@
 'use client';
 
-import Explorar from "@/components/navigation/explorar/Explorar";
+import Explore from "@/components/navigation/explore/Explore";
 
-export default function Terms() {
-  return <Explorar />;
+export default function ExplorePage() {
+  return <Explore />;
 }

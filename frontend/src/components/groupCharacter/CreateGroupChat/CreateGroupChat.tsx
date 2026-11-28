@@ -12,7 +12,7 @@ import type { CreateGroupPayload } from '@/types/groupCharacter/groupCharacter';
 import ExistingCharacterPicker from '../ExistingCharacterPicker/ExistingCharacterPicker';
 import PremiumModal from '@/components/navigation/PaymentModal/PaymentModal';
 import styles from './CreateGroupChat.module.css';
-import { useRouter } from 'next/navigation';
+import { useRouter, useSearchParams } from 'next/navigation';
 
 const MAX_CHARACTERS = 3;
 
@@ -36,6 +36,7 @@ type GroupCharacter = {
     rules: string;
     sourceCharacterPublicId?: string;
     profileImage?: string;
+    profileImageIsGroupCopy?: boolean;
 };
 
 type GroupCharacterField = 'name' | 'description' | 'bio' | 'personality' | 'backstory' | 'rules';
@@ -50,7 +51,7 @@ const createEmptyCharacter = (id: number): GroupCharacter => ({
     rules: '',
 });
 
-function CreateGroup() {
+function CreateGroupForm({ editGroupId }: { editGroupId: string | null }) {
     // Group metadata, image preview, and form submission feedback.
     const [groupName, setGroupName] = useState('');
     const [groupDescription, setGroupDescription] = useState('');
@@ -62,6 +63,9 @@ function CreateGroup() {
     const [isSubmitting, setIsSubmitting] = useState(false);
     const [submitError, setSubmitError] = useState('');
     const [submitSuccess, setSubmitSuccess] = useState('');
+    const [loadedGroupId, setLoadedGroupId] = useState<string | null>(null);
+    const [groupImageUrl, setGroupImageUrl] = useState<string | undefined>();
+    const [groupTags, setGroupTags] = useState<string[]>([]);
     const router = useRouter();
 
     const [previewFoto, setPreviewFoto] = useState<string | null>(null);
@@ -70,8 +74,8 @@ function CreateGroup() {
     ]);
     const [expandedCharacterId, setExpandedCharacterId] = useState<number | null>(1);
     const nextCharacterId = useRef(2);
-    const { usuarioId } = useAuth();
-    const { postGroupCharacter } = useGroupCharacter();
+    const { usuarioId, loading: authLoading } = useAuth();
+    const { postGroupCharacter, getGroupCharacter, updateGroupCharacter } = useGroupCharacter();
     const { characters: existingCharacters, loading: loadingExistingCharacters } = useProfileCharacters(
         'meus-personagens',
         usuarioId
@@ -85,6 +89,52 @@ function CreateGroup() {
             }
         };
     }, [previewFoto]);
+
+    useEffect(() => {
+        if (!editGroupId || authLoading || !usuarioId) return;
+
+        let isCurrentRequest = true;
+        getGroupCharacter(editGroupId)
+            .then((group) => {
+                if (!isCurrentRequest) return;
+                if (Number(group.create_user) !== Number(usuarioId)) {
+                    setSubmitError('Você não tem permissão para editar este grupo.');
+                    return;
+                }
+
+                setGroupName(group.name_group);
+                setGroupDescription(group.describe_group ?? '');
+                setConversationStyle(group.style_group ?? 'Modo Direto');
+                setIsGroupPrivate(group.is_private);
+                setPreviewFoto(group.image_url ?? null);
+                setGroupImageUrl(group.image_url ?? undefined);
+                setGroupTags(group.tags_group ?? []);
+                const loadedCharacters = group.personagens.map((character, index) => ({
+                    id: index + 1,
+                    name: character.name,
+                    description: character.description ?? '',
+                    bio: character.bio ?? '',
+                    personality: character.personality ?? '',
+                    backstory: character.backstory ?? '',
+                    rules: character.rules ?? '',
+                    sourceCharacterPublicId: character.source_character_public_id,
+                    profileImage: character.profile_image ?? undefined,
+                    profileImageIsGroupCopy: true,
+                }));
+                setCharacters(loadedCharacters.length ? loadedCharacters : [createEmptyCharacter(1)]);
+                nextCharacterId.current = loadedCharacters.length + 1;
+                setExpandedCharacterId(loadedCharacters[0]?.id ?? 1);
+                setLoadedGroupId(editGroupId);
+            })
+            .catch((error: unknown) => {
+                if (!isCurrentRequest) return;
+                console.error('[CreateGroupChat] Erro ao carregar grupo para edição:', error);
+                setSubmitError(getCreateGroupErrorMessage(error));
+            });
+        return () => {
+            isCurrentRequest = false;
+        };
+    }, [authLoading, editGroupId, getGroupCharacter, usuarioId]);
 
     // Validate the selected file and create a local preview before uploading it.
     const handleFotoUpload = (event: ChangeEvent<HTMLInputElement>) => {
@@ -147,6 +197,7 @@ function CreateGroup() {
                 rules: existingCharacter.regras?.trim() || '',
                 sourceCharacterPublicId: existingCharacter.public_id,
                 profileImage: existingCharacter.fotoia,
+                profileImageIsGroupCopy: false,
             },
         ]);
         setExpandedCharacterId(id);
@@ -177,14 +228,18 @@ function CreateGroup() {
         setIsExistingCharacterPickerOpen(true);
     };
 
-    // Validate the form, upload the optional group image, and create the group through the API.
+    // Validate the form, upload optional media, and create or update the group through the API.
     const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
         event.preventDefault();
         setSubmitError('');
         setSubmitSuccess('');
 
         if (!usuarioId) {
-            setSubmitError('Entre na sua conta para criar um grupo.');
+            setSubmitError(editGroupId ? 'Entre na sua conta para editar um grupo.' : 'Entre na sua conta para criar um grupo.');
+            return;
+        }
+        if (editGroupId && !groupLoaded) {
+            setSubmitError('Não foi possível carregar o grupo para edição.');
             return;
         }
 
@@ -212,7 +267,9 @@ function CreateGroup() {
                     backstory: character.backstory.trim() || undefined,
                     rules: character.rules.trim() || undefined,
                     profile_image: character.sourceCharacterPublicId && character.profileImage
-                        ? (await copyMidiaToGroup(character.profileImage)).publicUrl
+                        ? character.profileImageIsGroupCopy
+                            ? character.profileImage
+                            : (await copyMidiaToGroup(character.profileImage)).publicUrl
                         : character.profileImage?.trim() || undefined,
                     source_character_public_id: character.sourceCharacterPublicId,
                 }))),
@@ -223,14 +280,22 @@ function CreateGroup() {
                 style_group: conversationStyle,
                 is_private: isGroupPrivate,
                 create_user: usuarioId,
+                tags_group: groupTags,
                 personagens: groupCharacters,
             };
-            const createdGroup = await postGroupCharacter({
+            const groupPayload: CreateGroupPayload = {
                 ...payload,
-                image_url: uploadedImage?.publicUrl,
-            });
-            setSubmitSuccess(`O grupo "${createdGroup.name_group}" foi criado com sucesso.`);
-            router.push(`/group/${createdGroup.id}`);
+                image_url: uploadedImage?.publicUrl ?? groupImageUrl,
+            };
+            const savedGroup = editGroupId
+                ? await updateGroupCharacter(editGroupId, groupPayload)
+                : await postGroupCharacter(groupPayload);
+            setSubmitSuccess(
+                editGroupId
+                    ? `O grupo "${savedGroup.name_group}" foi atualizado com sucesso.`
+                    : `O grupo "${savedGroup.name_group}" foi criado com sucesso.`
+            );
+            router.push(`/group/${savedGroup.id}`);
         } catch (error) {
             console.error('[CreateGroupChat] Erro ao criar grupo:', error);
             setSubmitError(getCreateGroupErrorMessage(error));
@@ -238,6 +303,17 @@ function CreateGroup() {
             setIsSubmitting(false);
         }
     };
+
+    const groupLoaded = Boolean(editGroupId && loadedGroupId === editGroupId);
+    const loadingGroup = Boolean(editGroupId && !groupLoaded && !submitError && !authLoading && usuarioId);
+
+    if (editGroupId && !authLoading && !usuarioId) {
+        return <main className={styles.criacaoGrupo} role="alert">Entre na sua conta para editar um grupo.</main>;
+    }
+
+    if (loadingGroup) {
+        return <main className={styles.criacaoGrupo} role="status">Carregando grupo...</main>;
+    }
 
     // The form is divided into group details, editable character cards, and submit actions.
     return (
@@ -266,7 +342,7 @@ function CreateGroup() {
                             <FiEdit2 size={16} />
                         </button>
                     </div>
-                    <h1>Criar Grupo</h1>
+                    <h1>{editGroupId ? 'Editar Grupo' : 'Criar Grupo'}</h1>
                 </header>
                 <form className={styles.form} onSubmit={handleSubmit}>
                     <div className={styles.formGroup}>
@@ -469,8 +545,8 @@ function CreateGroup() {
                                 Adicionar existente
                             </button>
                         </div>
-                        <button type="submit" className={styles.submitButton} disabled={isSubmitting}>
-                            {isSubmitting ? 'Criando...' : 'Criar Grupo'}
+                        <button type="submit" className={styles.submitButton} disabled={isSubmitting || (Boolean(editGroupId) && !groupLoaded)}>
+                            {isSubmitting ? 'Salvando...' : editGroupId ? 'Salvar alterações' : 'Criar Grupo'}
                         </button>
                     </div>
                 </form>
@@ -491,6 +567,13 @@ function CreateGroup() {
             )}
         </main>
     )
+}
+
+function CreateGroup() {
+    const searchParams = useSearchParams();
+    const editGroupId = searchParams.get('edit');
+
+    return <CreateGroupForm key={editGroupId ?? 'create'} editGroupId={editGroupId} />;
 }
 
 export default CreateGroup

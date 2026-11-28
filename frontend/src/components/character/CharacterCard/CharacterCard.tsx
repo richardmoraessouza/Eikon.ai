@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import Image from "next/image";
-import { FiMessageSquare, FiEdit2, FiUsers, FiMoreVertical, FiGlobe, FiLock } from "react-icons/fi";
+import { FiMessageSquare, FiEdit2, FiUsers, FiMoreVertical, FiGlobe, FiLock, FiTrash2 } from "react-icons/fi";
 import { useAuth } from "@/contexts/AuthContext/AuthContext";
 import { useProfileCharacters, type ProfileCharacter } from "@/hooks/useCharacters/useProfileCharacters";
 import { useCharacters } from "@/hooks/useCharacters/useCharacters";
@@ -59,21 +59,16 @@ function CharacterCard({ type, abaAtiva, usuarioId: externalUsuarioId, hideFavor
       (type === "recentes" && Boolean(resolvedHideRecent))
     );
 
-  const { characters, loading } = useProfileCharacters(
+  const { characters, loading, removeCharacter: removeProfileCharacter } = useProfileCharacters(
     type,
     usuarioIdFinal,
     abaAtiva
   );
 
-  // Instanciando o hook geral para obter a função updateVisibility
-  const { updateVisibility } = useCharacters();
-
-  if (isHidden) {
-    return null;
-  }
-
+  const { updateVisibility, deleteCharacter } = useCharacters();
   const [openMenuId, setOpenMenuId] = useState<string | null>(null);
   const [publicoOverride, setPublicoOverride] = useState<Record<number, boolean>>({});
+  const [actionError, setActionError] = useState("");
   const menuRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -88,6 +83,10 @@ function CharacterCard({ type, abaAtiva, usuarioId: externalUsuarioId, hideFavor
     document.addEventListener("mousedown", handleClickOutside);
     return () => document.removeEventListener("mousedown", handleClickOutside);
   }, [openMenuId]);
+
+  if (isHidden) {
+    return null;
+  }
 
   const requireAuth = () => {
     if (authLoading) {
@@ -130,6 +129,7 @@ function CharacterCard({ type, abaAtiva, usuarioId: externalUsuarioId, hideFavor
   const handleTogglePublico = async (p: CharacterComVisibilidade) => {
     if (!requireAuth()) return;
 
+    setActionError("");
     const atual = isPublicoPersonagem(p);
     const novoValor = !atual;
 
@@ -139,10 +139,38 @@ function CharacterCard({ type, abaAtiva, usuarioId: externalUsuarioId, hideFavor
     try {
       // Usando a função correta do hook passando public_id, boolean e token
       await updateVisibility(p.public_id, novoValor, token);
-    } catch (err: any) {
+    } catch (err: unknown) {
       // Reverte o estado caso dê erro
       setPublicoOverride(prev => ({ ...prev, [p.id]: atual }));
-      if (err?.response?.status === 401) router.replace("/login");
+      if (
+        typeof err === "object" &&
+        err !== null &&
+        "response" in err &&
+        typeof err.response === "object" &&
+        err.response !== null &&
+        "status" in err.response &&
+        err.response.status === 401
+      ) router.replace("/login");
+      setActionError("Não foi possível alterar a privacidade do personagem. Tente novamente.");
+    }
+  };
+
+  const handleDelete = async (p: CharacterComVisibilidade) => {
+    if (!requireAuth()) return;
+    if (!window.confirm(`Tem certeza que deseja excluir "${p.nome}"? Essa ação não pode ser desfeita.`)) return;
+    if (!p.public_id) {
+      setActionError("Não foi possível identificar o personagem para exclusão.");
+      return;
+    }
+
+    setActionError("");
+    try {
+      await deleteCharacter(p.public_id, token);
+      removeProfileCharacter(p.public_id);
+      setOpenMenuId(null);
+    } catch (error) {
+      console.error("Falha ao excluir personagem:", error);
+      setActionError("Não foi possível excluir o personagem. Tente novamente.");
     }
   };
 
@@ -179,6 +207,7 @@ function CharacterCard({ type, abaAtiva, usuarioId: externalUsuarioId, hideFavor
 
   return (
     <article className={styles.cardsPersonagens}>
+      {actionError && <p className={styles.actionError} role="alert">{actionError}</p>}
       {characters.map((p: CharacterComVisibilidade, idx: number) => {
         const interactions = p.visualizacoes ?? 0;
         const menuKey = p.public_id ?? String(p.id ?? `char-${idx}`);
@@ -270,6 +299,18 @@ function CharacterCard({ type, abaAtiva, usuarioId: externalUsuarioId, hideFavor
                       >
                         {publico ? <FiLock size={14} /> : <FiGlobe size={14} />}
                         {publico ? "Tornar privado" : "Tornar público"}
+                      </button>
+                      <button
+                        type="button"
+                        className={`${styles.menuItem} ${styles.menuItemActive}`}
+                        role="menuitem"
+                        onClick={(e) => {
+                          e.stopPropagation();
+                          handleDelete(p);
+                        }}
+                      >
+                        <FiTrash2 size={14} />
+                        Excluir
                       </button>
                     </div>
                   )}

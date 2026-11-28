@@ -194,3 +194,18 @@ export async function updateCharacterVisibilityService(
         throw error;
     }
 }
+
+export async function deleteCharacterService(
+    publicId: string,
+    token?: string | null
+): Promise<void> {
+    try {
+        await axios.delete(
+            `${API_URL}/character/delete-character/${encodeURIComponent(publicId)}`,
+            token ? { headers: { Authorization: `Bearer ${token}` } } : {}
+        );
+    } catch (error) {
+        console.error(`[deleteCharacterService] Erro ao excluir personagem ${publicId}:`, error);
+        throw error;
+    }
+}

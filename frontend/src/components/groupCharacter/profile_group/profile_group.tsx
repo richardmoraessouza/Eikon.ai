@@ -8,6 +8,7 @@ import { ChatMessage } from '@/components/chats/ChatMessage/ChatMessage';
 import { ChatMessageSkeleton } from '@/components/chats/ChatMessage/ChatMessageSkeleton/ChatMessageSkeleton';
 import { useGroupCharacter } from '@/hooks/useGroupCharacter/useGroupCharacter';
 import { getGroupChatMessagesService, sendGroupChatMessageService, } from '@/services/groupCharacter/groupCharacterService';
+import { searchCharacterById } from '@/services/characters/characters';
 import { getMiniProfileService } from '@/services/users/userService';
 import { useMenu } from '@/contexts/MenuContext/MenuContext';
 import { useAuth } from '@/contexts/AuthContext/AuthContext';
@@ -42,6 +43,7 @@ function ProfileGroupContent({ groupId }: ProfileGroupProps) {
     const { menuOpen } = useMenu();
     const { usuario: authenticatedUserName, usuarioId, username, fotoPerfil } = useAuth();
     const [group, setGroup] = useState<GroupChat | null>(null);
+    const [sourceCharacterPhotos, setSourceCharacterPhotos] = useState<Record<string, string>>({});
     const [isLoading, setIsLoading] = useState(true);
     const [loadError, setLoadError] = useState('');
     const [selectedCharacter, setSelectedCharacter] = useState<GroupCharacter | null>(null);
@@ -60,6 +62,7 @@ function ProfileGroupContent({ groupId }: ProfileGroupProps) {
     const [isDescriptionOverflowing, setIsDescriptionOverflowing] = useState(false);
     const messageListRef = useRef<HTMLElement | null>(null);
     const descriptionRef = useRef<HTMLParagraphElement | null>(null);
+    const requestedSourcePhotosRef = useRef(new Set<string>());
 
     // Adapt group-message records to the shared message component's data shape.
     const toChatMessage = useCallback((entry: GroupChatMessage): ChatMessageType => ({
@@ -92,6 +95,46 @@ function ProfileGroupContent({ groupId }: ProfileGroupProps) {
             isCurrent = false;
         };
     }, [getGroupCharacter, groupId]);
+
+    useEffect(() => {
+        let isCurrent = true;
+        const charactersWithoutPhoto = (group?.personagens ?? []).filter((character) => {
+            const sourceId = character.source_character_public_id;
+            if (!sourceId || character.profile_image?.trim()) return false;
+            if (requestedSourcePhotosRef.current.has(sourceId)) return false;
+            requestedSourcePhotosRef.current.add(sourceId);
+            return true;
+        });
+
+        if (charactersWithoutPhoto.length === 0) return;
+
+        void Promise.all(
+            charactersWithoutPhoto.map(async (character) => {
+                const sourceId = character.source_character_public_id!;
+                try {
+                    const sourceCharacter = await searchCharacterById(sourceId);
+                    return { sourceId, photo: sourceCharacter.fotoia };
+                } catch (error) {
+                    console.error(`[ProfileGroup] Erro ao carregar a foto do personagem ${sourceId}:`, error);
+                    return { sourceId, photo: undefined };
+                }
+            })
+        ).then((results) => {
+            if (!isCurrent) return;
+            setSourceCharacterPhotos((current) => ({
+                ...current,
+                ...Object.fromEntries(
+                    results
+                        .filter((result): result is { sourceId: string; photo: string } => Boolean(result.photo))
+                        .map(({ sourceId, photo }) => [sourceId, photo])
+                ),
+            }));
+        });
+
+        return () => {
+            isCurrent = false;
+        };
+    }, [group?.personagens]);
 
     useEffect(() => {
         if (!group?.create_user || group.create_user === usuarioId) return;
@@ -147,19 +190,12 @@ function ProfileGroupContent({ groupId }: ProfileGroupProps) {
         });
     }, [messages.length, isLoadingMessages]);
 
-    // Close the information panel with Escape, matching standard dialog behavior.
+    // Escape returns from a member profile without closing the group information panel.
     useEffect(() => {
         if (!isProfileOpen) return;
 
         const handleKeyDown = (event: KeyboardEvent) => {
-            if (event.key === 'Escape') {
-                if (selectedCharacter) {
-                    setSelectedCharacter(null);
-                } else {
-                    setIsDescriptionExpanded(false);
-                    setIsProfileOpen(false);
-                }
-            }
+            if (event.key === 'Escape' && selectedCharacter) setSelectedCharacter(null);
         };
 
         window.addEventListener('keydown', handleKeyDown);
@@ -227,10 +263,17 @@ function ProfileGroupContent({ groupId }: ProfileGroupProps) {
     const groupCreatorPhoto = isCurrentUserCreator
         ? fotoPerfil || loadedGroupCreator?.photo
         : loadedGroupCreator?.photo;
+    const getCharacterPhoto = (character: GroupCharacter | undefined) =>
+        character?.profile_image?.trim() ||
+        sourceCharacterPhotos[character?.source_character_public_id ?? ''] ||
+        '/image/semPerfil.jpg';
 
     // Render the group header, conversation area, shared message input, and group details panel.
     return (
-        <div className={styles.page} data-chat-type="group">
+        <div
+            className={`${styles.page} ${isProfileOpen ? styles.profileOpen : ''}`}
+            data-chat-type="group"
+        >
             <header className={`${styles.topBar} ${menuOpen ? styles.menuOpen : ''}`}>
                 <button
                     type="button"
@@ -313,18 +356,25 @@ function ProfileGroupContent({ groupId }: ProfileGroupProps) {
                                     </button>
                                 </div>
                             ) : (
-                                messages.map((msg) => (
-                                    <ChatMessage
-                                        key={msg.id}
-                                        msg={msg}
-                                        characterName={group.name_group}
-                                        characterPhoto={group.image_url || undefined}
-                                        onReply={() => undefined}
-                                        onDelete={() => undefined}
-                                        onPin={() => undefined}
-                                        enableActions={false}
-                                    />
-                                ))
+                                messages.map((msg) => {
+                                    const messageCharacter = group.personagens.find(
+                                        (character) =>
+                                            character.name.trim().toLocaleLowerCase() ===
+                                            msg.authorName?.trim().toLocaleLowerCase()
+                                    );
+                                    return (
+                                        <ChatMessage
+                                            key={msg.id}
+                                            msg={msg}
+                                            characterName={messageCharacter?.name || group.name_group}
+                                            characterPhoto={getCharacterPhoto(messageCharacter)}
+                                            onReply={() => undefined}
+                                            onDelete={() => undefined}
+                                            onPin={() => undefined}
+                                            enableActions={false}
+                                        />
+                                    );
+                                })
                             )}
                         </section>
 
@@ -352,17 +402,7 @@ function ProfileGroupContent({ groupId }: ProfileGroupProps) {
 
             {isProfileOpen && group && (
                 <>
-                    {/* The backdrop closes the side panel when the user clicks outside it. */}
-                    <button
-                        type="button"
-                        className={styles.backdrop}
-                        onClick={() => {
-                            setIsDescriptionExpanded(false);
-                            setSelectedCharacter(null);
-                            setIsProfileOpen(false);
-                        }}
-                        aria-label="Fechar dados do grupo"
-                    />
+                    <div className={styles.backdrop} aria-hidden="true" />
                     <aside
                         className={styles.profilePanel}
                         aria-label={selectedCharacter ? `Perfil de ${selectedCharacter.name}` : 'Dados do grupo'}
@@ -414,7 +454,7 @@ function ProfileGroupContent({ groupId }: ProfileGroupProps) {
                                     <section className={styles.groupSummary}>
                                         <Image
                                             className={styles.profileAvatar}
-                                            src={selectedCharacter.profile_image || '/image/semPerfil.jpg'}
+                                            src={getCharacterPhoto(selectedCharacter)}
                                             alt={`Foto de ${selectedCharacter.name}`}
                                             width={112}
                                             height={112}
@@ -515,7 +555,7 @@ function ProfileGroupContent({ groupId }: ProfileGroupProps) {
                                                     >
                                                         <Image
                                                             className={styles.characterAvatarImage}
-                                                            src={character.profile_image || '/image/semPerfil.jpg'}
+                                                            src={getCharacterPhoto(character)}
                                                             alt=""
                                                             width={42}
                                                             height={42}

@@ -86,8 +86,8 @@ export function useProfileCharacters(
     return () => window.removeEventListener("storage", handleStorageChange);
   }, [type, usuarioId, load]);
 
-  const removeCharacter = useCallback((characterId: number) => {
-    setCharacters(prev => prev.filter(c => c.id !== characterId));
+  const removeCharacter = useCallback((characterId: number | string) => {
+    setCharacters(prev => prev.filter(c => c.id !== characterId && c.public_id !== characterId));
   }, []);
 
   return { characters, loading, load, removeCharacter };

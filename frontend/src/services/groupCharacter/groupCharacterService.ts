@@ -22,6 +22,44 @@ export const postGroupCharacterService = async (
     }
 }
 
+export const updateGroupCharacterService = async (
+    groupId: string | number,
+    group: CreateGroupPayload
+): Promise<GroupChat> => {
+    try {
+        const response = await axios.put<GroupChat>(`${API_URL}/group-chat/${groupId}`, group);
+        return response.data;
+    } catch (error) {
+        console.error('Error updating group character:', error);
+        throw error;
+    }
+};
+
+export const updateGroupCharacterVisibilityService = async (
+    groupId: string | number,
+    isPrivate: boolean
+): Promise<{ id: number; name_group: string; is_private: boolean }> => {
+    try {
+        const response = await axios.patch(
+            `${API_URL}/group-chat/${groupId}/visibility`,
+            { is_private: isPrivate }
+        );
+        return response.data;
+    } catch (error) {
+        console.error('Error updating group visibility:', error);
+        throw error;
+    }
+};
+
+export const deleteGroupCharacterService = async (groupId: string | number): Promise<void> => {
+    try {
+        await axios.delete(`${API_URL}/group-chat/${groupId}`);
+    } catch (error) {
+        console.error('Error deleting group character:', error);
+        throw error;
+    }
+};
+
 // Retrieve group metadata by its database ID.
 export const getGroupCharacterService = async (groupId: string | number): Promise<GroupChat> => {
     try {

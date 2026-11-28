@@ -1,0 +1,519 @@
+/* Reserve room for the fixed group header and apply the shared chat theme. */
+.page {
+  position: fixed;
+  z-index: 1;
+  inset: 0;
+  min-height: 100dvh;
+  padding-top: 58px;
+  overflow: hidden;
+  background: var(--chat-bg, #f4f5f7);
+  color: var(--text-main, #18181b);
+}
+
+/* Clickable group identity shown above the conversation. */
+.topBar {
+  position: fixed;
+  z-index: 10;
+  top: 0;
+  right: 0;
+  left: 0;
+  min-height: 58px;
+  padding: 6px 16px 6px 54px;
+  background: var(--profile-header-bg, #fff);
+  border-bottom: 1px solid var(--profile-border, #e4e4e7);
+  box-shadow: 0 2px 12px rgb(0 0 0 / 8%);
+}
+
+.topBar.menuOpen {
+  padding-left: 296px;
+}
+
+.groupButton {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.groupButton:disabled {
+  cursor: default;
+}
+
+.groupButton:not(:disabled):hover .groupHeading {
+  opacity: .78;
+}
+
+.avatar,
+.welcomeAvatar,
+.profileAvatar {
+  flex: 0 0 auto;
+  border-radius: 50%;
+  object-fit: cover;
+  background: #e4e4e7;
+}
+
+.avatar {
+  width: 40px;
+  height: 40px;
+}
+
+.groupHeading {
+  display: flex;
+  flex: 1;
+  min-width: 0;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.groupName {
+  overflow: hidden;
+  color: var(--text-main, #18181b);
+  font-size: 14px;
+  font-weight: 650;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.groupSubtitle {
+  color: var(--profile-text-secondary, #71717a);
+  font-size: 12px;
+}
+
+.headerInfoIcon {
+  flex: 0 0 auto;
+  color: var(--profile-text-secondary, #71717a);
+}
+
+/* Conversation viewport, message list, loading/empty states, and errors. */
+.content {
+  display: flex;
+  min-height: calc(100dvh - 58px);
+  height: calc(100dvh - 58px);
+  flex-direction: column;
+  padding: 0;
+  transition: margin-left .3s ease, margin-right .3s ease;
+}
+
+.stateCard {
+  width: min(100%, 480px);
+  margin: auto;
+  padding: 32px;
+  border: 1px solid var(--profile-border, #e4e4e7);
+  border-radius: 18px;
+  background: var(--profile-modal-bg, #fff);
+  text-align: center;
+  box-shadow: 0 10px 35px rgb(0 0 0 / 6%);
+}
+
+.stateCard {
+  color: var(--profile-text-secondary, #71717a);
+}
+
+.messageList {
+  display: flex;
+  width: 100%;
+  max-width: 1050px;
+  min-height: 0;
+  flex: 1;
+  flex-direction: column;
+  gap: 10px;
+  overflow-y: auto;
+  margin: 0 auto;
+  padding: 24px 24px 110px;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.messageList::-webkit-scrollbar {
+  display: none;
+}
+
+.loadingMessages {
+  display: flex;
+  width: 100%;
+  flex-direction: column;
+}
+
+.emptyState {
+  display: flex;
+  width: min(100%, 480px);
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  margin: auto;
+  padding: 30px;
+  border: 1px solid var(--profile-border, #e4e4e7);
+  border-radius: 18px;
+  background: var(--profile-modal-bg, #fff);
+  text-align: center;
+  box-shadow: 0 10px 35px rgb(0 0 0 / 6%);
+}
+
+.emptyAvatar {
+  width: 104px;
+  height: 104px;
+  border-radius: 50%;
+  object-fit: cover;
+  background: #e4e4e7;
+}
+
+.emptyState h1 {
+  margin: 4px 0 0;
+  font-size: 22px;
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+
+.emptyState p {
+  margin: 0;
+  color: var(--profile-text-secondary, #71717a);
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+
+.messageError {
+  position: fixed;
+  z-index: 51;
+  right: 12px;
+  bottom: 78px;
+  left: 12px;
+  width: fit-content;
+  max-width: min(600px, calc(100% - 24px));
+  margin: 0 auto;
+  padding: 8px 12px;
+  border-radius: 8px;
+  background: #7f1d1d;
+  color: #fff;
+  font-size: 13px;
+}
+
+.detailsButton {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 22px;
+  padding: 10px 16px;
+  border: 0;
+  border-radius: 999px;
+  background: #16a765;
+  color: #fff;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.detailsButton:hover {
+  background: #128a53;
+}
+
+/* Right-side group information drawer and its backdrop. */
+.backdrop {
+  position: fixed;
+  z-index: 59;
+  inset: 0;
+  border: 0;
+  cursor: default;
+}
+
+.profilePanel {
+  position: fixed;
+  z-index: 60;
+  inset: 0 0 0 auto;
+  display: flex;
+  width: min(100%, 420px);
+  flex-direction: column;
+  border-left: 1px solid var(--profile-border, #e4e4e7);
+  background: var(--profile-modal-bg, #fff);
+  color: var(--text-main, #18181b);
+  box-shadow: -8px 0 28px rgb(0 0 0 / 14%);
+  animation: slideIn .22s ease-out;
+}
+
+.panelTopBar {
+  display: flex;
+  flex: 0 0 58px;
+  align-items: center;
+  gap: 10px;
+  padding: 0 8px;
+}
+
+.panelTopBar h2 {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.closeButton {
+  display: grid;
+  width: 34px;
+  height: 34px;
+  place-items: center;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+}
+
+.closeButton:hover {
+  background: rgb(127 127 127 / 14%);
+}
+
+.panelContent {
+  overflow-y: auto;
+  padding-bottom: 24px;
+}
+
+.groupSummary {
+  display: flex;
+  align-items: center;
+  flex-direction: column;
+  padding: 32px 22px 24px;
+  text-align: center;
+}
+
+.profileAvatar {
+  width: 112px;
+  height: 112px;
+  margin-bottom: 16px;
+}
+
+.groupSummary h3 {
+  max-width: 100%;
+  margin: 0;
+  font-size: 20px;
+  font-weight: 650;
+  overflow-wrap: anywhere;
+}
+
+.memberCount {
+  margin: 5px 0 0;
+  color: var(--profile-text-secondary, #71717a);
+  font-size: 13px;
+}
+
+.quickActions {
+  display: flex;
+  gap: 12px;
+  margin-top: 20px;
+}
+
+.quickActions span {
+  display: flex;
+  min-width: 88px;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: 7px;
+  padding: 12px;
+  border: 1px solid var(--profile-border, #e4e4e7);
+  border-radius: 12px;
+  color: var(--profile-text-secondary, #71717a);
+  font-size: 12px;
+}
+
+/* Group description, character list, and privacy/settings facts. */
+.infoSection {
+  padding: 18px 0px 18px 0px;
+  width: 90%;
+  margin: 0 auto;
+  border-top: 1px solid var(--profile-border, #e4e4e7);
+}
+
+.infoSection h3 {
+  margin: 0 0 12px;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.infoSection > p {
+  margin: 0;
+  color: var(--text-main, #18181b);
+  font-size: 14px;
+  line-height: 1.55;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.groupDescription {
+  width: 100%;
+  margin-top: 12px;
+  text-align: left;
+  color: var(--text-main, #18181b);
+  font-size: 14px;
+  line-height: 1.55;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.groupDescription p {
+  margin: 0;
+}
+
+.descriptionClamped {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+}
+
+.descriptionExpanded {
+  display: block;
+}
+
+.descriptionToggle {
+  margin-top: 6px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: #008069;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.descriptionToggle:hover {
+  text-decoration: underline;
+}
+
+.characterList {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin: 0;
+  padding-left: 10px;
+  padding: 0;
+  list-style: none;
+}
+
+.characterItem {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+  padding: 8px 0 8px 5px;
+}
+
+.characterItem:hover {
+  background: var(--menu-hover);
+  border-radius: 12px;
+  cursor: pointer;
+
+}
+
+.characterAvatar {
+  display: grid;
+  width: 42px;
+  height: 42px;
+  flex: 0 0 42px;
+  place-items: center;
+  border-radius: 50%;
+  background: #e7f5ed;
+  color: #128a53;
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.characterAvatarImage {
+  width: 42px;
+  height: 42px;
+  flex: 0 0 42px;
+  border-radius: 50%;
+  object-fit: cover;
+  background: #e7f5ed;
+}
+
+.characterDetails {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.characterDetails strong {
+  font-size: 14px;
+  font-weight: 550;
+}
+
+.characterDetails small {
+  color: var(--profile-text-secondary, #71717a);
+  font-size: 12px;
+  overflow-wrap: anywhere;
+}
+
+.groupFacts {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin: 0;
+}
+
+.groupFacts div {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.groupFacts dt {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  color: var(--profile-text-secondary, #71717a);
+  font-size: 12px;
+}
+
+.groupFacts dd {
+  margin: 0;
+  font-size: 14px;
+  overflow-wrap: anywhere;
+}
+
+/* Drawer entrance animation and responsive menu/mobile adjustments. */
+@keyframes slideIn {
+  from { transform: translateX(20px); opacity: 0; }
+  to { transform: translateX(0); opacity: 1; }
+}
+
+@media (min-width: 800px) {
+  .content.menuOpen {
+    margin-left: 280px;
+  }
+
+  .content.profileOpen {
+    margin-right: 420px;
+  }
+
+  .messageList {
+    padding-right: 40px;
+    padding-left: 40px;
+  }
+}
+
+@media (max-width: 480px) {
+  .messageList {
+    padding: 16px 10px 100px;
+  }
+
+  .emptyState {
+    padding: 22px 16px;
+  }
+
+  .profilePanel {
+    width: 100%;
+    border-left: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .profilePanel {
+    animation: none;
+  }
+}

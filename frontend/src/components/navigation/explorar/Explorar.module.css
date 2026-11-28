@@ -1,26 +1,32 @@
-.explorarContainer{
+.explorarContainer {
+  --explorar-content-width: 75%;
+
   min-height: 100vh;
   width: 100vw;
-  gap: 50px;
   box-sizing: border-box;
   display: flex;
   flex-direction: column;
   align-items: center;
-
 }
-.containerDiscovery {
-  width: 95%;
-  gap: 50px;
+
+.explorarContent {
   display: flex;
+  width: var(--explorar-content-width);
+  min-width: 0;
+  box-sizing: border-box;
   flex-direction: column;
   align-items: center;
-  justify-content: center;
+  gap: 50px;
 }
 
-@media (min-width: 750px) {
-  .containerDiscovery {
-    width: 80%;
-  }
+.containerCards {
+  background-color: red;
+}
+
+.containerCards > * {
+  width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
 }
 
 .espaco {
@@ -36,10 +42,3 @@
     display: none;
   }
 }
-
-  .searchSection {
-    width: 80%;
-    height: 200px;
-    background-color: aqua;
-    position: relative;
-  }

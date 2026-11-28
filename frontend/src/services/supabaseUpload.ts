@@ -1,4 +1,5 @@
-export type MidiaTipo = 'usuario' | 'personagem';
+// Supported image destinations in Supabase Storage, including group avatars.
+export type MidiaTipo = 'usuario' | 'personagem' | 'grupo';
 
 export const uploadMidia = async (
   file: File,
@@ -12,6 +13,18 @@ export const uploadMidia = async (
     formData.append('previousPath', previousPath);
   }
 
+  return sendUploadRequest(formData);
+};
+
+export const copyMidiaToGroup = async (sourceUrl: string) => {
+  const formData = new FormData();
+  formData.append('sourceUrl', sourceUrl);
+  formData.append('tipo', 'grupo');
+
+  return sendUploadRequest(formData);
+};
+
+const sendUploadRequest = async (formData: FormData) => {
   const response = await fetch('/api/supabase/upload', {
     method: 'POST',
     body: formData,

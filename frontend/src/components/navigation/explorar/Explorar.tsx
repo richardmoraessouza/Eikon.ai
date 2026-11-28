@@ -10,6 +10,7 @@ import { useAuth } from '../../../contexts/AuthContext/AuthContext';
 import { useDiscovery, useRecommendations } from '../../../hooks/useDiscovery/useDiscovety';
 import styles from './Explorar.module.css';
 import Footer from '../../footer-links/Footer/Footer';
+import { CardsGroup } from '@/components/groupCharacter/CardsGroup/CardsGroup';
 
 const Explorar = () => {
     const { usuarioId: usuarioLogadoId } = useAuth();
@@ -30,13 +31,13 @@ const Explorar = () => {
 
     return (
         <main className={styles.explorarContainer}>
-            <SearchBar />
-            <div className={styles.espaco}></div>
-            <HeroBanner />
-            <CardExplore />
-            
-            <div className={styles.containerDiscovery}>
-                <DiscoveryCards 
+            <div className={styles.explorarContent}>
+                <SearchBar />
+                <div className={styles.espaco}></div>
+                <HeroBanner />
+                <CardExplore />
+
+                <DiscoveryCards
                     title="Populares da Semana"
                     icon={<FiTrendingUp />}
                     characters={popularCharacters}
@@ -45,21 +46,22 @@ const Explorar = () => {
                     emptyMessage="Nenhum personagem popular esta semana."
                 />
 
-                <DiscoveryCards 
-                    title="Recomendados Para Você"
-                    icon={<FiStar />} 
-                    characters={recCharacters}
-                    loading={recLoading}
-                    error={recError}
-                    onLoadMore={recFetchNextPage} 
-                    hasMore={recHasMore}
-                    emptyMessage="Converse com mais bots para podermos personalizar suas recomendações!"
-                />
-            </div>
+                <CardsGroup />
 
-            
-            <ExploreSections router='explore'/>
-            <Footer />
+                <DiscoveryCards
+                     title="Recomendados Para Você"
+                     icon={<FiStar />}
+                     characters={recCharacters}
+                     loading={recLoading}
+                     error={recError}
+                     onLoadMore={recFetchNextPage}
+                     hasMore={recHasMore}
+                     emptyMessage="Converse com mais bots para podermos personalizar suas recomendações!"
+                />
+
+                <ExploreSections router="explore" />
+                <Footer />
+            </div>
         </main>
     );
 };

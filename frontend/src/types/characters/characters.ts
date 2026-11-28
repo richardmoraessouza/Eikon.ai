@@ -3,6 +3,10 @@ export interface Character {
     nome: string;
     usuario_id?: number;
     bio?: string;
+    descricao?: string;
+    personalidade?: string;
+    historia?: string;
+    regras?: string;
     fotoia?: string;
     tags?: Array<string | { nome?: string | null; name?: string | null } | null>;
     likes?: number;

@@ -119,7 +119,7 @@ function Chat() {
       />
 
       <div className={`${styles.containerChat} ${menuOpen ? styles.menuAberto : ''} ${perfilPerson ? styles.perfilAberto : ''}`}>
-        <main className={`${styles.chat} flex flex-col`}>
+        <main className={`${styles.chat} flex flex-col`} data-chat-type="character">
           <section
             className={styles.conversas}
             ref={scrollContainerRef}

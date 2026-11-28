@@ -13,10 +13,12 @@ interface ChatInputProps {
   replyTo: ReplyQuote | null;
   menuOpen: boolean;
   perfilAberto: boolean;
+  groupChat?: boolean;
   onChange: (value: string) => void;
   onSend: () => void;
   onKeyPress: (e: React.KeyboardEvent<HTMLInputElement>) => void;
   onCancelReply: () => void;
+  placeholder?: string;
 }
 
 export function ChatInput({
@@ -26,10 +28,12 @@ export function ChatInput({
   replyTo,
   menuOpen,
   perfilAberto,
+  groupChat = false,
   onChange,
   onSend,
   onKeyPress,
-  onCancelReply
+  onCancelReply,
+  placeholder,
 }: ChatInputProps) {
   const [uploadStatus, setUploadStatus] = useState<string | null>(null);
   const fileInputRef = useRef<HTMLInputElement | null>(null);
@@ -37,7 +41,7 @@ export function ChatInput({
 
   return (
     <div
-      className={`fixed ${styles.containerMensagem} ${!menuOpen ? styles.menuFechado : ''} ${perfilAberto ? styles.perfilAberto : ''}`}
+      className={`fixed ${styles.containerMensagem} ${!menuOpen ? styles.menuFechado : ''} ${perfilAberto ? styles.perfilAberto : ''} ${groupChat ? styles.groupChat : ''}`}
       style={{ flexDirection: 'column', alignItems: 'stretch' }}
     >
       {replyTo && (
@@ -63,7 +67,7 @@ export function ChatInput({
           value={message}
           onChange={(e) => onChange(e.target.value)}
           onKeyDown={onKeyPress}
-          placeholder={replyTo ? 'Respondendo...' : `Fale com ${characterName}...`}
+          placeholder={replyTo ? 'Respondendo...' : (placeholder ?? `Fale com ${characterName}...`)}
           disabled={isLoading}
         />
         <button 

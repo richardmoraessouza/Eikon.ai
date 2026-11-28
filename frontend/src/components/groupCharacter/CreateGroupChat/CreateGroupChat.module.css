@@ -1,0 +1,519 @@
+/* Main layout keeps the group form centered and scrollable on shorter screens. */
+.criacaoGrupo {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    padding: 88px 16px 48px;
+    box-sizing: border-box;
+    overflow-y: auto;
+    background: var(--bg-main);
+    color: var(--text-main);
+}
+
+/* The form card, title area, and group-avatar controls. */
+.containerCriacaoGrupo {
+    width: min(100%, 760px);
+    max-width: 760px;
+    margin: 0;
+    border-radius: 24px;
+    padding: 28px;
+    box-shadow: var(--card-shadow);
+    color: var(--text-main);
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    box-sizing: border-box;
+    position: relative;
+    z-index: 1;
+}
+
+.header {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 24px;
+    text-align: center;
+}
+
+.header h1 {
+    margin: 0;
+    color: var(--text-main);
+    font-size: 1.35rem;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+}
+
+.header p {
+    margin: 0;
+    color: var(--input-placeholder);
+    font-size: 0.95rem;
+}
+
+.avatarWrap {
+    position: relative;
+    width: 112px;
+    height: 112px;
+    padding: 3px;
+    border-radius: 50%;
+}
+
+.avatarImage {
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 3px solid rgba(255, 255, 255, 0.2);
+}
+
+.avatarButton {
+    position: absolute;
+    right: 2px;
+    bottom: 2px;
+    width: 38px;
+    height: 38px;
+    border: 1px solid var(--card-border);
+    border-radius: 50%;
+    background: var(--settings-bg);
+    color: var(--text-main);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    box-shadow: var(--card-shadow);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.hiddenInput {
+    display: none;
+}
+
+/* Shared label, input, select, focus, and helper-text styling. */
+.formGroup {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-bottom: 16px;
+}
+
+.formGroup label {
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: var(--text-main);
+    text-transform: uppercase;
+    letter-spacing: 0.14em;
+    opacity: 0.9;
+}
+
+.formGroup input[type='text'],
+.formGroup input[type='file'],
+.formGroup textarea,
+.formGroup select {
+    width: 100%;
+    min-height: 48px;
+    padding: 13px 14px;
+    box-sizing: border-box;
+    background: var(--input-bg);
+    border: 1px solid var(--input-border);
+    border-radius: 14px;
+    color: var(--text-main);
+    font-size: 0.95rem;
+    font-family: inherit;
+    transition: all 0.25s ease;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.03);
+}
+
+.formGroup textarea {
+    min-height: 108px;
+    resize: vertical;
+    line-height: 1.45;
+}
+
+.formGroup select {
+    cursor: pointer;
+}
+
+.formGroup select option {
+    background: var(--bg-main);
+    color: var(--text-main);
+}
+
+.formGroup input[type='text']::placeholder,
+.formGroup textarea::placeholder {
+    color: var(--input-placeholder);
+    font-style: italic;
+    font-weight: 500;
+    letter-spacing: 0.01em;
+    opacity: 1;
+}
+
+.helperText {
+    color: var(--input-placeholder);
+    font-size: 0.75rem;
+    text-align: right;
+    margin-top: 2px;
+}
+
+.formGroup input[type='text']:hover,
+.formGroup input[type='file']:hover,
+.formGroup textarea:hover,
+.formGroup select:hover {
+    border-color: var(--input-focus-border);
+    background: var(--input-focus-bg);
+}
+
+.formGroup input[type='text']:focus,
+.formGroup input[type='file']:focus,
+.formGroup textarea:focus,
+.formGroup select:focus {
+    border-color: var(--input-focus-border);
+    outline: none;
+    box-shadow: var(--input-focus-shadow);
+    background: var(--input-focus-bg);
+}
+
+.formGroup input[type='file']::file-selector-button {
+    margin-right: 12px;
+    padding: 8px 12px;
+    border: 1px solid var(--card-border);
+    border-radius: 999px;
+    background: var(--settings-bg);
+    color: var(--text-main);
+    font: inherit;
+    cursor: pointer;
+}
+
+/* Character-list heading and add/remove controls. */
+.charactersSection {
+    margin-top: 8px;
+}
+
+.charactersHeader {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 14px;
+}
+
+.charactersHeader h2 {
+    margin: 0 0 5px;
+    color: var(--text-main);
+    font-size: 1rem;
+    font-weight: 700;
+}
+
+.charactersHeader p {
+    margin: 0;
+    color: var(--input-placeholder);
+    font-size: 0.82rem;
+    line-height: 1.4;
+}
+
+.addCharacterButton,
+.removeCharacterButton {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    border: 1px solid var(--card-border);
+    border-radius: 999px;
+    background: var(--settings-bg);
+    color: var(--text-main);
+    font: inherit;
+    font-size: 0.85rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: transform 0.2s ease, border-color 0.2s ease, background-color 0.2s ease, opacity 0.2s ease;
+}
+
+.addCharacterButton {
+    flex: 0 0 auto;
+    padding: 9px 13px;
+}
+
+.addCharacterButton:hover:not(:disabled) {
+    transform: translateY(-1px);
+    border-color: var(--input-focus-border);
+}
+
+.removeCharacterButton:hover {
+    transform: translateY(-1px);
+    border-color: rgba(239, 68, 68, 0.48);
+    background: rgba(239, 68, 68, 0.14);
+}
+
+.addCharacterButton:disabled {
+    cursor: not-allowed;
+    opacity: 0.5;
+}
+
+/* Collapsible cards expose each group's character identity and profile fields. */
+.characterList {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.characterCard {
+    min-width: 0;
+    border: 1px solid var(--card-border);
+    border-radius: 18px;
+    background: var(--bg-card);
+    overflow: hidden;
+}
+
+.characterCardHeader {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 5px 12px 5px 16px;
+}
+
+.characterToggle {
+    display: flex;
+    align-items: center;
+    flex: 1;
+    min-width: 0;
+    gap: 12px;
+    padding: 11px 0;
+    border: 0;
+    background: transparent;
+    color: var(--text-main);
+    font: inherit;
+    font-size: 0.95rem;
+    font-weight: 700;
+    text-align: left;
+    cursor: pointer;
+}
+
+.characterToggleContent {
+    display: flex;
+    min-width: 0;
+    flex: 1;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.characterDescription {
+    overflow: hidden;
+    color: var(--input-placeholder);
+    font-size: 0.78rem;
+    font-weight: 400;
+    line-height: 1.4;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.characterAvatar,
+.characterAvatarFallback {
+    width: 42px;
+    height: 42px;
+    flex: 0 0 auto;
+    border-radius: 50%;
+    object-fit: cover;
+    background: var(--settings-bg);
+}
+
+.characterAvatarFallback {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--text-main);
+    font-size: 1rem;
+}
+
+.characterToggle:focus-visible {
+    outline: 2px solid var(--input-focus-border);
+    outline-offset: 3px;
+    border-radius: 6px;
+}
+
+.chevron,
+.chevronExpanded {
+    flex: 0 0 auto;
+    transition: transform 0.2s ease;
+}
+
+.chevronExpanded {
+    transform: rotate(180deg);
+}
+
+.characterFields {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0 14px;
+    padding: 8px 16px 0;
+    border-top: 1px solid var(--card-border);
+}
+
+.characterFields .formGroup {
+    margin-bottom: 12px;
+}
+
+.characterFields .formGroup:first-child {
+    grid-column: 1 / -1;
+}
+
+.removeCharacterButton {
+    width: 34px;
+    height: 34px;
+    padding: 7px 11px;
+    border-color: rgba(239, 68, 68, 0.24);
+    background: rgba(239, 68, 68, 0.08);
+    color: #ef4444;
+}
+
+/* Final actions and success or validation feedback. */
+.actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 12px;
+    margin-top: 24px;
+}
+
+.groupOptions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px;
+}
+
+.addButton,
+.submitButton {
+    padding: 13px 20px;
+    border: none;
+    border-radius: 999px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+    box-shadow: var(--card-shadow);
+}
+
+.addButton {
+    border: 1px solid var(--card-border);
+    background: var(--settings-bg);
+    color: var(--text-main);
+}
+
+.privacyToggle {
+    display: inline-flex;
+    flex: 0 0 auto;
+    align-items: center;
+    gap: 9px;
+    padding: 8px 14px;
+    border: 1px solid var(--card-border);
+    border-radius: 999px;
+    background: var(--settings-bg);
+    color: var(--text-main);
+    font: inherit;
+    text-align: left;
+    cursor: pointer;
+    transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.privacyToggle:hover {
+    border-color: var(--input-focus-border);
+    background: var(--input-focus-bg);
+}
+
+.privacyToggle span {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.privacyToggle strong {
+    font-size: 0.82rem;
+}
+
+.privacyToggle small {
+    color: var(--input-placeholder);
+    font-size: 0.68rem;
+}
+
+.addButton:hover {
+    transform: translateY(-2px);
+    border-color: var(--input-focus-border);
+}
+
+.submitButton {
+    background-color: #2563eb;
+    color: #fff;
+}
+
+.submitButton:hover {
+    background-color: #1d4ed8;
+    transform: translateY(-2px);
+}
+
+.submitButton:disabled {
+    cursor: wait;
+    opacity: 0.7;
+    transform: none;
+}
+
+.submitError,
+.submitSuccess {
+    margin: 16px 0 0;
+    font-size: 0.9rem;
+    text-align: right;
+}
+
+.submitError {
+    color: #ef4444;
+}
+
+.submitSuccess {
+    color: #22c55e;
+}
+
+.addButton:active,
+.submitButton:active {
+    transform: translateY(0);
+}
+
+/* Stack controls and character fields on narrow screens. */
+@media (max-width: 600px) {
+    .criacaoGrupo {
+        padding: 20px 12px 36px;
+    }
+
+    .containerCriacaoGrupo {
+        padding: 22px;
+        border-radius: 20px;
+    }
+
+    .actions {
+        flex-direction: column-reverse;
+    }
+
+    .actions button {
+        width: 100%;
+    }
+
+    .groupOptions {
+        width: 100%;
+    }
+
+    .groupOptions button {
+        flex: 1;
+        width: auto;
+    }
+
+    .charactersHeader {
+        align-items: flex-start;
+    }
+
+    .characterFields {
+        grid-template-columns: 1fr;
+    }
+
+    .characterFields .formGroup:first-child {
+        grid-column: auto;
+    }
+}

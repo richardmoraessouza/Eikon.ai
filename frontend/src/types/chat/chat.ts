@@ -30,6 +30,7 @@ export interface ChatMessage {
     sender: 'user' | 'model';
     text: string;
   };
+  authorName?: string;
 }
 
 export interface BackendMessage {

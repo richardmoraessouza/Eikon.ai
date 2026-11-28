@@ -15,27 +15,24 @@ export async function POST(request: Request) {
   try {
     const formData = await request.formData();
     const file = formData.get('file') as File | null;
+    const sourceUrl = String(formData.get('sourceUrl') || '').trim();
     const tipo = String(formData.get('tipo') || 'usuario');
     const previousPath = String(formData.get('previousPath') || '').trim();
 
-    if (!file) {
+    if (!file && !sourceUrl) {
       return NextResponse.json({ error: 'Arquivo ausente' }, { status: 400 });
     }
 
     const bucketName = process.env.SUPABASE_BUCKET || 'eikonBase';
-    const folder = tipo === 'personagem' ? 'personagens' : 'usuarios';
-    const extension = (file.name?.split('.').pop() || 'bin').toLowerCase().replace(/[^a-z0-9]+/g, '');
-    const baseName = (file.name?.replace(/\.[^.]+$/, '') || 'arquivo')
-      .normalize('NFKD')
-      .replace(/[\u0300-\u036f]/g, '')
-      .replace(/[^a-zA-Z0-9._-]+/g, '_')
-      .replace(/^_+|_+$/g, '')
-      .slice(0, 80) || 'arquivo';
-    const safeName = `${baseName}-${Date.now()}-${Math.random().toString(36).slice(2, 8)}`;
-    const filePath = `${folder}/${safeName}.${extension || 'bin'}`;
-
-    const bytes = await file.arrayBuffer();
-    const buffer = Buffer.from(bytes);
+    const folderByType: Record<string, string> = {
+      usuario: 'users',
+      personagem: 'Characters',
+      grupo: 'groups',
+    };
+    const folder = folderByType[tipo];
+    if (!folder) {
+      return NextResponse.json({ error: 'Tipo de mídia inválido' }, { status: 400 });
+    }
 
     if (!supabaseUrl || !supabaseSecretKey || !supabaseAdmin) {
       return NextResponse.json(
@@ -45,6 +42,68 @@ export async function POST(request: Request) {
         { status: 500 }
       );
     }
+
+    let fileData: Blob | null = file;
+    let originalName = file?.name || '';
+    if (!file && sourceUrl) {
+      if (tipo !== 'grupo') {
+        return NextResponse.json({ error: 'A cópia de imagens só é permitida para grupos.' }, { status: 400 });
+      }
+
+      let sourcePath = '';
+      try {
+        const parsedSourceUrl = new URL(sourceUrl);
+        const supabaseOrigin = new URL(supabaseUrl).origin;
+        const decodedPath = decodeURIComponent(parsedSourceUrl.pathname);
+        const bucketPrefix = `/storage/v1/object/public/${bucketName}/`;
+
+        if (parsedSourceUrl.origin !== supabaseOrigin || !decodedPath.startsWith(bucketPrefix)) {
+          return NextResponse.json({ error: 'A imagem de origem não pertence ao bucket configurado.' }, { status: 400 });
+        }
+
+        sourcePath = decodedPath.slice(bucketPrefix.length);
+      } catch {
+        return NextResponse.json({ error: 'URL da imagem de origem inválida.' }, { status: 400 });
+      }
+
+      const sourceFolder = sourcePath.split('/')[0];
+      if (
+        !['Characters', 'personagens'].includes(sourceFolder) ||
+        sourcePath.split('/').some((segment) => !segment || segment === '.' || segment === '..') ||
+        sourcePath.includes('\\')
+      ) {
+        return NextResponse.json({ error: 'A imagem de origem não está em uma pasta de personagens permitida.' }, { status: 400 });
+      }
+
+      const { data: sourceFile, error: downloadError } = await supabaseAdmin.storage
+        .from(bucketName)
+        .download(sourcePath);
+      if (downloadError || !sourceFile) {
+        return NextResponse.json(
+          { error: 'Falha ao carregar a imagem do personagem', detail: downloadError?.message },
+          { status: 500 }
+        );
+      }
+      fileData = sourceFile;
+      originalName = sourcePath.split('/').pop() || 'personagem';
+    }
+
+    if (!fileData) {
+      return NextResponse.json({ error: 'Arquivo ausente' }, { status: 400 });
+    }
+
+    const extension = (originalName.split('.').pop() || 'bin').toLowerCase().replace(/[^a-z0-9]+/g, '');
+    const baseName = (originalName.replace(/\.[^.]+$/, '') || 'arquivo')
+      .normalize('NFKD')
+      .replace(/[\u0300-\u036f]/g, '')
+      .replace(/[^a-zA-Z0-9._-]+/g, '_')
+      .replace(/^_+|_+$/g, '')
+      .slice(0, 80) || 'arquivo';
+    const safeName = `${baseName}-${Date.now()}-${Math.random().toString(36).slice(2, 8)}`;
+    const filePath = `${folder}/${safeName}.${extension || 'bin'}`;
+
+    const bytes = await fileData.arrayBuffer();
+    const buffer = Buffer.from(bytes);
 
     let removedPrevious = false;
     if (previousPath) {
@@ -61,7 +120,7 @@ export async function POST(request: Request) {
     const { error: uploadError } = await supabaseAdmin.storage
       .from(bucketName)
       .upload(filePath, buffer, {
-        contentType: file.type || 'application/octet-stream',
+        contentType: fileData.type || 'application/octet-stream',
         upsert: true,
       });
 

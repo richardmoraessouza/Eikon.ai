@@ -19,20 +19,6 @@
     border-radius: 3px;
 }
 
-.sectionRecentes {
-    flex: 1;
-    min-height: 0;
-    display: flex;
-    flex-direction: column;
-}
-
-.avatarRecent {
-  -webkit-user-select: none; 
-  -ms-user-select: none;    
-  user-select: none;        
-  -webkit-user-drag: none;
-}
-
 .logo {
     width: 100% !important;
     height: 100px !important;    
@@ -92,12 +78,6 @@
     height: 20px;
 }
 
-.nomePersonagem {
-    font-size: 13px;
-    color: var(--text-main);
-    font-weight: 500;
-}
-
 .menuItems {
     padding: 0;
     font-weight: 500;
@@ -141,61 +121,6 @@
 
 .menuItems a:hover i {
     opacity: 0.9;
-}
-
-.containerPerson {
-    height: 100%;
-    overflow-y: auto;
-    scrollbar-width: thin;
-    padding-bottom: 50px;
-    -ms-overflow-style: thin;
-}
-
-.containerPerson::-webkit-scrollbar {
-    width: 6px;
-}
-
-.containerPerson::-webkit-scrollbar-thumb {
-    background: rgba(255, 255, 255, 0.1);
-    border-radius: 3px;
-}
-
-.containerPerson::-webkit-scrollbar {
-    width: 0;
-}
-
-.containerPerson::-webkit-scrollbar-track {
-    background: transparent;
-}
-
-.containerPerson::-webkit-scrollbar-thumb {
-    background: transparent;
-}
-
-.containerPerson {
-    scrollbar-width: none;
-    -ms-overflow-style: none;
-    flex: 1;
-    min-height: 0;
-}
-
-.containerPerson li {
-    margin-bottom: 4px;
-}
-
-.containerPerson a {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    padding: 8px 10px;
-    border-radius: 8px;
-    text-decoration: none;
-    transition: all 0.25s ease;
-}
-
-.containerPerson a:hover {
-    background-color: var(--menu-hover);
-    color: var(--text-main);
 }
 
 .separacaoConta {
@@ -430,24 +355,3 @@
         height: 100dvh;
     }
 } */
-
-.skeletonCircle {
-  width: 28px; /* Equivalente ao w-7 */
-  height: 28px; /* Equivalente ao h-7 */
-  background-color: #2a2a2a;
-  border-radius: 50%;
-  animation: pulseMenu 1.5s infinite ease-in-out;
-}
-
-.skeletonNameRow {
-  height: 12px;
-  background-color: #2a2a2a;
-  border-radius: 4px;
-  animation: pulseMenu 1.5s infinite ease-in-out;
-}
-
-@keyframes pulseMenu {
-  0% { opacity: 0.6; }
-  50% { opacity: 0.3; }
-  100% { opacity: 0.6; }
-}

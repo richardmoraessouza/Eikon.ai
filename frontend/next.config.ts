@@ -36,7 +36,7 @@ const cspDirectives = {
     ...(isDev ? ["'unsafe-eval'"] : []),
   ],
   "style-src": ["'self'", "'unsafe-inline'", "https://accounts.google.com", "https://fonts.googleapis.com"], // muitas libs de CSS-in-JS exigem inline
-  "img-src": ["'self'", "data:", "https:", ...supabaseHosts],
+  "img-src": ["'self'", "data:", "blob:", "https:", ...supabaseHosts],
   "font-src": ["'self'", "data:", "https://fonts.gstatic.com"],
   "connect-src": [
     "'self'",

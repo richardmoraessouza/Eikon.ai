@@ -4,10 +4,9 @@ import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { useRouter } from "next/navigation";
 import Image from "next/image";
-import { useSocial } from "../../../../hooks/useSocial/useSocial";
 import { useDragScroll } from "../../../../hooks/useDragScroll/useDragScroll";
 import type { Character } from "../../../../types/characters/characters";
-import { FiMessageSquare, FiHeart } from "react-icons/fi";
+import { FiMessageSquare } from "react-icons/fi";
 import { searchCreatorNameService, getMiniProfileService } from "../../../../services/users/userService";
 import { FRAME_UPDATED_EVENT, type FrameUpdatedDetail } from "../../../../utils/frame";
 import MiniProfile from "../../../profiles/MiniProfile/MiniProfile";
@@ -33,14 +32,12 @@ const POPOVER_GAP = 8;
 export const CarouselRow = ({ characters, loading = false }: CarouselRowProps) => {
   const router = useRouter();
   const { carouselRef, dragProps, hasDragged } = useDragScroll();
-  const { isLiked, handleToggleLike, getQuantityLikes } = useSocial();
 
   const hoverTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   // Guarda um "id de requisição" para descartar respostas de hover desatualizadas
   // (ex.: usuário passa o mouse rápido do card A para o card B).
   const hoverRequestRef = useRef(0);
 
-  const [likesCount, setLikesCount] = useState<Record<string, number>>({});
   const [creatorNames, setCreatorNames] = useState<Record<number, string>>({});
   const [creatorUsernames, setCreatorUsernames] = useState<Record<number, string | null>>({});
   const [activeProfile, setActiveProfile] = useState<MiniProfileType | null>(null);
@@ -174,65 +171,6 @@ export const CarouselRow = ({ characters, loading = false }: CarouselRowProps) =
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [characters]);
 
-  // Carrega contagem de likes em paralelo, também com update funcional.
-  useEffect(() => {
-    async function loadLikesCount() {
-      const idsToFetch = characters
-        .map(c => c.public_id)
-        .filter((id): id is string => Boolean(id) && likesCount[id] === undefined);
-
-      if (idsToFetch.length === 0) return;
-
-      const results = await Promise.all(
-        idsToFetch.map(async (id) => {
-          try {
-            return { id, count: Number(await getQuantityLikes(id)) || 0 };
-          } catch {
-            return { id, count: 0 };
-          }
-        })
-      );
-
-      setLikesCount(prev => {
-        const next = { ...prev };
-        results.forEach(({ id, count }) => { next[id] = count; });
-        return next;
-      });
-    }
-    if (characters.length > 0) loadLikesCount();
-  }, [characters, getQuantityLikes]);
-
-  const handleLikeClick = async (
-    e: React.MouseEvent<SVGElement>,
-    characterId: string
-  ) => {
-    e.stopPropagation();
-
-    const liked = isLiked(characterId);
-
-    // Atualiza o contador imediatamente
-    setLikesCount(prev => ({
-      ...prev,
-      [characterId]: Math.max(
-        0,
-        (prev[characterId] ?? 0) + (liked ? -1 : 1)
-      ),
-    }));
-
-    try {
-      await handleToggleLike(characterId);
-    } catch {
-      // Se der erro, desfaz a alteração
-      setLikesCount(prev => ({
-        ...prev,
-        [characterId]: Math.max(
-          0,
-          (prev[characterId] ?? 0) + (liked ? 1 : -1)
-        ),
-      }));
-    }
-  };
-
   const handleCharacterClick = (character: Character) => {
     if (!hasDragged) router.push(`/chat/${character.public_id ?? character.id}`);
   };
@@ -346,19 +284,6 @@ export const CarouselRow = ({ characters, loading = false }: CarouselRowProps) =
               </div>
 
               <div className={styles.stats}>
-                <div className={styles.stat}>
-                  <FiHeart
-                    size={12}
-                    onClick={(e) => handleLikeClick(e, character.public_id ?? String(character.id))}
-                    style={{
-                      cursor: "pointer",
-                      color: isLiked(character.public_id ?? String(character.id)) ? "#ef4444" : "currentColor",
-                      fill: isLiked(character.public_id ?? String(character.id)) ? "#ef4444" : "none",
-                      transition: "all 0.2s",
-                    }}
-                  />
-                  <span>{likesCount[character.public_id ?? String(character.id)] ?? 0}</span>
-                </div>
                 <div className={styles.stat}>
                   <FiMessageSquare size={12} />
                   <span>{character.visualizacoes ?? 0}</span>

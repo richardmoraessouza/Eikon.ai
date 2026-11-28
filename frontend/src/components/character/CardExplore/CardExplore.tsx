@@ -5,9 +5,8 @@ import { createPortal } from "react-dom";
 import { useRouter } from "next/navigation";
 import Image from "next/image";
 import { useExploreCharacters } from "../../../hooks/useCharacters/useExploreCharacters";
-import { useSocial } from "../../../hooks/useSocial/useSocial";
 import { useDragScroll } from "../../../hooks/useDragScroll/useDragScroll";
-import { FiMessageSquare, FiHeart } from "react-icons/fi";
+import { FiMessageSquare } from "react-icons/fi";
 import { searchCreatorNameService, getMiniProfileService } from "../../../services/users/userService";
 import { FRAME_UPDATED_EVENT, type FrameUpdatedDetail } from "../../../utils/frame";
 import MiniProfile from "../../profiles/MiniProfile/MiniProfile";
@@ -30,7 +29,6 @@ const CardExplore = () => {
   const router = useRouter();
   const { carouselRef, hasDragged, dragProps } = useDragScroll();
   const { exploreCharacters, exploreLoading, exploreError, exploreHasMore, loadMoreExplore } = useExploreCharacters();
-  const { isLiked, handleToggleLike, getQuantityLikes } = useSocial();
 
   const hoverTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   // Guarda um "id de requisição" para descartar respostas de hover desatualizadas
@@ -40,20 +38,15 @@ const CardExplore = () => {
   // Controla a exibição do fade de scroll enquanto o usuário rola o carrossel.
   const scrollFadeTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
-  const [likesCount, setLikesCount] = useState<Record<string, number>>({});
   const [creatorNames, setCreatorNames] = useState<Record<number, string>>({});
   const [creatorUsernames, setCreatorUsernames] = useState<Record<number, string | null>>({});
   const [activeProfile, setActiveProfile] = useState<MiniProfileType | null>(null);
   const [activeCardId, setActiveCardId] = useState<number | null>(null);
   const [popoverPos, setPopoverPos] = useState<PopoverPosition | null>(null);
   const [mounted, setMounted] = useState(false);
-  const [likedOverride, setLikedOverride] = useState<Record<string, boolean>>({});
   const [scrollFade, setScrollFade] = useState({ left: false, right: false });
 
   useEffect(() => setMounted(true), []);
-
-  const isCharacterLiked = (id: string) =>
-  likedOverride[id] ?? isLiked(id);
 
   // Limpa qualquer timer pendente ao desmontar o componente.
   useEffect(() => {
@@ -180,34 +173,6 @@ const CardExplore = () => {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [exploreCharacters]);
 
-  // Carrega contagem de likes em paralelo, também com update funcional.
-  useEffect(() => {
-    async function loadLikesCount() {
-      const idsToFetch = exploreCharacters
-        .map(c => c.public_id)
-        .filter((id): id is string => Boolean(id) && likesCount[id] === undefined);
-
-      if (idsToFetch.length === 0) return;
-
-      const results = await Promise.all(
-        idsToFetch.map(async (id) => {
-          try {
-            return { id, count: await getQuantityLikes(id) };
-          } catch {
-            return { id, count: 0 };
-          }
-        })
-      );
-
-      setLikesCount(prev => {
-        const next = { ...prev };
-        results.forEach(({ id, count }) => { next[id] = count; });
-        return next;
-      });
-    }
-    if (exploreCharacters.length > 0) loadLikesCount();
-  }, [exploreCharacters, getQuantityLikes]);
-
   const updateScrollFade = (target: HTMLDivElement) => {
     const canScrollLeft = target.scrollLeft > 4;
     const canScrollRight =
@@ -235,47 +200,6 @@ const CardExplore = () => {
     if (carouselRef.current) updateScrollFade(carouselRef.current);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [exploreCharacters]);
-
-  const handleLikeClick = async (
-    e: React.MouseEvent<SVGElement>,
-    characterId: string
-  ) => {
-    e.stopPropagation();
-
-    const liked = isCharacterLiked(characterId);
-
-    // Atualiza UI imediatamente
-    setLikedOverride(prev => ({
-      ...prev,
-      [characterId]: !liked,
-    }));
-
-    setLikesCount(prev => ({
-      ...prev,
-      [characterId]: Math.max(
-        0,
-        (prev[characterId] ?? 0) + (liked ? -1 : 1)
-      ),
-    }));
-
-    try {
-      await handleToggleLike(characterId);
-    } catch {
-      // Desfaz caso dê erro
-      setLikedOverride(prev => ({
-        ...prev,
-        [characterId]: liked,
-      }));
-
-      setLikesCount(prev => ({
-        ...prev,
-        [characterId]: Math.max(
-          0,
-          (prev[characterId] ?? 0) + (liked ? 1 : -1)
-        ),
-      }));
-    }
-  };
 
   const handleCharacterClick = (characterPublicId: string) => {
     if (!hasDragged) router.push(`/chat/${characterPublicId}`);
@@ -393,19 +317,6 @@ const CardExplore = () => {
               </div>
 
               <div className={styles.stats}>
-                <div className={styles.stat}>
-                  <FiHeart
-                    size={12}
-                    onClick={(e) => handleLikeClick(e, character.public_id ?? String(character.id))}
-                    style={{
-                      cursor: "pointer",
-                      color: isCharacterLiked(character.public_id ?? String(character.id)) ? "#ef4444" : "currentColor",
-                      fill: isCharacterLiked(character.public_id ?? String(character.id)) ? "#ef4444" : "none",
-                      transition: "all 0.2s",
-                    }}
-                  />
-                  <span>{likesCount[character.public_id ?? String(character.id)] ?? 0}</span>
-                </div>
                 <div className={styles.stat}>
                   <FiMessageSquare size={12} />
                   <span>{character.visualizacoes ?? 0}</span>

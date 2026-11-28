@@ -205,3 +205,17 @@
     left: calc(50% - 125px);
   }
 }
+
+@media (min-width: 800px) {
+  .containerMensagem.groupChat.menuFechado:not(.perfilAberto) {
+    left: 50%;
+  }
+
+  .containerMensagem.groupChat.perfilAberto {
+    left: calc(50% - 70px);
+  }
+
+  .containerMensagem.groupChat.perfilAberto.menuFechado {
+    left: calc(50% - 210px);
+  }
+}

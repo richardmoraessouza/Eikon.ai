@@ -1,0 +1,127 @@
+.taps {
+    display: flex;
+    gap: 8px;
+    font-size: 12px;
+    align-items: center;
+    justify-content: center;
+    padding: 0 8px 8px;
+}
+
+.active {
+    color: var(--text-main);
+    font-weight: 600;
+}
+
+.sectionRecentes {
+    flex: 1;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+}
+.subTitulo {
+    font-size: 11px;
+    color: var(--menu-caption);
+    padding: 12px 8px 8px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    font-weight: 600;
+    margin-bottom: 4px;
+}
+
+.menuItems {
+    padding: 0;
+    font-weight: 500;
+    list-style: none;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.containerPerson {
+    height: 100%;
+    overflow-y: auto;
+    padding-bottom: 50px;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+    flex: 1;
+    min-height: 0;
+}
+
+.containerPerson::-webkit-scrollbar {
+    width: 0;
+}
+
+.containerPerson li {
+    margin-bottom: 4px;
+}
+
+.characterLink {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 10px;
+    border-radius: 8px;
+    text-decoration: none;
+    transition: all 0.25s ease;
+    color: var(--text-main);
+}
+
+.characterLink:hover {
+    background-color: var(--menu-hover);
+    color: var(--text-main);
+}
+
+.avatarRecent {
+    width: 28px;
+    height: 28px;
+    flex-shrink: 0;
+    border-radius: 50%;
+    object-fit: cover;
+    -webkit-user-select: none;
+    -ms-user-select: none;
+    user-select: none;
+    -webkit-user-drag: none;
+}
+
+.characterName {
+    font-size: 13px;
+    color: var(--text-main);
+    font-weight: 500;
+}
+
+.emptyMessage {
+    text-align: center;
+    font-size: 12px;
+    color: #9ca3af;
+    padding: 16px;
+}
+
+.skeletonItem {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 4px;
+}
+
+.skeletonCircle {
+    width: 28px;
+    height: 28px;
+    flex-shrink: 0;
+    background-color: #2a2a2a;
+    border-radius: 50%;
+    animation: pulseRecent 1.5s infinite ease-in-out;
+}
+
+.skeletonNameRow {
+    height: 12px;
+    background-color: #2a2a2a;
+    border-radius: 4px;
+    animation: pulseRecent 1.5s infinite ease-in-out;
+}
+
+@keyframes pulseRecent {
+    0% { opacity: 0.6; }
+    50% { opacity: 0.3; }
+    100% { opacity: 0.6; }
+}

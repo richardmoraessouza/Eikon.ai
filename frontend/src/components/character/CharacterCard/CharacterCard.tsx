@@ -3,11 +3,10 @@
 import { useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import Image from "next/image";
-import { FiMessageSquare, FiHeart, FiEdit2, FiUsers, FiMoreVertical, FiGlobe, FiLock } from "react-icons/fi";
+import { FiMessageSquare, FiEdit2, FiUsers, FiMoreVertical, FiGlobe, FiLock } from "react-icons/fi";
 import { useAuth } from "@/contexts/AuthContext/AuthContext";
 import { useProfileCharacters, type ProfileCharacter } from "@/hooks/useCharacters/useProfileCharacters";
 import { useCharacters } from "@/hooks/useCharacters/useCharacters";
-import { useSocial } from "@/hooks/useSocial/useSocial";
 import styles from "./CharacterCard.module.css";
 
 interface CharacterCardProps {
@@ -73,66 +72,9 @@ function CharacterCard({ type, abaAtiva, usuarioId: externalUsuarioId, hideFavor
     return null;
   }
 
-  const {
-    isLiked,
-    handleToggleLike,
-    getQuantityLikes
-  } = useSocial();
-
-  const [likesCount, setLikesCount] = useState<Record<string, number>>({});
   const [openMenuId, setOpenMenuId] = useState<string | null>(null);
   const [publicoOverride, setPublicoOverride] = useState<Record<number, boolean>>({});
   const menuRef = useRef<HTMLDivElement>(null);
-
-  useEffect(() => {
-    if (characters.length === 0) return;
-
-    setLikesCount(prev => {
-      const next = { ...prev };
-      let changed = false;
-      for (const character of characters) {
-        if (character.likes !== undefined && next[character.id] === undefined) {
-          next[character.id] = character.likes;
-          changed = true;
-        }
-      }
-      return changed ? next : prev;
-    });
-
-    let cancelled = false;
-
-    async function loadMissingLikes() {
-      const results = await Promise.all(
-        characters.map(async character => {
-          if (!character.public_id) {
-            console.warn('[CharacterCard] Ignoring character with invalid public_id:', character);
-            return null;
-          }
-
-          const total =
-            character.likes ?? (await getQuantityLikes(character.public_id));
-          return [character.public_id, total] as const;
-        })
-      );
-
-      if (cancelled) return;
-
-      setLikesCount(prev => {
-        const next = { ...prev };
-        for (const item of results) {
-          if (!item) continue;
-          const [id, total] = item;
-          if (next[id] === undefined) next[id] = total;
-        }
-        return next;
-      });
-    }
-
-    loadMissingLikes();
-    return () => {
-      cancelled = true;
-    };
-  }, [characters]);
 
   useEffect(() => {
     if (openMenuId === null) return;
@@ -158,32 +100,6 @@ function CharacterCard({ type, abaAtiva, usuarioId: externalUsuarioId, hideFavor
     }
 
     return true;
-  };
-
-  const handleLike = async (personagemId: string) => {
-    if (!requireAuth()) return;
-
-    const jaCurtido = isLiked(personagemId);
-
-    setLikesCount(prev => ({
-      ...prev,
-      [personagemId]: jaCurtido
-        ? Math.max(0, (prev[personagemId] ?? 0) - 1)
-        : (prev[personagemId] ?? 0) + 1
-    }));
-
-    try {
-      await handleToggleLike(personagemId);
-    } catch (err: any) {
-      setLikesCount(prev => ({
-        ...prev,
-        [personagemId]: jaCurtido
-          ? (prev[personagemId] ?? 0) + 1
-          : Math.max(0, (prev[personagemId] ?? 0) - 1)
-      }));
-      console.error("Erro ao dar like:", err);
-      if (err?.response?.status === 401) router.replace("/login");
-    }
   };
 
   const handleEdit = (p: ProfileCharacter) => {
@@ -265,11 +181,9 @@ function CharacterCard({ type, abaAtiva, usuarioId: externalUsuarioId, hideFavor
     <article className={styles.cardsPersonagens}>
       {characters.map((p: CharacterComVisibilidade, idx: number) => {
         const interactions = p.visualizacoes ?? 0;
-        const likes = likesCount[p.public_id] ?? p.likes ?? 0;
         const menuKey = p.public_id ?? String(p.id ?? `char-${idx}`);
         const menuOpen = openMenuId === menuKey;
         const canEdit = isOwnProfile && type === "meus-personagens";
-        const liked = isLiked(p.public_id);
         const publico = isPublicoPersonagem(p);
         const characterName = typeof p.nome === "string" && p.nome.trim() ? p.nome.trim() : "Foto do personagem";
 
@@ -309,21 +223,6 @@ function CharacterCard({ type, abaAtiva, usuarioId: externalUsuarioId, hideFavor
                   <FiMessageSquare size={12} aria-hidden="true" />
                   {formatInteractions(interactions)}
                 </span>
-
-                <span className={styles.metadataDot} aria-hidden="true">·</span>
-
-                <button
-                  type="button"
-                  className={`${styles.metadataItem} ${styles.metadataBtn} ${liked ? styles.metadataItemLiked : ""}`}
-                  aria-label={liked ? `Remover curtida de ${p.nome}` : `Curtir ${p.nome}`}
-                  onClick={(e) => {
-                    e.stopPropagation();
-                    handleLike(p.public_id);
-                  }}
-                >
-                  <FiHeart size={12} aria-hidden="true" />
-                  {formatInteractions(likes)}
-                </button>
               </div>
             </div>
 

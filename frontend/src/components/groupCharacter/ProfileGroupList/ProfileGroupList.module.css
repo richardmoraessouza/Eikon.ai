@@ -1,0 +1,87 @@
+.list {
+  width: 100%;
+  max-width: 640px;
+  display: flex;
+  flex-direction: column;
+}
+
+.group {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 14px 8px;
+  border-radius: 12px;
+  color: inherit;
+  text-decoration: none;
+  transition: background 0.15s ease;
+}
+
+.group:hover {
+  background: var(--menu-hover);
+}
+
+.avatar {
+  width: 56px;
+  height: 56px;
+  flex: 0 0 56px;
+  overflow: hidden;
+  border-radius: 50%;
+  background: var(--profile-border);
+}
+
+.avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.details {
+  min-width: 0;
+  flex: 1;
+}
+
+.name,
+.description,
+.date {
+  display: block;
+  overflow: hidden;
+  margin: 0;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.name {
+  color: var(--text-main);
+  font-size: 0.9375rem;
+  font-weight: 700;
+}
+
+.description,
+.date {
+  color: var(--profile-text-muted);
+  font-size: 0.8125rem;
+}
+
+.date {
+  margin-top: 3px;
+  font-size: 0.75rem;
+}
+
+.private {
+  display: flex;
+  flex: 0 0 auto;
+  color: var(--profile-text-accent);
+}
+
+.emptyState,
+.status {
+  width: 100%;
+  max-width: 640px;
+  padding: 24px;
+  color: var(--profile-text-muted);
+  text-align: center;
+}
+
+.emptyState svg {
+  margin: 0 auto 8px;
+}

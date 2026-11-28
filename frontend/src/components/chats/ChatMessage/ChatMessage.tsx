@@ -18,6 +18,7 @@ interface ChatMessageProps {
   onReply: (msg: ChatMessageType) => void;
   onDelete: (msg: ChatMessageType) => void;
   onPin: (msg: ChatMessageType) => void;
+  enableActions?: boolean;
 }
 
 export function ChatMessage({
@@ -28,6 +29,7 @@ export function ChatMessage({
   onReply,
   onDelete,
   onPin,
+  enableActions = true,
 }: ChatMessageProps) {
   const [menuOpen, setMenuOpen] = useState(false);
   const [menuPos, setMenuPos] = useState<{ top: number; left: number } | null>(null);
@@ -87,12 +89,12 @@ export function ChatMessage({
   const avatarSrc  = isUser ? (fotoPerfil || '/image/semPerfil.jpg') : (characterPhoto || '/image/semPerfil.jpg');
   const avatarAlt  = isUser ? (usuario ?? 'Você') : characterName;
   const framePath  = isUser ? userFramePath : charFramePath;
-  const senderLabel = isUser ? (usuario ?? 'Você') : characterName;
+  const senderLabel = isUser ? (usuario ?? 'Você') : (msg.authorName || characterName);
 
   return (
     <article
       className={`${styles.message} ${isUser ? styles.userMessage : styles.botMessage}`}
-      onDoubleClick={() => onReply(msg)}
+      onDoubleClick={enableActions ? () => onReply(msg) : undefined}
     >
       <div className={`${styles.messageCol} ${isUser ? styles.messageColUser : styles.messageColBot}`}>
 
@@ -160,15 +162,17 @@ export function ChatMessage({
           </div>
 
           {/* Botão menu — sem wrapper position:relative */}
-          <button className={styles.menuBtn} onClick={handleMenuToggle} style={{ alignSelf: 'center' }}>
-            <FiMoreVertical size={16} />
-          </button>
+          {enableActions && (
+            <button className={styles.menuBtn} onClick={handleMenuToggle} style={{ alignSelf: 'center' }}>
+              <FiMoreVertical size={16} />
+            </button>
+          )}
         </div>
 
       </div>
 
       {/* Menu renderizado via portal no body, position fixed */}
-      {menuOpen && menuPos && (
+      {enableActions && menuOpen && menuPos && (
         <div
           ref={menuRef}
           className={styles.contextMenu}

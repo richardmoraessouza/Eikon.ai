@@ -1,0 +1,380 @@
+.cardsGroup {
+  width: 95%;
+  min-width: 0;
+  box-sizing: border-box;
+}
+
+@media (min-width: 750px) {
+  .cardsGroup {
+    width: 80%;
+  }
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 12px;
+  color: var(--text-main);
+}
+
+.header h2 {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  font-size: 17px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+.header h2 svg {
+  width: 17px;
+  height: 17px;
+}
+
+.headerArrow {
+  width: 16px;
+  height: 16px;
+}
+
+.carousel {
+  display: flex;
+  width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+  gap: 6px;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-behavior: smooth;
+  scroll-snap-type: x proximity;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+  cursor: grab;
+  user-select: none;
+  padding: 2px 2px 10px;
+}
+
+.carousel:active {
+  cursor: grabbing;
+}
+
+.carousel::-webkit-scrollbar {
+  display: none;
+}
+
+.card,
+.skeletonCard {
+  position: relative;
+  flex: 0 0 142px;
+  height: 198px;
+  min-width: 0;
+  overflow: hidden;
+  border-radius: 16px;
+  scroll-snap-align: start;
+}
+
+.card {
+  display: block;
+  color: #fff;
+  text-decoration: none;
+  cursor: pointer;
+  isolation: isolate;
+  background: var(--profile-border);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.25);
+}
+
+.imageWrapper {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  background: var(--profile-border);
+}
+
+.imageWrapper::after {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: linear-gradient(
+    180deg,
+    rgba(0, 0, 0, 0.08) 25%,
+    rgba(0, 0, 0, 0.18) 48%,
+    rgba(0, 0, 0, 0.86) 100%
+  );
+  content: '';
+  pointer-events: none;
+  transition: background 0.24s ease;
+}
+
+.card:hover .imageWrapper::after {
+  background: rgba(0, 0, 0, 0.48);
+}
+
+.image {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  pointer-events: none;
+  transition: transform 0.35s ease;
+}
+
+.card:hover .image {
+  transform: scale(1.04);
+}
+
+.groupBadge {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  z-index: 2;
+  display: grid;
+  width: 22px;
+  height: 22px;
+  place-items: center;
+  border-radius: 4px;
+  background: rgba(255, 255, 255, 0.94);
+  color: #27272a;
+}
+
+.groupBadge svg {
+  width: 14px;
+  height: 14px;
+}
+
+.cardContent {
+  position: absolute;
+  right: 8px;
+  bottom: 9px;
+  left: 8px;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  transition: bottom 0.24s ease, top 0.24s ease;
+}
+
+.card:hover .cardContent {
+  top: 10px;
+  bottom: auto;
+}
+
+.textContent {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  width: 100%;
+  min-width: 0;
+  overflow: hidden;
+}
+
+.name {
+  flex: 0 1 auto;
+  min-width: 0;
+  margin: 0;
+  overflow: hidden;
+  color: #fff;
+  font-size: 12px;
+  font-weight: bold;
+  line-height: 1.3;
+  text-overflow: ellipsis;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+}
+
+.characterImage {
+  display: block;
+  flex: 0 0 36px;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.description {
+  position: static;
+  width: auto;
+  max-width: 100%;
+  min-width: 0;
+  z-index: 3;
+  margin: 3px 0 0;
+  opacity: 1;
+  overflow: hidden;
+  color: rgba(255, 255, 255, 0.82);
+  font-size: 10px;
+  line-height: 1.3;
+  text-overflow: ellipsis;
+  overflow-wrap: anywhere;
+  white-space: nowrap;
+  transition: opacity 0.24s ease;
+}
+
+.hoverDescription {
+  position: absolute;
+  top: 54px;
+  right: 10px;
+  bottom: 58px;
+  left: 10px;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0;
+  opacity: 0;
+  overflow: hidden;
+  color: #fff;
+  font-size: 11px;
+  line-height: 1.45;
+  text-align: center;
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.75);
+  white-space: normal;
+  overflow-wrap: anywhere;
+  transition: opacity 0.24s ease;
+  pointer-events: none;
+}
+
+.card:hover .hoverDescription {
+  opacity: 1;
+}
+
+.card:hover .description {
+  opacity: 0;
+}
+
+@media (hover: none) {
+  .description {
+    position: static;
+    margin: 3px 0 0;
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.characterCount {
+  display: inline-flex;
+  align-items: center;
+  align-self: flex-start;
+  gap: 5px;
+  max-width: 100%;
+  color: rgba(255, 255, 255, 0.92);
+  font-size: 9px;
+  line-height: 1.25;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.characterCount svg {
+  width: 15px;
+  height: 15px;
+  flex: 0 0 15px;
+  padding: 2px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.95);
+  color: #27272a;
+}
+
+.status {
+  margin: 0;
+  padding: 16px 0;
+  color: var(--profile-text-muted);
+  font-size: 14px;
+}
+
+.skeletonImage,
+.skeletonContent span {
+  background: linear-gradient(
+    90deg,
+    var(--profile-border) 0%,
+    var(--input-bg) 50%,
+    var(--profile-border) 100%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 1.4s ease-in-out infinite;
+}
+
+.skeletonImage {
+  position: absolute;
+  inset: 0;
+}
+
+.skeletonCard::after {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, transparent 35%, rgba(0, 0, 0, 0.82) 100%);
+  content: '';
+  pointer-events: none;
+}
+
+.skeletonContent {
+  position: absolute;
+  right: 9px;
+  bottom: 14px;
+  left: 9px;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+
+.skeletonContent span {
+  width: 90%;
+  height: 10px;
+  border-radius: 6px;
+}
+
+.skeletonContent span:nth-child(2) {
+  width: 58%;
+  height: 8px;
+}
+
+.status[role='alert'] {
+  color: var(--error-color, #ef4444);
+}
+
+.retry {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--text-main);
+  font: inherit;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: 200% 0;
+  }
+
+  100% {
+    background-position: -200% 0;
+  }
+}
+
+@media (max-width: 500px) {
+  .card,
+  .skeletonCard {
+    flex-basis: min(38vw, 142px);
+    width: min(38vw, 142px);
+    height: min(53vw, 198px);
+  }
+}
+
+@media (min-width: 1024px) {
+  .card,
+  .skeletonCard {
+    flex-basis: 180px;
+    width: 300px;
+    height: 300px;
+  }
+}

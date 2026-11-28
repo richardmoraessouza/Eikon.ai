@@ -245,9 +245,14 @@
 }
 
 .panelTopBar h2 {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
   margin: 0;
   font-size: 16px;
   font-weight: 600;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 .closeButton {
@@ -409,6 +414,21 @@
 
 }
 
+.characterSelectButton {
+  width: 100%;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.characterSelectButton:focus-visible {
+  outline: 2px solid var(--input-focus-border, #008069);
+  outline-offset: -2px;
+}
+
 .characterAvatar {
   display: grid;
   width: 42px;
@@ -474,6 +494,11 @@
   margin: 0;
   font-size: 14px;
   overflow-wrap: anywhere;
+}
+
+.characterFactValue {
+  line-height: 1.55;
+  white-space: pre-wrap;
 }
 
 /* Drawer entrance animation and responsive menu/mobile adjustments. */

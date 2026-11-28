@@ -56,7 +56,7 @@ function ExistingCharacterPicker({
                 <div className={styles.header}>
                     <div>
                         <h2 id="character-picker-title">Adicionar personagem existente</h2>
-                        <p>A IA vai resumir o personagem escolhido para incluí-lo na conversa do grupo.</p>
+                        <p>Os dados cadastrados serão copiados para o grupo e você poderá ajustá-los antes de criar.</p>
                     </div>
                     <button
                         type="button"

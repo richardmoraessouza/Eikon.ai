@@ -1,7 +1,7 @@
 "use client";
 
 import { type KeyboardEvent as ReactKeyboardEvent, useCallback, useEffect, useRef, useState } from 'react';
-import { FiInfo, FiLock, FiUsers, FiX } from 'react-icons/fi';
+import { FiArrowLeft, FiInfo, FiLock, FiUsers, FiX } from 'react-icons/fi';
 import Image from 'next/image';
 import { ChatInput } from '@/components/chats/ChatInput/ChatInput';
 import { ChatMessage } from '@/components/chats/ChatMessage/ChatMessage';
@@ -12,7 +12,7 @@ import { getMiniProfileService } from '@/services/users/userService';
 import { useMenu } from '@/contexts/MenuContext/MenuContext';
 import { useAuth } from '@/contexts/AuthContext/AuthContext';
 import type { ChatMessage as ChatMessageType } from '@/types/chat/chat';
-import type { GroupChat, GroupChatMessage } from '@/types/groupCharacter/groupCharacter';
+import type { GroupCharacter, GroupChat, GroupChatMessage } from '@/types/groupCharacter/groupCharacter';
 import styles from './profile_group.module.css';
 
 type ProfileGroupProps = {
@@ -44,6 +44,7 @@ function ProfileGroupContent({ groupId }: ProfileGroupProps) {
     const [group, setGroup] = useState<GroupChat | null>(null);
     const [isLoading, setIsLoading] = useState(true);
     const [loadError, setLoadError] = useState('');
+    const [selectedCharacter, setSelectedCharacter] = useState<GroupCharacter | null>(null);
     const [groupCreator, setGroupCreator] = useState<{
         userId: number;
         name: string;
@@ -152,17 +153,21 @@ function ProfileGroupContent({ groupId }: ProfileGroupProps) {
 
         const handleKeyDown = (event: KeyboardEvent) => {
             if (event.key === 'Escape') {
-                setIsDescriptionExpanded(false);
-                setIsProfileOpen(false);
+                if (selectedCharacter) {
+                    setSelectedCharacter(null);
+                } else {
+                    setIsDescriptionExpanded(false);
+                    setIsProfileOpen(false);
+                }
             }
         };
 
         window.addEventListener('keydown', handleKeyDown);
         return () => window.removeEventListener('keydown', handleKeyDown);
-    }, [isProfileOpen]);
+    }, [isProfileOpen, selectedCharacter]);
 
     useEffect(() => {
-        if (!isProfileOpen || !group?.describe_group?.trim()) {
+        if (!isProfileOpen || selectedCharacter || !group?.describe_group?.trim()) {
             return;
         }
 
@@ -181,7 +186,7 @@ function ProfileGroupContent({ groupId }: ProfileGroupProps) {
             window.cancelAnimationFrame(animationFrame);
             resizeObserver.disconnect();
         };
-    }, [group?.describe_group, isProfileOpen]);
+    }, [group?.describe_group, isProfileOpen, selectedCharacter]);
 
     // Send one user message and append the group characters' generated replies.
     const handleSendMessage = async () => {
@@ -232,6 +237,7 @@ function ProfileGroupContent({ groupId }: ProfileGroupProps) {
                     className={styles.groupButton}
                     onClick={() => {
                         setIsDescriptionExpanded(false);
+                        setSelectedCharacter(null);
                         setIsProfileOpen(true);
                     }}
                     aria-label="Abrir informações do grupo"
@@ -298,6 +304,7 @@ function ProfileGroupContent({ groupId }: ProfileGroupProps) {
                                         className={styles.detailsButton}
                                         onClick={() => {
                                             setIsDescriptionExpanded(false);
+                                            setSelectedCharacter(null);
                                             setIsProfileOpen(true);
                                         }}
                                     >
@@ -351,133 +358,207 @@ function ProfileGroupContent({ groupId }: ProfileGroupProps) {
                         className={styles.backdrop}
                         onClick={() => {
                             setIsDescriptionExpanded(false);
+                            setSelectedCharacter(null);
                             setIsProfileOpen(false);
                         }}
                         aria-label="Fechar dados do grupo"
                     />
                     <aside
                         className={styles.profilePanel}
-                        aria-label="Dados do grupo"
+                        aria-label={selectedCharacter ? `Perfil de ${selectedCharacter.name}` : 'Dados do grupo'}
                         aria-modal="true"
                         role="dialog"
                     >
-                        {/* The panel summarizes group identity, characters, privacy, and settings. */}
                         <div className={styles.panelTopBar}>
-                            <button
-                                type="button"
-                                className={styles.closeButton}
-                                onClick={() => {
-                                    setIsDescriptionExpanded(false);
-                                    setIsProfileOpen(false);
-                                }}
-                                aria-label="Fechar"
-                            >
-                                <FiX size={20} />
-                            </button>
-                            <h2>Dados do grupo</h2>
+                            {selectedCharacter ? (
+                                <button
+                                    type="button"
+                                    className={styles.closeButton}
+                                    onClick={() => setSelectedCharacter(null)}
+                                    aria-label="Voltar para dados do grupo"
+                                >
+                                    <FiArrowLeft size={20} />
+                                </button>
+                            ) : (
+                                <button
+                                    type="button"
+                                    className={styles.closeButton}
+                                    onClick={() => {
+                                        setIsDescriptionExpanded(false);
+                                        setIsProfileOpen(false);
+                                    }}
+                                    aria-label="Fechar"
+                                >
+                                    <FiX size={20} />
+                                </button>
+                            )}
+                            <h2>{selectedCharacter?.name || 'Dados do grupo'}</h2>
+                            {selectedCharacter && (
+                                <button
+                                    type="button"
+                                    className={styles.closeButton}
+                                    onClick={() => {
+                                        setSelectedCharacter(null);
+                                        setIsProfileOpen(false);
+                                    }}
+                                    aria-label="Fechar perfil do personagem"
+                                >
+                                    <FiX size={20} />
+                                </button>
+                            )}
                         </div>
 
                         <div className={styles.panelContent}>
-                            <section className={styles.groupSummary}>
-                                <Image
-                                    className={styles.profileAvatar}
-                                    src={group.image_url || '/image/group_without_a_photo.png'}
-                                    alt={`Foto do grupo ${group.name_group}`}
-                                    width={112}
-                                    height={112}
-                                    unoptimized
-                                />
-                                <h3>{group.name_group}</h3>
-                                <p className={styles.memberCount}>
-                                    Grupo · membros: {(group.personagens?.length ?? 0) + 1}
-                                </p>
-
-                                <div className={styles.groupDescription}>
-                                    <p
-                                        ref={descriptionRef}
-                                        className={
-                                            isDescriptionExpanded
-                                                ? styles.descriptionExpanded
-                                                : styles.descriptionClamped
-                                        }
-                                    >
-                                        {group.describe_group?.trim() || 'Não tem descrição'}
-                                    </p>
-                                    {group.describe_group?.trim() && isDescriptionOverflowing && (
-                                        <button
-                                            type="button"
-                                            className={styles.descriptionToggle}
-                                            aria-expanded={isDescriptionExpanded}
-                                            onClick={() => setIsDescriptionExpanded((expanded) => !expanded)}
-                                        >
-                                            {isDescriptionExpanded ? 'Ver menos' : 'Ver mais'}
-                                        </button>
-                                    )}
-                                </div>
-
-                            </section>
-
-                            <section className={styles.infoSection}>
-                                <h3>Membros · {(group.personagens?.length ?? 0) + 1}</h3>
-                                <ul className={styles.characterList}>
-                                    <li className={styles.characterItem} key="group-creator">
+                            {selectedCharacter ? (
+                                <>
+                                    <section className={styles.groupSummary}>
                                         <Image
-                                            className={styles.characterAvatarImage}
-                                            src={groupCreatorPhoto || '/image/semPerfil.jpg'}
-                                            alt=""
-                                            width={42}
-                                            height={42}
+                                            className={styles.profileAvatar}
+                                            src={selectedCharacter.profile_image || '/image/semPerfil.jpg'}
+                                            alt={`Foto de ${selectedCharacter.name}`}
+                                            width={112}
+                                            height={112}
                                             unoptimized
                                         />
-                                        <span className={styles.characterDetails}>
-                                            <strong>Você</strong>
-                                        </span>
-                                    </li>
-                                    {(group.personagens ?? []).map((character, index) => (
-                                        <li className={styles.characterItem} key={`${character.name}-${index}`}>
-                                            <Image
-                                                className={styles.characterAvatarImage}
-                                                src={character.profile_image || '/image/semPerfil.jpg'}
-                                                alt=""
-                                                width={42}
-                                                height={42}
-                                                unoptimized
-                                            />
-                                            <span className={styles.characterDetails}>
-                                                <strong>{character.name}</strong>
-                                            </span>
-                                        </li>
-                                    ))}
-                                </ul>
-                            </section>
+                                        <h3>{selectedCharacter.name}</h3>
+                                    </section>
+                                    <section className={styles.infoSection}>
+                                        <dl className={styles.groupFacts}>
+                                            {[
+                                                { label: 'Bio', value: selectedCharacter.bio },
+                                                { label: 'Descrição', value: selectedCharacter.description },
+                                                { label: 'Personalidade', value: selectedCharacter.personality },
+                                                { label: 'História / Backstory', value: selectedCharacter.backstory },
+                                                { label: 'Regras', value: selectedCharacter.rules },
+                                            ]
+                                                .filter((detail) => detail.value?.trim())
+                                                .map((detail) => (
+                                                    <div key={detail.label}>
+                                                        <dt>{detail.label}</dt>
+                                                        <dd className={styles.characterFactValue}>{detail.value}</dd>
+                                                    </div>
+                                                ))}
+                                        </dl>
+                                        {!selectedCharacter.bio?.trim() &&
+                                            !selectedCharacter.description?.trim() &&
+                                            !selectedCharacter.personality?.trim() &&
+                                            !selectedCharacter.backstory?.trim() &&
+                                            !selectedCharacter.rules?.trim() && (
+                                                <p>Este personagem ainda não tem detalhes cadastrados.</p>
+                                            )}
+                                    </section>
+                                </>
+                            ) : (
+                                <>
+                                    <section className={styles.groupSummary}>
+                                        <Image
+                                            className={styles.profileAvatar}
+                                            src={group.image_url || '/image/group_without_a_photo.png'}
+                                            alt={`Foto do grupo ${group.name_group}`}
+                                            width={112}
+                                            height={112}
+                                            unoptimized
+                                        />
+                                        <h3>{group.name_group}</h3>
+                                        <p className={styles.memberCount}>
+                                            Grupo · membros: {(group.personagens?.length ?? 0) + 1}
+                                        </p>
 
-                            <section className={styles.infoSection}>
-                                <h3>Informações</h3>
-                                <dl className={styles.groupFacts}>
-                                    <div>
-                                        <dt><FiLock aria-hidden="true" /> Privacidade</dt>
-                                        <dd>{group.is_private ? 'Privado' : 'Público'}</dd>
-                                    </div>
-                                    {group.style_group && (
-                                        <div>
-                                            <dt>Estilo da conversa</dt>
-                                            <dd>{group.style_group}</dd>
+                                        <div className={styles.groupDescription}>
+                                            <p
+                                                ref={descriptionRef}
+                                                className={
+                                                    isDescriptionExpanded
+                                                        ? styles.descriptionExpanded
+                                                        : styles.descriptionClamped
+                                                }
+                                            >
+                                                {group.describe_group?.trim() || 'Não tem descrição'}
+                                            </p>
+                                            {group.describe_group?.trim() && isDescriptionOverflowing && (
+                                                <button
+                                                    type="button"
+                                                    className={styles.descriptionToggle}
+                                                    aria-expanded={isDescriptionExpanded}
+                                                    onClick={() => setIsDescriptionExpanded((expanded) => !expanded)}
+                                                >
+                                                    {isDescriptionExpanded ? 'Ver menos' : 'Ver mais'}
+                                                </button>
+                                            )}
                                         </div>
-                                    )}
-                                    {group.create_time_group && (
-                                        <div>
-                                            <dt>Criado em</dt>
-                                            <dd>{formatCreatedAt(group.create_time_group)}</dd>
-                                        </div>
-                                    )}
-                                    {!!group.tags_group?.length && (
-                                        <div>
-                                            <dt>Tags</dt>
-                                            <dd>{group.tags_group.join(', ')}</dd>
-                                        </div>
-                                    )}
-                                </dl>
-                            </section>
+                                    </section>
+
+                                    <section className={styles.infoSection}>
+                                        <h3>Membros · {(group.personagens?.length ?? 0) + 1}</h3>
+                                        <ul className={styles.characterList}>
+                                            <li className={styles.characterItem} key="group-creator">
+                                                <Image
+                                                    className={styles.characterAvatarImage}
+                                                    src={groupCreatorPhoto || '/image/semPerfil.jpg'}
+                                                    alt=""
+                                                    width={42}
+                                                    height={42}
+                                                    unoptimized
+                                                />
+                                                <span className={styles.characterDetails}>
+                                                    <strong>Você</strong>
+                                                </span>
+                                            </li>
+                                            {(group.personagens ?? []).map((character, index) => (
+                                                <li key={`${character.name}-${index}`}>
+                                                    <button
+                                                        type="button"
+                                                        className={`${styles.characterItem} ${styles.characterSelectButton}`}
+                                                        onClick={() => setSelectedCharacter(character)}
+                                                        aria-haspopup="dialog"
+                                                        aria-label={`Ver perfil de ${character.name}`}
+                                                    >
+                                                        <Image
+                                                            className={styles.characterAvatarImage}
+                                                            src={character.profile_image || '/image/semPerfil.jpg'}
+                                                            alt=""
+                                                            width={42}
+                                                            height={42}
+                                                            unoptimized
+                                                        />
+                                                        <span className={styles.characterDetails}>
+                                                            <strong>{character.name}</strong>
+                                                        </span>
+                                                    </button>
+                                                </li>
+                                            ))}
+                                        </ul>
+                                    </section>
+
+                                    <section className={styles.infoSection}>
+                                        <h3>Informações</h3>
+                                        <dl className={styles.groupFacts}>
+                                            <div>
+                                                <dt><FiLock aria-hidden="true" /> Privacidade</dt>
+                                                <dd>{group.is_private ? 'Privado' : 'Público'}</dd>
+                                            </div>
+                                            {group.style_group && (
+                                                <div>
+                                                    <dt>Estilo da conversa</dt>
+                                                    <dd>{group.style_group}</dd>
+                                                </div>
+                                            )}
+                                            {group.create_time_group && (
+                                                <div>
+                                                    <dt>Criado em</dt>
+                                                    <dd>{formatCreatedAt(group.create_time_group)}</dd>
+                                                </div>
+                                            )}
+                                            {!!group.tags_group?.length && (
+                                                <div>
+                                                    <dt>Tags</dt>
+                                                    <dd>{group.tags_group.join(', ')}</dd>
+                                                </div>
+                                            )}
+                                        </dl>
+                                    </section>
+                                </>
+                            )}
                         </div>
                     </aside>
                 </>

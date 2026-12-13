@@ -504,6 +504,73 @@
   white-space: pre-wrap;
 }
 
+.characterProfileSummary {
+  padding: 26px 22px 22px;
+  border-bottom: 1px solid var(--profile-border, #e4e4e7);
+}
+
+.characterProfileAvatar {
+  margin-bottom: 12px;
+  box-shadow: 0 4px 16px rgb(0 0 0 / 16%);
+}
+
+.characterProfileName {
+  font-size: 20px;
+  letter-spacing: -0.3px;
+}
+
+.characterProfileActions {
+  display: grid;
+  width: 100%;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  margin-top: 14px;
+}
+
+.characterProfileAction {
+  display: inline-flex;
+  min-height: 42px;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  border: 1px solid var(--profile-border, #e4e4e7);
+  border-radius: 10px;
+  background: var(--profile-modal-bg, #fff);
+  color: var(--text-main, #18181b);
+  font: inherit;
+  font-size: 13px;
+  font-weight: 650;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background 0.2s ease, border-color 0.2s ease;
+}
+
+.characterProfileAction:focus-visible {
+  outline: 2px solid var(--input-focus-border, #008069);
+  outline-offset: 2px;
+}
+
+.characterProfileDetails {
+  padding: 18px 0;
+  border-top: 0;
+}
+
+.characterDetailCard {
+  gap: 7px;
+  padding: 12px 14px;
+  border: 1px solid var(--profile-border, #e4e4e7);
+  border-radius: 10px;
+  background: var(--profile-description-bg, transparent);
+}
+
+.characterDetailCard dt {
+  color: var(--text-main, #18181b);
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+}
+
 /* Drawer entrance animation and responsive menu/mobile adjustments. */
 @keyframes slideIn {
   from { transform: translateX(20px); opacity: 0; }

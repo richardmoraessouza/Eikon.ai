@@ -1,0 +1,223 @@
+"use client";
+
+import { type KeyboardEvent as ReactKeyboardEvent, useCallback, useEffect, useRef, useState } from 'react';
+import { useAuth } from '@/contexts/AuthContext/AuthContext';
+import { useGroupCharacter } from '@/hooks/useGroupCharacter/useGroupCharacter';
+import { searchCharacterById } from '@/services/characters/characters';
+import { getMiniProfileService } from '@/services/users/userService';
+import type { ChatMessage } from '@/types/chat/chat';
+import type { GroupCharacter, GroupChat } from '@/types/groupCharacter/groupCharacter';
+import { getErrorMessage, toChatMessage } from './profile_group.utils';
+
+export function useProfileGroup(groupId: string | number) {
+    const { getGroupCharacter, getGroupChatMessages, sendGroupChatMessage } = useGroupCharacter();
+    const { usuario: authenticatedUserName, usuarioId, username, fotoPerfil } = useAuth();
+    const [group, setGroup] = useState<GroupChat | null>(null);
+    const [sourceCharacterPhotos, setSourceCharacterPhotos] = useState<Record<string, string>>({});
+    const [isLoading, setIsLoading] = useState(true);
+    const [loadError, setLoadError] = useState('');
+    const [selectedCharacter, setSelectedCharacter] = useState<GroupCharacter | null>(null);
+    const [groupCreator, setGroupCreator] = useState<{
+        userId: number;
+        name: string;
+        photo?: string | null;
+    } | null>(null);
+    const [isProfileOpen, setIsProfileOpen] = useState(false);
+    const [messages, setMessages] = useState<ChatMessage[]>([]);
+    const [message, setMessage] = useState('');
+    const [isLoadingMessages, setIsLoadingMessages] = useState(true);
+    const [isSending, setIsSending] = useState(false);
+    const [messageError, setMessageError] = useState('');
+    const messageListRef = useRef<HTMLElement | null>(null);
+    const requestedSourcePhotosRef = useRef(new Set<string>());
+
+    useEffect(() => {
+        let isCurrent = true;
+
+        getGroupCharacter(groupId)
+            .then((result) => {
+                if (isCurrent) setGroup(result);
+            })
+            .catch((error: unknown) => {
+                if (!isCurrent) return;
+                console.error('[ProfileGroup] Erro ao carregar o grupo:', error);
+                setLoadError(getErrorMessage(error, 'Não foi possível carregar os dados do grupo.'));
+            })
+            .finally(() => {
+                if (isCurrent) setIsLoading(false);
+            });
+
+        return () => {
+            isCurrent = false;
+        };
+    }, [getGroupCharacter, groupId]);
+
+    useEffect(() => {
+        let isCurrent = true;
+        const charactersWithoutPhoto = (group?.personagens ?? []).filter((character) => {
+            const sourceId = character.source_character_public_id;
+            if (!sourceId || character.profile_image?.trim()) return false;
+            if (requestedSourcePhotosRef.current.has(sourceId)) return false;
+            requestedSourcePhotosRef.current.add(sourceId);
+            return true;
+        });
+
+        if (charactersWithoutPhoto.length === 0) return;
+
+        void Promise.all(
+            charactersWithoutPhoto.map(async (character) => {
+                const sourceId = character.source_character_public_id!;
+                try {
+                    const sourceCharacter = await searchCharacterById(sourceId);
+                    return { sourceId, photo: sourceCharacter.fotoia };
+                } catch (error) {
+                    console.error(`[ProfileGroup] Erro ao carregar a foto do personagem ${sourceId}:`, error);
+                    return { sourceId, photo: undefined };
+                }
+            })
+        ).then((results) => {
+            if (!isCurrent) return;
+            setSourceCharacterPhotos((current) => ({
+                ...current,
+                ...Object.fromEntries(
+                    results
+                        .filter((result): result is { sourceId: string; photo: string } => Boolean(result.photo))
+                        .map(({ sourceId, photo }) => [sourceId, photo])
+                ),
+            }));
+        });
+
+        return () => {
+            isCurrent = false;
+        };
+    }, [group?.personagens]);
+
+    useEffect(() => {
+        if (!group?.create_user || group.create_user === usuarioId) return;
+
+        let isCurrent = true;
+        getMiniProfileService(group.create_user)
+            .then((creator) => {
+                if (isCurrent) {
+                    setGroupCreator({
+                        userId: group.create_user,
+                        name: creator.nome || creator.username || 'Usuário do grupo',
+                        photo: creator.foto,
+                    });
+                }
+            })
+            .catch((error: unknown) => {
+                console.error('[ProfileGroup] Erro ao carregar o criador do grupo:', error);
+                if (isCurrent) setGroupCreator({ userId: group.create_user, name: 'Usuário do grupo', photo: null });
+            });
+
+        return () => {
+            isCurrent = false;
+        };
+    }, [group?.create_user, usuarioId]);
+
+    useEffect(() => {
+        let isCurrent = true;
+
+        getGroupChatMessages(groupId)
+            .then((result) => {
+                if (isCurrent) setMessages(result.map(toChatMessage));
+            })
+            .catch((error: unknown) => {
+                if (!isCurrent) return;
+                console.error('[ProfileGroup] Erro ao carregar mensagens:', error);
+                setMessageError('Não foi possível carregar as mensagens do grupo.');
+            })
+            .finally(() => {
+                if (isCurrent) setIsLoadingMessages(false);
+            });
+
+        return () => {
+            isCurrent = false;
+        };
+    }, [getGroupChatMessages, groupId]);
+
+    useEffect(() => {
+        messageListRef.current?.scrollTo({
+            top: messageListRef.current.scrollHeight,
+            behavior: 'smooth',
+        });
+    }, [messages.length, isLoadingMessages]);
+
+    useEffect(() => {
+        if (!isProfileOpen) return;
+
+        const handleKeyDown = (event: KeyboardEvent) => {
+            if (event.key === 'Escape' && selectedCharacter) setSelectedCharacter(null);
+        };
+
+        window.addEventListener('keydown', handleKeyDown);
+        return () => window.removeEventListener('keydown', handleKeyDown);
+    }, [isProfileOpen, selectedCharacter]);
+
+    const handleSendMessage = useCallback(async () => {
+        const trimmedMessage = message.trim();
+        if (!trimmedMessage || isSending) return;
+
+        setIsSending(true);
+        setMessageError('');
+        try {
+            const result = await sendGroupChatMessage(groupId, trimmedMessage);
+            setMessages((current) => [
+                ...current,
+                toChatMessage(result.userMessage),
+                ...result.replies.map(toChatMessage),
+            ]);
+            setMessage('');
+        } catch (error) {
+            console.error('[ProfileGroup] Erro ao enviar mensagem:', error);
+            setMessageError(getErrorMessage(error, 'Não foi possível enviar a mensagem. Tente novamente.'));
+        } finally {
+            setIsSending(false);
+        }
+    }, [groupId, isSending, message, sendGroupChatMessage]);
+
+    const handleInputKeyPress = (event: ReactKeyboardEvent<HTMLInputElement>) => {
+        if (event.key === 'Enter' && !event.shiftKey) {
+            event.preventDefault();
+            void handleSendMessage();
+        }
+    };
+
+    const getCharacterPhoto = useCallback((character: GroupCharacter | undefined) =>
+        character?.profile_image?.trim() ||
+        sourceCharacterPhotos[character?.source_character_public_id ?? ''] ||
+        '/image/semPerfil.jpg',
+    [sourceCharacterPhotos]);
+
+    const loadedGroupCreator = groupCreator?.userId === group?.create_user ? groupCreator : null;
+    const isCurrentUserCreator = group?.create_user === usuarioId && usuarioId !== null;
+    const groupCreatorName = isCurrentUserCreator
+        ? authenticatedUserName || username || loadedGroupCreator?.name || ''
+        : loadedGroupCreator?.name ?? '';
+    const groupCreatorPhoto = isCurrentUserCreator
+        ? fotoPerfil || loadedGroupCreator?.photo
+        : loadedGroupCreator?.photo;
+
+    return {
+        group,
+        isLoading,
+        loadError,
+        messages,
+        isLoadingMessages,
+        messageError,
+        message,
+        setMessage,
+        isSending,
+        isProfileOpen,
+        setIsProfileOpen,
+        selectedCharacter,
+        setSelectedCharacter,
+        messageListRef,
+        handleSendMessage,
+        handleInputKeyPress,
+        getCharacterPhoto,
+        groupCreatorName,
+        groupCreatorPhoto,
+    };
+}

@@ -21,6 +21,12 @@
     background: var(--settings-bg);
     color: var(--text-main);
     box-shadow: var(--card-shadow);
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+}
+
+.picker::-webkit-scrollbar {
+    display: none;
 }
 
 .header {

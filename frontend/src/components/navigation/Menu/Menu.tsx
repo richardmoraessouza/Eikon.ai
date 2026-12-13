@@ -3,6 +3,7 @@
 import { useEffect, useState, useRef } from 'react';
 import styles from './Menu.module.css';
 import Image from 'next/image';
+import SafeImage from '@/components/common/SafeImage/SafeImage';
 import { FiSearch, FiPlusCircle, FiUserPlus, FiLogIn, FiLogOut, FiSettings, FiUser, FiAward, FiUsers } from "react-icons/fi";
 import Link from 'next/link';
 import Recents from '@/components/navigation/Menu/Recents/Recents';
@@ -165,7 +166,7 @@ function Menu({ onMenuToggle }: MenuProps) {
                                 {isLoggedIn ? (
                                     <div className='flex flex-row items-center gap-2'>
                                         <div className={styles.avatarWrapper}>
-                                            <Image
+                                            <SafeImage
                                                 src={profilePhoto || '/image/semPerfil.jpg'}
                                                 alt='Profile'
                                                 className={styles.avatarMenu}

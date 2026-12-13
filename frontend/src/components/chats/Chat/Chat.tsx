@@ -78,7 +78,7 @@ function Chat() {
       try {
         await navigator.share({
           title: character?.nome ?? 'Personagem',
-          text: `Conheça ${character?.nome ?? 'este personagem'}!`,
+          text: `Meet ${character?.nome ?? 'this character'}!`,
           url,
         });
       } catch {
@@ -91,13 +91,13 @@ function Chat() {
   };
 
   const handleLimparConversa = async () => {
-    const confirmar = window.confirm('Tem certeza que deseja apagar toda a conversa com este personagem? Essa ação não pode ser desfeita.');
+    const confirmar = window.confirm('Are you sure you want to delete the entire conversation with this character? This action cannot be undone.');
     if (!confirmar) return;
 
     try {
       await clearChat();
     } catch (err) {
-      alert(err instanceof Error ? err.message : 'Não foi possível limpar a conversa.');
+      alert(err instanceof Error ? err.message : 'Unable to clear the conversation.');
     }
   };
 

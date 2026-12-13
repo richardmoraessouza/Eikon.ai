@@ -77,7 +77,7 @@ const CookieBanner: React.FC<CookieBannerProps> = ({ autoShow = true, position =
     <div className={`${styles.cookieBanner} ${styles[position]}`} role="dialog" aria-label="Cookie consent dialog">
       <div className={styles.container}>
         <div className={styles.header}>
-          <h2>Preferências de Cookies</h2>
+          <h2>Cookie Preferences</h2>
           <button
             className={styles.closeButton}
             onClick={() => {
@@ -118,7 +118,7 @@ const CookieBanner: React.FC<CookieBannerProps> = ({ autoShow = true, position =
                   <label className={styles.cookieLabel}>
                     <input type="checkbox" checked={true} disabled aria-label="Cookies essenciais" />
                     <span className={styles.cookieName}>Essenciais</span>
-                    <span className={styles.cookieBadge}>Obrigatório</span>
+                    <span className={styles.cookieBadge}>Required</span>
                   </label>
                 </div>
                 <p className={styles.cookieDescription}>

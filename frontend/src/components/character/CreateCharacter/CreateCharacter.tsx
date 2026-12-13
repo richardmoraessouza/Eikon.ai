@@ -165,7 +165,7 @@ function CreateCharacter() {
         if (!file) return;
 
         if (!file.type.startsWith('image/')) {
-            setErro('Selecione um arquivo de imagem válido.');
+            setErro('Select a valid image file.');
             event.target.value = '';
             return;
         }
@@ -205,7 +205,7 @@ function CreateCharacter() {
     const validarFormulario = () => {
         if (!nome.trim()) return "Por favor, insira o nome do personagem.";
         if (nome.length < 2) return "O nome deve ter pelo menos 2 caracteres.";
-        if (isFiccional && !obra.trim()) return "Personagens fictícios precisam de uma obra/universo.";
+        if (isFiccional && !obra.trim()) return "Fictional characters require a work or universe.";
         return null;
     };
 
@@ -222,12 +222,12 @@ function CreateCharacter() {
         }
 
         if (loading) {
-            setErro("Aguarde enquanto validamos sua sessão...");
+            setErro("Please wait while we validate your session...");
             return;
         }
 
         if (!estaLogado || !usuarioId) {
-            setErro("Você precisa estar autenticado para criar um personagem.");
+            setErro("You must be signed in to create a character.");
             router.replace('/login');
             return;
         }
@@ -295,7 +295,7 @@ function CreateCharacter() {
             }
         } catch (err: any) {
             if (err?.response?.status === 401) {
-                setErro("Sua sessão expirou. Por favor, faça login novamente.");
+                setErro("Your session expired. Please sign in again.");
                 localStorage.clear();
                 router.replace('/login');
                 return;
@@ -317,11 +317,11 @@ function CreateCharacter() {
                 <div className={styles.tabRow}>
                     <button type="button" onClick={() => alternarModoCriacao(true)} className={`${styles.tabBtn} ${modoRapido ? styles.tabActive : ''}`}>
                         <i className="fa-solid fa-bolt" style={{ marginRight: '6px', fontSize: '12px' }}></i>
-                        Criação Rápida
+                        Quick Create
                     </button>
                     <button type="button" onClick={() => alternarModoCriacao(false)} className={`${styles.tabBtn} ${!modoRapido ? styles.tabActive : ''}`}>
                         <i className="fa-solid fa-sliders" style={{ marginRight: '6px', fontSize: '12px' }}></i>
-                        Criação Completa
+                        Full Creation
                     </button>
                     <button type="button" onClick={() => setTipo_personagem('person')} className={`${styles.tabBtn} ${tipo_personagem === 'person' ? styles.tabActive : ''}`}>
                         <i className="fa-solid fa-user" style={{ marginRight: '6px', fontSize: '12px' }}></i>
@@ -329,7 +329,7 @@ function CreateCharacter() {
                     </button>
                     <button type="button" onClick={() => setTipo_personagem('ficcional')} className={`${styles.tabBtn} ${tipo_personagem === 'ficcional' ? styles.tabActive : ''}`}>
                         <i className="fa-solid fa-wand-magic-sparkles" style={{ marginRight: '6px', fontSize: '12px' }}></i>
-                        Fictício
+                        Fictional
                     </button>
                 </div>
 
@@ -337,14 +337,14 @@ function CreateCharacter() {
                     <div className={styles.avatarWrap}>
                         <img
                             src={previewFoto || fotoia || "/image/semPerfil.jpg"}
-                            alt="Pré-visualização"
+                            alt="Preview"
                             className={styles.avatarImage}
                         />
                         <button
                             type="button"
                             className={styles.avatarButton}
                             onClick={() => document.getElementById('fotoia')?.click()}
-                            aria-label="Alterar foto"
+                            aria-label="Change photo"
                             disabled={isUploadingFoto}
                         >
                             <FiEdit2 size={16} />
@@ -359,7 +359,7 @@ function CreateCharacter() {
                         </button>
                     </div>
                     <h1>
-                        {modoEdicao ? "Editar personagem" : isFiccional ? "Crie Seu Personagem fictício" : "Criar personagem"}
+                        {modoEdicao ? "Edit Character" : isFiccional ? "Create Your Fictional Character" : "Create Character"}
                     </h1>
                     <div className={styles.visibilityWrap}>
                         <button
@@ -369,7 +369,7 @@ function CreateCharacter() {
                             aria-pressed={isPublic}
                         >
                             {isPublic ? <FiGlobe size={16} /> : <FiLock size={16} />}
-                            <span>{isPublic ? 'Público' : 'Privado'}</span>
+                            <span>{isPublic ? 'Public' : 'Private'}</span>
                         </button>
                     </div>
                     {erro && <p className={styles.erro}>{erro}</p>}
@@ -387,129 +387,129 @@ function CreateCharacter() {
                 ) : (
                     <>
                         <div className={styles.formGroup}>
-                            <label>Nome</label>
-                            <input ref={nomeInputRef} type="text" placeholder="Nome" maxLength={20} value={nome} required
+                            <label>Name</label>
+                            <input ref={nomeInputRef} type="text" placeholder="Name" maxLength={20} value={nome} required
                                 onChange={(e) => setNome(validarNome(e.target.value))} />
-                            <p className={styles.helperText}>{nome.length}/20 palavras</p>
+                            <p className={styles.helperText}>{nome.length}/20 characters</p>
                         </div>
 
                         <div className={styles.formGroup}>
                             <label>Bio</label>
-                            <input type="text" placeholder="Ex.: Uma pessoa calma, observadora e cheia de perguntas" value={bio} maxLength={50}
+                            <input type="text" placeholder="Example: A calm, observant person full of questions" value={bio} maxLength={50}
                                 onChange={(e) => setBio(e.target.value)} />
-                            <p className={styles.helperText}>{bio.length}/50 palavras</p>
+                            <p className={styles.helperText}>{bio.length}/50 characters</p>
                         </div>
 
                         <div className={styles.formGroup}>
-                            <label>Gênero</label>
-                            <input type="text" placeholder="Qual é o gênero?" value={genero} maxLength={20}
+                            <label>Gender</label>
+                            <input type="text" placeholder="What is the gender?" value={genero} maxLength={20}
                                 onChange={(e) => setGenero(e.target.value)} />
-                            <p className={styles.helperText}>{genero.length}/20 palavras</p>
+                            <p className={styles.helperText}>{genero.length}/20 characters</p>
                         </div>
 
                         {isFiccional && (
                             <>
                                 <div className={styles.formGroup}>
-                                    <label>Obra / Universo</label>
-                                    <input type="text" value={obra} placeholder="De qual obra/universo é este personagem?"
+                                    <label>Work / Universe</label>
+                                    <input type="text" value={obra} placeholder="Which work or universe is this character from?"
                                         required={isFiccional} maxLength={50} onChange={(e) => setObra(e.target.value)} />
-                                    <p className={styles.helperText}>{obra.length}/50 palavras</p>
+                                    <p className={styles.helperText}>{obra.length}/50 characters</p>
                                 </div>
                                 <div className={styles.formGroup}>
-                                    <label>Cenário</label>
+                                    <label>Setting</label>
                                     <textarea id="cenário" value={cenario} maxLength={200}
-                                        placeholder="Ex.: Uma cidade moderna repleta de neon, chuva e prédios altos"
+                                        placeholder="Example: A modern city filled with neon, rain, and tall buildings"
                                         onChange={(e) => setCenario(e.target.value)} />
-                                    <p className={styles.helperText}>{cenario.length}/200 palavras</p>
+                                    <p className={styles.helperText}>{cenario.length}/200 characters</p>
                                 </div>
                             </>
                         )}
 
                         <div className={styles.formGroup}>
-                            <label>Descrição</label>
-                            <textarea placeholder="Ex.: Um personagem acolhedor, inteligente e muito perspicaz" value={descricao}
+                            <label>Description</label>
+                            <textarea placeholder="Example: A welcoming, intelligent, and perceptive character" value={descricao}
                                 onChange={(e) => setDescricao(e.target.value)} maxLength={500} />
-                            <p className={styles.helperText}>{descricao.length}/500 caracteres</p>
+                            <p className={styles.helperText}>{descricao.length}/500 characters</p>
                         </div>
 
                         <div className={styles.formGroup}>
-                            <label>História / Backstory</label>
-                            <textarea placeholder="Ex.: Cresceu viajando com a família e aprendeu a se adaptar a qualquer lugar" value={historia} maxLength={500}
+                            <label>Story / Backstory</label>
+                            <textarea placeholder="Example: Grew up traveling with family and learned to adapt anywhere" value={historia} maxLength={500}
                                 onChange={(e) => setHistoria(e.target.value)} />
-                            <p className={styles.helperText}>{historia.length}/500 palavras</p>
+                            <p className={styles.helperText}>{historia.length}/500 characters</p>
                         </div>
 
                         <div className={styles.formGroup}>
-                            <label>Personalidade</label>
-                            <textarea placeholder="Ex.: Curiosa, direta e um pouco impaciente com respostas vagas" value={personalidade} maxLength={200}
+                            <label>Personality</label>
+                            <textarea placeholder="Example: Curious, direct, and slightly impatient with vague answers" value={personalidade} maxLength={200}
                                 onChange={(e) => setPersonalidade(e.target.value)} />
-                            <p className={styles.helperText}>{personalidade.length}/200 palavras</p>
+                            <p className={styles.helperText}>{personalidade.length}/200 characters</p>
                         </div>
 
                         <div className={styles.formGroup}>
-                            <label>Aparência</label>
-                            <textarea placeholder="Ex.: Cabelo curto e escuro, olhos castanhos, sempre com uma jaqueta jeans" value={aparencia} maxLength={200}
+                            <label>Appearance</label>
+                            <textarea placeholder="Example: Short dark hair, brown eyes, always wearing a denim jacket" value={aparencia} maxLength={200}
                                 onChange={(e) => setAparencia(e.target.value)} />
-                            <p className={styles.helperText}>{aparencia.length}/200 palavras</p>
+                            <p className={styles.helperText}>{aparencia.length}/200 characters</p>
                         </div>
 
                         <div className={styles.formGroup}>
-                            <label>Gostos</label>
-                            <textarea placeholder="O que ele gosta?" value={gostos} maxLength={200}
+                            <label>Likes</label>
+                            <textarea placeholder="What does this character like?" value={gostos} maxLength={200}
                                 onChange={(e) => setGostos(e.target.value)} />
-                            <p className={styles.helperText}>{gostos.length}/200 palavras</p>
+                            <p className={styles.helperText}>{gostos.length}/200 characters</p>
                         </div>
 
                         <div className={styles.formGroup}>
-                            <label>Desgostos</label>
-                            <textarea placeholder="O que ele não gosta?" value={desgostos} maxLength={200}
+                            <label>Dislikes</label>
+                            <textarea placeholder="What does this character dislike?" value={desgostos} maxLength={200}
                                 onChange={(e) => setDesgostos(e.target.value)} />
-                            <p className={styles.helperText}>{desgostos.length}/200 palavras</p>
+                            <p className={styles.helperText}>{desgostos.length}/200 characters</p>
                         </div>
 
                         <div className={styles.formGroup}>
-                            <label>Relação com o Usuário</label>
-                            <textarea placeholder="Como o personagem se relaciona com o usuário?" value={relacaoUsuario} maxLength={200}
+                            <label>Relationship with the User</label>
+                            <textarea placeholder="How does the character relate to the user?" value={relacaoUsuario} maxLength={200}
                                 onChange={(e) => setRelacaoUsuario(e.target.value)} />
-                            <p className={styles.helperText}>{relacaoUsuario.length}/200 palavras</p>
+                            <p className={styles.helperText}>{relacaoUsuario.length}/200 characters</p>
                         </div>
 
                         <div className={styles.formGroup}>
-                            <label>Objetivos</label>
-                            <textarea placeholder="Quais são os objetivos deste personagem?" value={objetivos} maxLength={200}
+                            <label>Goals</label>
+                            <textarea placeholder="What are this character's goals?" value={objetivos} maxLength={200}
                                 onChange={(e) => setObjetivos(e.target.value)} />
-                            <p className={styles.helperText}>{objetivos.length}/200 palavras</p>
+                            <p className={styles.helperText}>{objetivos.length}/200 characters</p>
                         </div>
 
                         <div className={styles.formGroup}>
-                            <label>Primeira Mensagem</label>
-                            <textarea placeholder="Ex.: Oi! Que bom te ver por aqui." value={primeiraMensagem} maxLength={200}
+                            <label>First Message</label>
+                            <textarea placeholder="Example: Hi! I'm glad you're here." value={primeiraMensagem} maxLength={200}
                                 onChange={(e) => setPrimeiraMensagem(e.target.value)} />
-                            <p className={styles.helperText}>{primeiraMensagem.length}/200 palavras</p>
+                            <p className={styles.helperText}>{primeiraMensagem.length}/200 characters</p>
                         </div>
 
                         <div className={styles.formGroup}>
-                            <label>Regras</label>
-                            <textarea placeholder="Defina as regras de comportamento do personagem" value={regras} maxLength={200}
+                            <label>Rules</label>
+                            <textarea placeholder="Define the character's behavior rules" value={regras} maxLength={200}
                                 onChange={(e) => setRegras(e.target.value)} />
-                            <p className={styles.helperText}>{regras.length}/200 palavras</p>
+                            <p className={styles.helperText}>{regras.length}/200 characters</p>
                         </div>
 
                         <div className={styles.formGroup}>
-                            <label htmlFor="Como ele conversa?">Como ele conversa?</label>
-                            <select id="Como ele conversa?" value={conversation_style}
+                            <label htmlFor="How does it speak?">How does it speak?</label>
+                            <select id="How does it speak?" value={conversation_style}
                                 onChange={(e) => setConversation_style(e.target.value)} className={styles.selectEstilo}>
-                                <option value="Modo Direto">Estilo Ágil (Casual/Direto)</option>
-                                <option value="narrativo">Estilo Imersivo (Narrativo)</option>
-                                <option value="robotico">Robótico (Lógico/Analítico)</option>
-                                <option value="dinamico">Dinâmico (Híbrido)</option>
-                                <option value="assistente">Assistente (Prestativo/Formal)</option>
+                                <option value="Modo Direto">Direct / Casual</option>
+                                <option value="narrativo">Immersive / Narrative</option>
+                                <option value="robotico">Robotic / Logical</option>
+                                <option value="dinamico">Dynamic / Hybrid</option>
+                                <option value="assistente">Assistant / Formal</option>
                             </select>
                         </div>
                     </>
                 )}
 
-                <input type="submit" value={isSubmitting ? "Salvando..." : "Salvar"} className={styles.submitButton} />
+                <input type="submit" value={isSubmitting ? "Saving..." : "Save"} className={styles.submitButton} />
             </form>
         </main>
     );

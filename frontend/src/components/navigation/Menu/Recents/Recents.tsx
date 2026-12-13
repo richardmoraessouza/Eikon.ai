@@ -148,7 +148,7 @@ function Recents({ searchTerm, onCharacterSelect }: RecentsProps) {
                                     onClick={onCharacterSelect}
                                 >
                                     <Image
-                                        src={group.image_url || '/image/group_without_a_photo.png'}
+                                        src={group.image_url || '/image/group_without_a_photo.jpg'}
                                         alt=""
                                         className={styles.avatarRecent}
                                         width={28}

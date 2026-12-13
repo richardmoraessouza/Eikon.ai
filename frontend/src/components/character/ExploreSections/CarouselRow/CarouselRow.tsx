@@ -222,7 +222,7 @@ export const CarouselRow = ({ characters, loading = false }: CarouselRowProps) =
   }
 
   if (!characters || characters.length === 0) {
-    return <div className={styles.empty}>Nenhum personagem encontrado nessa categoria.</div>;
+    return <div className={styles.empty}>No characters found in this category.</div>;
   }
 
   return (

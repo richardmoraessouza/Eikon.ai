@@ -15,10 +15,10 @@ interface SettingsModalProps {
 }
 
 const TABS = [
-  { id: 'perfil', label: 'Perfil', icon: <FiUser size={15} /> },
-  { id: 'conta', label: 'Conta', icon: <FiLogIn size={15} /> },
-  { id: 'privacidade', label: 'Privacidade', icon: <FiShield size={15} /> },
-  { id: 'preferencias', label: 'Preferências', icon: <FiSliders size={15} /> },
+  { id: 'perfil', label: 'Profile', icon: <FiUser size={15} /> },
+  { id: 'conta', label: 'Account', icon: <FiLogIn size={15} /> },
+  { id: 'privacidade', label: 'Privacy', icon: <FiShield size={15} /> },
+  { id: 'preferencias', label: 'Preferences', icon: <FiSliders size={15} /> },
 ];
 
 const PROFILE_SUB_TABS = [
@@ -104,7 +104,7 @@ const SettingsModal: React.FC<SettingsModalProps> = ({ isOpen, onClose }) => {
       <div className={styles.backdropClick} onClick={onClose} aria-hidden="true" />
 
       <div className={`${styles.modalContainer}`} style={{ flexDirection: 'row' }}>
-        <button onClick={onClose} className={styles.closeBtn} aria-label="Fechar">✕</button>
+        <button onClick={onClose} className={styles.closeBtn} aria-label="Close">✕</button>
 
         {/* ── SIDEBAR ── */}
         <aside className={styles.sidebar}>

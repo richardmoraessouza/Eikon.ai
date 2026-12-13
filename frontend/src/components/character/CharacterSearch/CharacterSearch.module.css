@@ -125,16 +125,11 @@
   order: 1;
 }
 
-.polyLikeButton {
-  order: 2;
-  margin-top: auto;
-}
-
 .polyStats {
   order: 3;
 }
 
-.polyLikeButton, .polyFavButton {
+.polyFavButton {
   background: transparent;
   border: none;
   color: #6b7280;
@@ -146,8 +141,6 @@
   gap: 2px;
   transition: color 0.2s;
 }
-
-.polyActiveLike { color: #ff4b4b; }
 
 .nameWrapper {
   position: relative;

@@ -121,16 +121,11 @@
   order: 1;
 }
 
-.polyLikeButton {
-  order: 2;
-  margin-top: auto;
-}
-
 .polyStats {
   order: 3;
 }
 
-.polyLikeButton, .polyFavButton {
+.polyFavButton {
   background: transparent;
   border: none;
   color: #6b7280;

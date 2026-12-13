@@ -68,9 +68,9 @@ function ExistingCharacterPicker({
                     </button>
                 </div>
                 {loading ? (
-                    <p className={styles.message}>Carregando seus personagens...</p>
+                    <p className={styles.message}>Loading your characters...</p>
                 ) : characters.length === 0 ? (
-                    <p className={styles.message}>Você ainda não criou nenhum personagem.</p>
+                    <p className={styles.message}>You have not created any characters yet.</p>
                 ) : (
                     <div className={styles.characterList}>
                         {characters.map((character) => {

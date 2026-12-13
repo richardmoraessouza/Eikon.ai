@@ -1,6 +1,6 @@
 'use client';
 
-import Explore from "@/components/navigation/explore/Explore";
+import Explore from "@/components/explore/Explore";
 
 export default function ExplorePage() {
   return <Explore />;

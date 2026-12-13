@@ -3,7 +3,7 @@
 import { useEffect, useState } from 'react';
 import { useAuth } from '@/contexts/AuthContext/AuthContext';
 import { useMissions } from '@/hooks/useMissions/UseMissions';
-import PaymentModal from '@/components/navigation/PaymentModal/PaymentModal';
+import PaymentModal from '@/components/payments/PaymentModal/PaymentModal';
 import styles from './TapsAccount.module.css';
 
 const TapsAccount = () => {

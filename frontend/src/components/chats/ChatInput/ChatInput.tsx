@@ -48,7 +48,7 @@ export function ChatInput({
         <div className={styles.quotePreviewInput}>
           <div className={styles.quotePreviewInputContent}>
             <span className={styles.quotePreviewInputLabel}>
-              {replyTo.sender === 'user' ? 'Você' : characterName}
+              {replyTo.sender === 'user' ? 'You' : characterName}
             </span>
             <span className={styles.quotePreviewInputText}>
               {replyTo.text}

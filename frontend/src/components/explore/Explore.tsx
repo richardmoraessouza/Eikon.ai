@@ -1,15 +1,15 @@
 'use client';
 
 import { FiStar, FiTrendingUp } from 'react-icons/fi';
-import SearchBar from '../SearchBar/SearchBar';
-import CardExplore from '../../character/CardExplore/CardExplore';
-import { HeroBanner } from '../../character/HeroBanner/HeroBanner';
-import { CardsGroup } from '../../groupCharacter/CardsGroup/CardsGroup';
-import { DiscoveryCards } from '../../character/discoveryCards/discoveryCards ';
-import ExploreSections from '../../character/ExploreSections/ExploreSections';
-import Footer from '../../footer-links/Footer/Footer';
-import { useAuth } from '../../../contexts/AuthContext/AuthContext';
-import { useDiscovery, useRecommendations } from '../../../hooks/useDiscovery/useDiscovety';
+import SearchBar from '../navigation/SearchBar/SearchBar';
+import CardExplore from '../character/CardExplore/CardExplore';
+import { HeroBanner } from '../character/HeroBanner/HeroBanner';
+import { CardsGroup } from '../groupCharacter/CardsGroup/CardsGroup';
+import { DiscoveryCards } from '../character/discoveryCards/discoveryCards ';
+import ExploreSections from '../character/ExploreSections/ExploreSections';
+import Footer from '../footer-links/Footer/Footer';
+import { useAuth } from '@/contexts/AuthContext/AuthContext';
+import { useDiscovery, useRecommendations } from '@/hooks/useDiscovery/useDiscovety';
 import styles from './Explore.module.css';
 
 const Explore = () => {
@@ -47,14 +47,14 @@ const Explore = () => {
         )}
         {(recLoading || recCharacters.length > 0) && (
           <DiscoveryCards
-            title="Recomendados Para Você"
+            title="Recommended For You"
             icon={<FiStar />}
             characters={recCharacters}
             loading={recLoading}
             error={recError}
             onLoadMore={recFetchNextPage}
             hasMore={recHasMore}
-            emptyMessage="Converse com mais bots para podermos personalizar suas recomendações!"
+            emptyMessage="Chat with more bots so we can personalize your recommendations."
           />
         )}
         <ExploreSections router="explore" />

@@ -93,7 +93,7 @@ export const QuickCreateMode: React.FC<QuickCreateModeProps> = ({
             id="obra_rapido"
             type="text"
             value={obra}
-            placeholder="De qual obra/universo é este personagem?"
+            placeholder="Which work or universe is this character from?"
             required
             maxLength={50}
             onChange={(e) => {
@@ -106,12 +106,12 @@ export const QuickCreateMode: React.FC<QuickCreateModeProps> = ({
       )}
 
       <div className={styles.formGroup}>
-        <label htmlFor="descricao_rapido">Descrição</label>
+        <label htmlFor="descricao_rapido">Description</label>
         <textarea
           id="descricao_rapido"
           value={descricao}
           maxLength={500}
-          placeholder="Descrição para seu personagem"
+          placeholder="Description for your character"
           onChange={(e) => {
             onDescricaoChange(e.target.value);
           }}
@@ -126,7 +126,7 @@ export const QuickCreateMode: React.FC<QuickCreateModeProps> = ({
           id="quick_prompt"
           value={quick_prompt}
           maxLength={500}
-          placeholder="Escreva em poucas palavras como você imagina o personagem. Ex: Um guerreiro de poucas palavras, ranzinza, mas com um coração gigante..."
+          placeholder="Describe in a few words how you imagine the character. Example: A warrior of few words, grumpy, but with a big heart..."
           className={styles.textarea}
           onChange={(e) => {
             onQuick_prompt(e.target.value);
@@ -144,10 +144,10 @@ export const QuickCreateMode: React.FC<QuickCreateModeProps> = ({
               onChange={(e) => onConversationStyleChange(e.target.value)}
               className={styles.selectEstilo}
             >
-              <option value="Modo Direto">Estilo Ágil (Casual/Direto)</option>
-              <option value="narrativo">Estilo Imersivo (Narrativo)</option>
-              <option value="robotico">Robótico (Lógico/Analítico)</option>
-              <option value="dinamico">Dinâmico (Híbrido)</option>
+              <option value="Modo Direto">Direct / Casual</option>
+              <option value="narrativo">Immersive / Narrative</option>
+              <option value="robotico">Robotic / Logical</option>
+              <option value="dinamico">Dynamic / Hybrid</option>
             </select>
         </div>
     </div>

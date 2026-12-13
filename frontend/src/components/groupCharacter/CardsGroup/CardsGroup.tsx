@@ -3,7 +3,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
-import { FiChevronRight, FiUsers } from 'react-icons/fi';
+import { FiUsers } from 'react-icons/fi';
 import { getAllGroupsService } from '@/services/groupCharacter/groupCharacterService';
 import type { GroupChat } from '@/types/groupCharacter/groupCharacter';
 import { useDragScroll } from '@/hooks/useDragScroll/useDragScroll';
@@ -18,7 +18,7 @@ export const CardsGroup = () => {
     const [hasMore, setHasMore] = useState(true);
     const [error, setError] = useState(false);
     const [loadMoreError, setLoadMoreError] = useState(false);
-    const { carouselRef, dragProps } = useDragScroll();
+    const { carouselRef, dragProps, hasDragged } = useDragScroll();
     const loadingMoreRef = useRef(false);
 
     useEffect(() => {
@@ -63,7 +63,7 @@ export const CardsGroup = () => {
 
     const handleScroll = () => {
         const track = carouselRef.current;
-        if (!track || track.scrollWidth - track.scrollLeft - track.clientWidth > 500) return;
+        if (!track || track.scrollWidth - track.scrollLeft - track.clientWidth > 300) return;
         void loadMoreGroups();
     };
 
@@ -74,7 +74,6 @@ export const CardsGroup = () => {
                     <FiUsers aria-hidden="true" />
                     Grupos
                 </h2>
-                <FiChevronRight className={styles.headerArrow} aria-hidden="true" />
             </header>
 
             {loading ? (
@@ -107,10 +106,20 @@ export const CardsGroup = () => {
                         {...dragProps}
                     >
                         {groups.map((group) => (
-                            <Link className={styles.card} href={`/group/${group.id}`} key={group.id}>
+                            <Link
+                                className={styles.card}
+                                href={`/group/${group.id}`}
+                                key={group.id}
+                                onClick={(event) => {
+                                    if (hasDragged) {
+                                        event.preventDefault();
+                                        event.stopPropagation();
+                                    }
+                                }}
+                            >
                                 <div className={styles.imageWrapper}>
                                     <Image
-                                        src={group.image_url || '/image/group_without_a_photo.png'}
+                                        src={group.image_url || '/image/group_without_a_photo.jpg'}
                                         alt=""
                                         fill
                                         sizes="(max-width: 500px) 38vw, 142px"
@@ -122,7 +131,7 @@ export const CardsGroup = () => {
                                     </span>
                                     <div className={styles.cardContent}>
                                         <Image
-                                            src={group.image_url || '/image/group_without_a_photo.png'}
+                                            src={group.image_url || '/image/group_without_a_photo.jpg'}
                                             alt=""
                                             width={36}
                                             height={36}
@@ -132,12 +141,12 @@ export const CardsGroup = () => {
                                         <div className={styles.textContent}>
                                             <h3 className={styles.name}>{group.name_group}</h3>
                                             <p className={styles.description}>
-                                                {group.describe_group?.trim() || 'Não tem descrição'}
+                                                {group.describe_group?.trim() || 'No description'}
                                             </p>
                                         </div>
                                     </div>
                                     <p className={styles.hoverDescription}>
-                                        {group.describe_group?.trim() || 'Não tem descrição'}
+                                        {group.describe_group?.trim() || 'No description'}
                                     </p>
                                 </div>
                             </Link>

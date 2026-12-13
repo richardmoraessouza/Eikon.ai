@@ -4,9 +4,9 @@
     "name": "Elena",
     "image": "/image/characters/elena.png",
     "messages": [
-      { "from": "char", "text": "Oi, estava esperando você..." },
-      { "from": "user", "text": "Sério? 😮" },
-      { "from": "char", "text": "Claro. Vamos conversar?" }
+      { "from": "char", "text": "Hi, I've been waiting for you..." },
+      { "from": "user", "text": "Really? 😮" },
+      { "from": "char", "text": "Of course. Shall we talk?" }
     ]
   },
    {
@@ -14,9 +14,9 @@
     "name": "Jack",
     "image": "/image/characters/jack.png",
     "messages": [
-      { "from": "char", "text": "E aí... de boa? 🤙" },
-      { "from": "user", "text": "Suave, e tu?" },
-      { "from": "char", "text": "Tudo certo! Bora conversar?" }
+      { "from": "char", "text": "Hey... how's it going? 🤙" },
+      { "from": "user", "text": "All good, you?" },
+      { "from": "char", "text": "Everything's great! Wanna chat?" }
     ]
   },
   {
@@ -24,9 +24,9 @@
     "name": "Ana",
     "image": "/image/characters/ana.png",
     "messages": [
-      { "from": "char", "text": "Você chegou! Quase desisti de esperar 😅" },
-      { "from": "user", "text": "Haha, desculpa o atraso!" },
-      { "from": "char", "text": "Tudo bem, você vale a pena 💜" }
+      { "from": "char", "text": "You're here! I almost gave up waiting 😅" },
+      { "from": "user", "text": "Haha, sorry I'm late!" },
+      { "from": "char", "text": "It's okay, you're worth the wait 💜" }
     ]
   },
   {
@@ -34,9 +34,9 @@
     "name": "Noah",
     "image": "/image/characters/noah.png",
     "messages": [
-      { "from": "char", "text": "Ei... tudo certo por aí?" },
-      { "from": "user", "text": "Mais ou menos, e você?" },
-      { "from": "char", "text": "Melhor agora que você apareceu 🙂" }
+      { "from": "char", "text": "Hey... how are things?" },
+      { "from": "user", "text": "So-so, you?" },
+      { "from": "char", "text": "Better now that you showed up 🙂" }
     ]
   },
   {
@@ -44,9 +44,9 @@
     "name": "Ashley",
     "image": "/image/characters/ashley.png",
     "messages": [
-      { "from": "char", "text": "Finalmente! Tenho muito pra te contar 🌟" },
-      { "from": "user", "text": "Me conta tudo!" },
-      { "from": "char", "text": "Então prepara o coração... 🫶" }
+      { "from": "char", "text": "Finally! I have so much to tell you 🌟" },
+      { "from": "user", "text": "Tell me everything!" },
+      { "from": "char", "text": "Then get ready... 🫶" }
     ]
   }
 ]

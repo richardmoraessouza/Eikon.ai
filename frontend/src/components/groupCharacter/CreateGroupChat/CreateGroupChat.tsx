@@ -10,7 +10,7 @@ import { copyMidiaToGroup, uploadMidia } from '@/services/supabaseUpload';
 import type { Character } from '@/types/characters/characters';
 import type { CreateGroupPayload } from '@/types/groupCharacter/groupCharacter';
 import ExistingCharacterPicker from '../ExistingCharacterPicker/ExistingCharacterPicker';
-import PremiumModal from '@/components/navigation/PaymentModal/PaymentModal';
+import PremiumModal from '@/components/payments/PaymentModal/PaymentModal';
 import styles from './CreateGroupChat.module.css';
 import { useRouter, useSearchParams } from 'next/navigation';
 
@@ -98,7 +98,7 @@ function CreateGroupForm({ editGroupId }: { editGroupId: string | null }) {
             .then((group) => {
                 if (!isCurrentRequest) return;
                 if (Number(group.create_user) !== Number(usuarioId)) {
-                    setSubmitError('Você não tem permissão para editar este grupo.');
+                    setSubmitError('You do not have permission to edit this group.');
                     return;
                 }
 
@@ -143,7 +143,7 @@ function CreateGroupForm({ editGroupId }: { editGroupId: string | null }) {
         if (!file) return;
 
         if (!file.type.startsWith('image/')) {
-            setSubmitError('Selecione um arquivo de imagem válido.');
+            setSubmitError('Select a valid image file.');
             event.target.value = '';
             return;
         }
@@ -235,23 +235,23 @@ function CreateGroupForm({ editGroupId }: { editGroupId: string | null }) {
         setSubmitSuccess('');
 
         if (!usuarioId) {
-            setSubmitError(editGroupId ? 'Entre na sua conta para editar um grupo.' : 'Entre na sua conta para criar um grupo.');
+            setSubmitError(editGroupId ? 'Sign in to edit a group.' : 'Sign in to create a group.');
             return;
         }
         if (editGroupId && !groupLoaded) {
-            setSubmitError('Não foi possível carregar o grupo para edição.');
+            setSubmitError('Unable to load the group for editing.');
             return;
         }
 
         const charactersToAdd = characters.filter((character) => character.name.trim());
 
         if (!groupName.trim()) {
-            setSubmitError('Informe um nome para o grupo.');
+            setSubmitError('Enter a name for the group.');
             return;
         }
 
         if (charactersToAdd.length === 0) {
-            setSubmitError('Adicione pelo menos um Membro ao grupo.');
+            setSubmitError('Add at least one member to the group.');
             return;
         }
 
@@ -308,11 +308,11 @@ function CreateGroupForm({ editGroupId }: { editGroupId: string | null }) {
     const loadingGroup = Boolean(editGroupId && !groupLoaded && !submitError && !authLoading && usuarioId);
 
     if (editGroupId && !authLoading && !usuarioId) {
-        return <main className={styles.criacaoGrupo} role="alert">Entre na sua conta para editar um grupo.</main>;
+        return <main className={styles.criacaoGrupo} role="alert">Sign in to edit a group.</main>;
     }
 
     if (loadingGroup) {
-        return <main className={styles.criacaoGrupo} role="status">Carregando grupo...</main>;
+        return <main className={styles.criacaoGrupo} role="status">Loading group...</main>;
     }
 
     // The form is divided into group details, editable character cards, and submit actions.
@@ -322,8 +322,8 @@ function CreateGroupForm({ editGroupId }: { editGroupId: string | null }) {
                 <header className={styles.header}>
                     <div className={styles.avatarWrap}>
                         <img
-                            src={previewFoto || '/image/semPerfil.jpg'}
-                            alt="Pré-visualização da foto do grupo"
+                            src={previewFoto || '/image/group_without_a_photo.jpg'}
+                            alt="Group photo preview"
                             className={styles.avatarImage}
                         />
                         <input
@@ -337,45 +337,45 @@ function CreateGroupForm({ editGroupId }: { editGroupId: string | null }) {
                             type="button"
                             className={styles.avatarButton}
                             onClick={() => document.getElementById('picture-group')?.click()}
-                            aria-label="Alterar foto do grupo"
+                            aria-label="Change group photo"
                         >
                             <FiEdit2 size={16} />
                         </button>
                     </div>
-                    <h1>{editGroupId ? 'Editar Grupo' : 'Criar Grupo'}</h1>
+                    <h1>{editGroupId ? 'Edit Group' : 'Create Group'}</h1>
                 </header>
                 <form className={styles.form} onSubmit={handleSubmit}>
                     <div className={styles.formGroup}>
-                        <label htmlFor="group-name">Nome</label>
-                        <input id="group-name" type="text" maxLength={30} placeholder="Nome do grupo" value={groupName} onChange={(e) => setGroupName(e.target.value)} required />
+                        <label htmlFor="group-name">Name</label>
+                        <input id="group-name" type="text" maxLength={30} placeholder="Group name" value={groupName} onChange={(e) => setGroupName(e.target.value)} required />
                         <p className={styles.helperText}>{groupName.length}/30</p>
                     </div>
                     <div className={styles.formGroup}>
-                        <label htmlFor="group-description">Descrição</label>
-                        <input id="group-description" type="text" maxLength={100} placeholder="Descrição do grupo" value={groupDescription} onChange={(e) => setGroupDescription(e.target.value)} />
+                        <label htmlFor="group-description">Description</label>
+                        <input id="group-description" type="text" maxLength={100} placeholder="Group description" value={groupDescription} onChange={(e) => setGroupDescription(e.target.value)} />
                         <p className={styles.helperText}>{groupDescription.length}/100</p>
                     </div>
                     <div className={styles.formGroup}>
-                        <label htmlFor="group-conversation-style">Como o grupo conversa?</label>
+                        <label htmlFor="group-conversation-style">How does the group speak?</label>
                         <select
                             id="group-conversation-style"
                             name="conversation_style"
                             value={conversationStyle}
                             onChange={(event) => setConversationStyle(event.target.value)}
                         >
-                            <option value="Modo Direto">Estilo Ágil (Casual/Direto)</option>
-                            <option value="narrativo">Estilo Imersivo (Narrativo)</option>
-                            <option value="robotico">Robótico (Lógico/Analítico)</option>
-                            <option value="dinamico">Dinâmico (Híbrido)</option>
-                            <option value="assistente">Assistente (Prestativo/Formal)</option>
+                            <option value="Modo Direto">Direct / Casual</option>
+                            <option value="narrativo">Immersive / Narrative</option>
+                            <option value="robotico">Robotic / Logical</option>
+                            <option value="dinamico">Dynamic / Hybrid</option>
+                            <option value="assistente">Assistant / Formal</option>
                         </select>
-                        <p className={styles.helperText}>Este estilo será aplicado a todos os personagens do grupo.</p>
+                        <p className={styles.helperText}>This style will be applied to every character in the group.</p>
                     </div>
                     <section className={styles.charactersSection} aria-labelledby="characters-title">
                         <div className={styles.charactersHeader}>
                             <div>
-                                <h2 id="characters-title">Personagens</h2>
-                                <p>Use descrições curtas para manter a conversa objetiva. Até {MAX_CHARACTERS} personagens no plano gratuito; mais vagas exigem Premium.</p>
+                                <h2 id="characters-title">Characters</h2>
+                                <p>Use short descriptions to keep the conversation focused. Up to {MAX_CHARACTERS} characters on the free plan; more require Premium.</p>
                             </div>
                         </div>
                         <div className={styles.characterList}>
@@ -392,13 +392,13 @@ function CreateGroupForm({ editGroupId }: { editGroupId: string | null }) {
                                             <Image
                                                 className={styles.characterAvatar}
                                                 src={character.profileImage || '/image/semPerfil.jpg'}
-                                                alt={`Foto de ${character.name || 'membro'}`}
+                                                alt={`Photo of ${character.name || 'member'}`}
                                                 width={42}
                                                 height={42}
                                                 unoptimized
                                             />
                                             <span className={styles.characterToggleContent}>
-                                                <span>{character.name.trim() || `Membro`}</span>
+                                                <span>{character.name.trim() || `Member`}</span>
                                                 {character.description && (
                                                     <span className={styles.characterDescription}>
                                                         {character.description}
@@ -415,7 +415,7 @@ function CreateGroupForm({ editGroupId }: { editGroupId: string | null }) {
                                                 type="button"
                                                 className={styles.removeCharacterButton}
                                                 onClick={() => removeCharacter(character.id)}
-                                                aria-label={`Remover membro ${index + 1}`}
+                                                aria-label={`Remove member ${index + 1}`}
                                             >
                                                 <FiTrash2 size={15} />
                                             </button>
@@ -429,12 +429,12 @@ function CreateGroupForm({ editGroupId }: { editGroupId: string | null }) {
                                             aria-labelledby={`character-${character.id}-toggle`}
                                         >
                                             <div className={styles.formGroup}>
-                                                <label htmlFor={`character-${character.id}-name`}>Nome</label>
+                                                <label htmlFor={`character-${character.id}-name`}>Name</label>
                                                 <input
                                                     id={`character-${character.id}-name`}
                                                     name={`characters[${index}][name]`}
                                                     type="text"
-                                                    placeholder="Ex.: Luna"
+                                                    placeholder="Example: Luna"
                                                     value={character.name}
                                                     maxLength={30}
                                                     required
@@ -443,11 +443,11 @@ function CreateGroupForm({ editGroupId }: { editGroupId: string | null }) {
                                                 <p className={styles.helperText}>{character.name.length}/30</p>
                                             </div>
                                             <div className={styles.formGroup}>
-                                                <label htmlFor={`character-${character.id}-description`}>Descrição</label>
+                                                <label htmlFor={`character-${character.id}-description`}>Description</label>
                                                 <textarea
                                                     id={`character-${character.id}-description`}
                                                     name={`characters[${index}][description]`}
-                                                    placeholder="Descreva o personagem em poucas palavras"
+                                                    placeholder="Describe the character in a few words"
                                                     value={character.description}
                                                     maxLength={300}
                                                     rows={3}
@@ -460,7 +460,7 @@ function CreateGroupForm({ editGroupId }: { editGroupId: string | null }) {
                                                 <textarea
                                                     id={`character-${character.id}-bio`}
                                                     name={`characters[${index}][bio]`}
-                                                    placeholder="Conte um pouco sobre o personagem"
+                                                    placeholder="Tell us a little about the character"
                                                     value={character.bio}
                                                     maxLength={500}
                                                     rows={3}
@@ -469,11 +469,11 @@ function CreateGroupForm({ editGroupId }: { editGroupId: string | null }) {
                                                 <p className={styles.helperText}>{character.bio.length}/500</p>
                                             </div>
                                             <div className={styles.formGroup}>
-                                                <label htmlFor={`character-${character.id}-personality`}>Personalidade</label>
+                                                <label htmlFor={`character-${character.id}-personality`}>Personality</label>
                                                 <textarea
                                                     id={`character-${character.id}-personality`}
                                                     name={`characters[${index}][personality]`}
-                                                    placeholder="Descreva a personalidade e o jeito de agir"
+                                                    placeholder="Describe the personality and behavior"
                                                     value={character.personality}
                                                     maxLength={500}
                                                     rows={3}
@@ -482,11 +482,11 @@ function CreateGroupForm({ editGroupId }: { editGroupId: string | null }) {
                                                 <p className={styles.helperText}>{character.personality.length}/500</p>
                                             </div>
                                             <div className={styles.formGroup}>
-                                                <label htmlFor={`character-${character.id}-backstory`}>História / Backstory</label>
+                                                <label htmlFor={`character-${character.id}-backstory`}>Story / Backstory</label>
                                                 <textarea
                                                     id={`character-${character.id}-backstory`}
                                                     name={`characters[${index}][backstory]`}
-                                                    placeholder="Conte a história e o passado do personagem"
+                                                    placeholder="Tell the character's story and past"
                                                     value={character.backstory}
                                                     maxLength={1000}
                                                     rows={3}
@@ -495,11 +495,11 @@ function CreateGroupForm({ editGroupId }: { editGroupId: string | null }) {
                                                 <p className={styles.helperText}>{character.backstory.length}/1000</p>
                                             </div>
                                             <div className={styles.formGroup}>
-                                                <label htmlFor={`character-${character.id}-rules`}>Regras</label>
+                                                <label htmlFor={`character-${character.id}-rules`}>Rules</label>
                                                 <textarea
                                                     id={`character-${character.id}-rules`}
                                                     name={`characters[${index}][rules]`}
-                                                    placeholder="Defina regras específicas para interpretar o personagem"
+                                                    placeholder="Set specific rules for role-playing the character"
                                                     value={character.rules}
                                                     maxLength={500}
                                                     rows={3}
@@ -525,7 +525,7 @@ function CreateGroupForm({ editGroupId }: { editGroupId: string | null }) {
                             >
                                 {isGroupPrivate ? <FiLock size={16} /> : <FiGlobe size={16} />}
                                 <span>
-                                    <strong>{isGroupPrivate ? 'Privado' : 'Público'}</strong>
+                                    <strong>{isGroupPrivate ? 'Private' : 'Public'}</strong>
                                 </span>
                             </button>
                             <button
@@ -534,7 +534,7 @@ function CreateGroupForm({ editGroupId }: { editGroupId: string | null }) {
                                 onClick={addCharacter}
                             >
                                 <FiPlus size={16} />
-                                Novo Membro
+                                New Member
                             </button>
                             <button
                                 type="button"
@@ -542,11 +542,11 @@ function CreateGroupForm({ editGroupId }: { editGroupId: string | null }) {
                                 onClick={openExistingCharacterPicker}
                             >
                                 <FiUserPlus size={16} />
-                                Adicionar existente
+                                Add Existing
                             </button>
                         </div>
                         <button type="submit" className={styles.submitButton} disabled={isSubmitting || (Boolean(editGroupId) && !groupLoaded)}>
-                            {isSubmitting ? 'Salvando...' : editGroupId ? 'Salvar alterações' : 'Criar Grupo'}
+                            {isSubmitting ? 'Saving...' : editGroupId ? 'Save Changes' : 'Create Group'}
                         </button>
                     </div>
                 </form>

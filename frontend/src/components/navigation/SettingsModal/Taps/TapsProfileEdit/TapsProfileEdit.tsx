@@ -1,7 +1,8 @@
 'use client'; // Necessário no Next.js (App Router) para componentes com hooks e estados
 
 import { useEffect, useState } from 'react';
-import Image from 'next/image'; // Importação do componente de imagem otimizado do Next.js
+import Image from 'next/image';
+import SafeImage from '../../../../common/SafeImage/SafeImage';
 import styles from './TapsProfileEdit.module.css';
 import { FiCamera, FiUser, FiFileText, FiCheck, FiAlertCircle } from "react-icons/fi";
 import { useUsers } from '../../../../../hooks/useUsers/useUsers';
@@ -50,6 +51,24 @@ const TapsProfileEdit: React.FC = () => {
             setImgPerfil(ctxFotoPerfil || '');
             setDescricao(ctxDescricao || '');
             setUsername('');
+            if (ctxFotoPerfil) {
+                try {
+                    const url = new URL(ctxFotoPerfil);
+                    const marker = '/storage/v1/object/public/';
+                    const markerIndex = url.pathname.indexOf(marker);
+                    if (markerIndex >= 0) {
+                        const objectPath = decodeURIComponent(url.pathname.slice(markerIndex + marker.length));
+                        const slashIndex = objectPath.indexOf('/');
+                        setPathFotoAtual(slashIndex >= 0 ? objectPath.slice(slashIndex + 1) : null);
+                    } else {
+                        setPathFotoAtual(null);
+                    }
+                } catch {
+                    setPathFotoAtual(null);
+                }
+            } else {
+                setPathFotoAtual(null);
+            }
         }
     }, [ctxNome, ctxFotoPerfil, ctxDescricao]);
 
@@ -222,7 +241,7 @@ const TapsProfileEdit: React.FC = () => {
                 <div className={styles.avatarSection}>
                     <div className={styles.avatarWrapOuter}>
                         <div className={styles.avatarWrapper}>
-                            <Image 
+                            <SafeImage
                                 src={imagemExibida} 
                                 alt="Foto Perfil" 
                                 className={styles.avatar}

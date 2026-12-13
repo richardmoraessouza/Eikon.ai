@@ -18,26 +18,26 @@ const Footer: React.FC = () => {
 
   const sections: FooterSection[] = [
     {
-      title: 'Plataforma',
+      title: 'Platform',
       links: [
-        { label: 'Explorar Personagens', href: '/' }, // Rota raiz (Sua home de explore)
-        { label: 'Criar Personagem', href: '/create-character' },
+        { label: 'Explore Characters', href: '/' },
+        { label: 'Create Character', href: '/create_character' },
       ],
     },
     {
-      title: 'Segurança & Jurídico',
+      title: 'Safety & Legal',
       links: [
-        { label: 'Termos de Serviço', href: '/terms' }, // Aponta para app/terms/page.tsx
-        { label: 'Política de Privacidade', href: '/privacy' }, // Aponta para app/privacy/page.tsx
-        { label: 'Diretrizes de Segurança', href: '/safety' }, // Aponta para app/safety/page.tsx
+        { label: 'Terms of Service', href: '/terms' },
+        { label: 'Privacy Policy', href: '/privacy' },
+        { label: 'Safety Guidelines', href: '/safety' },
       ],
     },
     {
-      title: 'Sobre',
+      title: 'About',
       links: [
-        { label: 'Sobre o Projeto Eikon.ai', href: '/about' }, // Aponta para app/about/page.tsx
-        { label: 'Central de Ajuda', href: '/help' }, // Aponta para app/help/page.tsx
-        { label: 'Feedback / Sugestões', href: '/feedback' }, // Aponta para app/feedback/page.tsx
+        { label: 'About Eikon.ai', href: '/about' },
+        { label: 'Help Center', href: '/help' },
+        { label: 'Feedback', href: '/feedback' },
       ],
     },
   ];
@@ -78,7 +78,7 @@ const Footer: React.FC = () => {
         <div className={styles.bottom}>
           <div className={styles.copyright}>
             <p>
-              © {currentYear} <strong>Eikon.ai</strong>. Todos os direitos reservados.
+              © {currentYear} <strong>Eikon.ai</strong>. All rights reserved.
             </p>
           </div>
           <div className={styles.socialLinks}>

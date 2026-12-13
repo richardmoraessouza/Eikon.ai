@@ -289,7 +289,7 @@ function ProfileGroupContent({ groupId }: ProfileGroupProps) {
                 >
                     <Image
                         className={styles.avatar}
-                        src={group?.image_url || '/image/group_without_a_photo.png'}
+                        src={group?.image_url || '/image/group_without_a_photo.jpg'}
                         alt=""
                         width={40}
                         height={40}
@@ -331,7 +331,7 @@ function ProfileGroupContent({ groupId }: ProfileGroupProps) {
                                 <div className={styles.emptyState}>
                                     <Image
                                         className={styles.emptyAvatar}
-                                        src={group.image_url || '/image/group_without_a_photo.png'}
+                                        src={group.image_url || '/image/group_without_a_photo.jpg'}
                                         alt=""
                                         width={104}
                                         height={104}
@@ -493,7 +493,7 @@ function ProfileGroupContent({ groupId }: ProfileGroupProps) {
                                     <section className={styles.groupSummary}>
                                         <Image
                                             className={styles.profileAvatar}
-                                            src={group.image_url || '/image/group_without_a_photo.png'}
+                                            src={group.image_url || '/image/group_without_a_photo.jpg'}
                                             alt={`Foto do grupo ${group.name_group}`}
                                             width={112}
                                             height={112}

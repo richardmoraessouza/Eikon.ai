@@ -1,4 +1,5 @@
 import Image from 'next/image';
+import SafeImage from '../../common/SafeImage/SafeImage';
 import styles from './MiniProfile.module.css';
 import type { MiniProfileType } from "../../../types/users/users";
 import { getFrameImagePath } from "../../../utils/frame";
@@ -25,10 +26,6 @@ export const MiniProfile = ({
   loading = false,
 }: MiniProfileProps) => {
   const caminhoMoldura = getFrameImagePath(frame);
-
-  const iniciais = nome
-    ? nome.split(' ').slice(0, 2).map((n) => n[0]).join('').toUpperCase()
-    : '?';
 
   if (loading) {
     return (
@@ -71,21 +68,15 @@ export const MiniProfile = ({
         <div className={styles.avatarWrap}>
 
           <div className={styles.avatarInner}>
-            {foto ? (
-              <Image
-                src={foto}
-                alt={nome || 'Avatar'}
-                fill
-                sizes="44px"
-                className={styles.avatar}
-                style={{ objectFit: 'cover' }}
-                unoptimized
-              />
-            ) : (
-              <div className={styles.avatarFallback}>
-                {iniciais}
-              </div>
-            )}
+            <SafeImage
+              src={foto || '/image/semPerfil.jpg'}
+              alt={nome || 'Profile photo'}
+              fill
+              sizes="44px"
+              className={styles.avatar}
+              style={{ objectFit: 'cover' }}
+              unoptimized
+            />
           </div>
 
           {caminhoMoldura && (
@@ -132,7 +123,7 @@ export const MiniProfile = ({
           {nivel !== undefined && nivel !== null && (
             <div className={styles.row}>
               <div className={styles.levelCircle}>{nivel}</div>
-              <span className={styles.levelLabel}>Nível atual</span>
+              <span className={styles.levelLabel}>Current level</span>
             </div>
           )}
 

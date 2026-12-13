@@ -9,9 +9,11 @@ import { CharacterSearch } from '../CharacterSearch/CharacterSearch';
 import { useCharacters } from '../../../hooks/useCharacters/useCharacters';
 import type { Character } from '../../../types/characters/characters';
 import Footer from '@/components/footer-links/Footer/Footer';
+import { useMenu } from '@/contexts/MenuContext/MenuContext';
 
 function SearchResultsContent() {
     const searchParams = useSearchParams();
+    const { menuOpen } = useMenu();
     const queryTermo = searchParams.get('q') || '';
 
     const {
@@ -67,7 +69,7 @@ function SearchResultsContent() {
     }, [loadMoreSearchResults]);
 
     return (
-        <main className={styles.container}>
+        <main className={`${styles.container} ${menuOpen ? styles.menuOpen : styles.menuClosed}`}>
             <div className={styles.content}>
                 <CampoDePesquisar onSearch={handleNovasBuscas} />
 
@@ -101,8 +103,8 @@ function SearchResultsContent() {
                     <div className={styles.emptyMessageContainer}>
                         <div className={styles.emptyMessage}>
                             {categoriaAtiva
-                              ? `Nenhum personagem correspondente a "${termoPesquisa}" encontrado na categoria selecionada.`
-                              : "Nenhum personagem encontrado. Tente fazer uma busca!"
+                              ? `No characters matching "${termoPesquisa}" were found in the selected category.`
+                              : "No characters found. Try a search."
                             }
                         </div>
                     </div>

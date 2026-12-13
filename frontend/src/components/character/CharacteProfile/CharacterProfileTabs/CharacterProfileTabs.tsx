@@ -25,6 +25,7 @@ interface CharacterProfileTabsProps {
   setActiveTab: (tab: 'Perfil' | 'histórico') => void;
   activeProfile: MiniProfileType | null;
   showMiniProfile: boolean;
+  miniProfileLoading: boolean;
   handleMouseEnterAuthor: (userId: number) => void;
   handleMouseLeaveAuthor: () => void;
   handleAuthorRedirect: (e: React.MouseEvent, userId: number) => void;
@@ -42,6 +43,7 @@ const CharacterProfileTabs: React.FC<CharacterProfileTabsProps> = ({
   setActiveTab,
   activeProfile,
   showMiniProfile,
+  miniProfileLoading,
   handleMouseEnterAuthor,
   handleMouseLeaveAuthor,
   handleAuthorRedirect,
@@ -125,15 +127,16 @@ const CharacterProfileTabs: React.FC<CharacterProfileTabsProps> = ({
               @{nome?.nome || "Carregando..."}
             </button>
 
-            {activeProfile && showMiniProfile && (
+            {showMiniProfile && (
               <div className={styles.popoverWrapper}>
                 <MiniProfile
-                  usuarioId={activeProfile.usuarioId}
-                  nome={activeProfile.nome}
-                  foto={activeProfile.foto}
-                  descricao={activeProfile.descricao}
-                  frame={activeProfile.frame}
-                  is_online={activeProfile.is_online}
+                  usuarioId={activeProfile?.usuarioId ?? 0}
+                  nome={activeProfile?.nome ?? ''}
+                  foto={activeProfile?.foto ?? null}
+                  descricao={activeProfile?.descricao ?? null}
+                  frame={activeProfile?.frame ?? null}
+                  is_online={activeProfile?.is_online ?? false}
+                  loading={miniProfileLoading}
                   onClose={() => {
                     setActiveProfile(null);
                     setShowMiniProfile(false);

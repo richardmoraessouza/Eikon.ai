@@ -27,13 +27,13 @@ interface DiscoveryCardsProps {
   hasMore?: boolean;
 }
 
-const DiscoveryCards = ({
+export const DiscoveryCards = ({
   title,
   icon,
   characters,
   loading,
   error,
-  emptyMessage = "Nenhum personagem encontrado.",
+  emptyMessage = "No characters found.",
   onLoadMore,
   hasMore = false,
 }: DiscoveryCardsProps) => {
@@ -69,7 +69,7 @@ const DiscoveryCards = ({
             const creator = await searchCreatorNameService(id);
             return { id, name: creator.nome, username: creator.username ?? null };
           } catch {
-            return { id, name: "Desconhecido", username: null };
+            return { id, name: "Unknown", username: null };
           }
         })
       );
@@ -135,7 +135,7 @@ const DiscoveryCards = ({
         <div className={styles.header}>
           <h2><span className={styles.headerIcon}>{icon}</span>{title}</h2>
         </div>
-        <div className={styles.loading}>Carregando personagens...</div>
+        <div className={styles.loading}>Loading characters...</div>
       </article>
     );
   }
@@ -158,21 +158,10 @@ const DiscoveryCards = ({
       </div>
 
       <div className={styles.carouselWrapper}>
-        <div
-          className={`${styles.scrollFade} ${styles.scrollFadeLeft} ${scrollFade.left ? styles.visible : ""}`}
-          aria-hidden="true"
-        />
-        <div
-          className={`${styles.scrollFade} ${styles.scrollFadeRight} ${scrollFade.right ? styles.visible : ""}`}
-          aria-hidden="true"
-        />
+        <div className={`${styles.scrollFade} ${styles.scrollFadeLeft} ${scrollFade.left ? styles.visible : ""}`} aria-hidden="true" />
+        <div className={`${styles.scrollFade} ${styles.scrollFadeRight} ${scrollFade.right ? styles.visible : ""}`} aria-hidden="true" />
 
-        <div
-          className={styles.carouselTrack}
-          ref={carouselRef}
-          onScroll={handleScroll}
-          {...dragProps}
-        >
+        <div className={styles.carouselTrack} ref={carouselRef} onScroll={handleScroll} {...dragProps}>
           {characters.map((character) => {
             const characterId = getCharacterId(character);
             const tags = normalizeTags(character.tags);
@@ -212,12 +201,12 @@ const DiscoveryCards = ({
                       @{character.usuario_id
                         ? creatorUsernames[character.usuario_id] ||
                           creatorNames[character.usuario_id] ||
-                          "Desconhecido"
-                        : character.username || "Desconhecido"}
+                          "Unknown"
+                        : character.username || "Unknown"}
                     </p>
                   </div>
                   <p className={styles.bio}>
-                    {character.bio || `${character.nome} ainda não tem bio.`}
+                    {character.bio || `${character.nome} has no bio yet.`}
                   </p>
                   {tags.length > 0 && (
                     <div className={styles.tagsContainer}>
@@ -242,7 +231,7 @@ const DiscoveryCards = ({
           {loading && (
             <div className={`${styles.card} ${styles.cardLoadingIndicator}`}>
               <div className={styles.spinner} />
-              <p>Buscando mais...</p>
+              <p>Loading more...</p>
             </div>
           )}
         </div>
@@ -250,5 +239,3 @@ const DiscoveryCards = ({
     </article>
   );
 };
-
-export { DiscoveryCards };

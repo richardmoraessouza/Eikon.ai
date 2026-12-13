@@ -4,6 +4,7 @@ import React, { useState, useEffect } from 'react';
 import styles from './Authetication.module.css';
 import axios from 'axios';
 import Image from 'next/image';
+import SafeImage from '../../common/SafeImage/SafeImage';
 import { useRouter } from 'next/navigation';
 import Link from 'next/link';
 import { useAuth } from '@/contexts/AuthContext/AuthContext';
@@ -261,7 +262,7 @@ function Authentication({ verificar }: SituacaoProps) {
 
                     <div className={styles.avatarWrap}>
                         <div className={styles.avatarRel}>
-                            <Image src={imgPerfil || '/image/semPerfil.jpg'} alt="Foto de perfil" className={styles.avatarImg} width={100} height={100} />
+                            <SafeImage src={imgPerfil || '/image/semPerfil.jpg'} alt="Foto de perfil" className={styles.avatarImg} width={100} height={100} />
                             {getFrameImagePath(dados?.frame) && (
                                 <Image src={getFrameImagePath(dados?.frame)!} alt="Frame" className={styles.avatarFrame} width={100} height={100} />
                             )}

@@ -16,7 +16,7 @@ const TapsPerfil = ({
     hideFavoriteCharacter: hideFavoriteFromProfile,
     hideRecentCharacter: hideRecentFromProfile,
 }: TapsPerfilProps) => {
-    const [abaAtiva, setAbaAtiva] = useState<string>('Personagens');
+    const [abaAtiva, setAbaAtiva] = useState<string>('Characters');
 
     const { hideFavoriteCharacter, hideRecentCharacter, usuarioId: loggedUsuarioId } = useAuth();
 
@@ -25,14 +25,14 @@ const TapsPerfil = ({
     const hideRecents = isOwnProfile ? false : (hideRecentFromProfile ?? hideRecentCharacter);
 
     const tabs = [
-        { key: 'Personagens', label: 'Personagens' },
-        { key: 'Favoritos', label: `Favoritos${hideFavorites ? ' (Oculto)' : ''}` },
-        { key: 'Recentes', label: `Recentes${hideRecents ? ' (Oculto)' : ''}` },
-        { key: 'Grupos criados', label: 'Grupos criados' },
-        { key: 'Grupos recentes', label: `Grupos recentes${hideRecents ? ' (Oculto)' : ''}` },
+        { key: 'Characters', label: 'Characters' },
+        { key: 'Favorites', label: `Favorites${hideFavorites ? ' (Hidden)' : ''}` },
+        { key: 'Recent', label: `Recent${hideRecents ? ' (Hidden)' : ''}` },
+        { key: 'Created groups', label: 'Created Groups' },
+        { key: 'Recent groups', label: `Recent Groups${hideRecents ? ' (Hidden)' : ''}` },
     ];
 
-    const activeTab = tabs.some((tab) => tab.key === abaAtiva) ? abaAtiva : tabs[0]?.key || 'Personagens';
+    const activeTab = tabs.some((tab) => tab.key === abaAtiva) ? abaAtiva : tabs[0]?.key || 'Characters';
 
     return (
         <section className="w-full flex flex-col justify-center items-center gap-7 mb-4 text-sm">
@@ -51,35 +51,35 @@ const TapsPerfil = ({
                 ))}
             </nav>
 
-            {activeTab === 'Personagens' && <CharacterCard type="meus-personagens" abaAtiva={activeTab} usuarioId={usuarioId} />}
-            {activeTab === 'Favoritos' && (
+            {activeTab === 'Characters' && <CharacterCard type="meus-personagens" abaAtiva={activeTab} usuarioId={usuarioId} />}
+            {activeTab === 'Favorites' && (
                 hideFavorites ? (
                     <div className="w-full flex flex-col items-center justify-center p-6 text-center text-sm text-gray-400">
-                        <p className="font-medium">Favoritos ocultos</p>
-                        <p className="mt-2">Este usuário optou por ocultar o histórico de personagens favoritos.</p>
+                        <p className="font-medium">Favorites hidden</p>
+                        <p className="mt-2">This user has hidden their favorite characters.</p>
                     </div>
                 ) : (
                     <CharacterCard type="favoritos" abaAtiva={activeTab} usuarioId={usuarioId} hideFavoriteCharacter={hideFavorites} />
                 )
             )}
-            {activeTab === 'Recentes' && (
+            {activeTab === 'Recent' && (
                 hideRecents ? (
                     <div className="w-full flex flex-col items-center justify-center p-6 text-center text-sm text-gray-400">
-                        <p className="font-medium">Recentes ocultos</p>
-                        <p className="mt-2">Este usuário optou por ocultar o histórico de personagens recentemente falados.</p>
+                        <p className="font-medium">Recent characters hidden</p>
+                        <p className="mt-2">This user has hidden their recently chatted characters.</p>
                     </div>
                 ) : (
                     <CharacterCard type="recentes" abaAtiva={activeTab} usuarioId={usuarioId} hideRecentCharacter={hideRecents} />
                 )
             )}
-            {activeTab === 'Grupos criados' && (
+            {activeTab === 'Created groups' && (
                 <ProfileGroupList userId={usuarioId} kind="created" />
             )}
-            {activeTab === 'Grupos recentes' && (
+            {activeTab === 'Recent groups' && (
                 hideRecents ? (
                     <div className="w-full flex flex-col items-center justify-center p-6 text-center text-sm text-gray-400">
-                        <p className="font-medium">Grupos recentes ocultos</p>
-                        <p className="mt-2">Este usuário optou por ocultar o histórico de conversas recentes.</p>
+                        <p className="font-medium">Recent groups hidden</p>
+                        <p className="mt-2">This user has hidden their recent conversations.</p>
                     </div>
                 ) : (
                     <ProfileGroupList userId={usuarioId} kind="recent" />

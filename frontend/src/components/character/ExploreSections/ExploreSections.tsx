@@ -79,7 +79,7 @@ export const ExploreSections = ({ router, onTagChange }: ExploreSectionsProps) =
     <div className={styles.container}>
       <div className={styles.titleWrapper}>
         {router === 'explore' && (
-          <h3 className={styles.sectionTitle}>Encontre sua Vibe</h3>
+          <h3 className={styles.sectionTitle}>Find Your Vibe</h3>
         )}
       </div>
 

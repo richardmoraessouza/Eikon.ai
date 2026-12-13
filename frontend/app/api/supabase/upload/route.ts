@@ -23,9 +23,9 @@ export async function POST(request: Request) {
       return NextResponse.json({ error: 'Arquivo ausente' }, { status: 400 });
     }
 
-    const bucketName = process.env.SUPABASE_BUCKET || 'eikonBase';
+    const bucketName = process.env.SUPABASE_BUCKET || 'photos from eikon.ia';
     const folderByType: Record<string, string> = {
-      usuario: 'users',
+      usuario: 'usuarios',
       personagem: 'Characters',
       grupo: 'groups',
     };

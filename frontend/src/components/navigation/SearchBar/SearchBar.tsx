@@ -47,7 +47,7 @@ function SearchBar({ onSearch, onSearchStart }: SearchBarProps) {
               type="text" 
               value={nomePersonagem} 
               onChange={(e) => setNomePersonagem(e.target.value)} 
-              placeholder="Procurar personagem" 
+              placeholder="Search for character"
               className={styles.input}
               disabled={searchLoading}
             />

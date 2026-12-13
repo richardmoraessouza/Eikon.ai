@@ -10,7 +10,7 @@ import { searchCreatorNameService, getMiniProfileService } from '../../../servic
 import MiniProfile from '../../profiles/MiniProfile/MiniProfile';
 import type { MiniProfileType } from '../../../types/users/users';
 import styles from './CharacterSearch.module.css';
-import { FiMessageSquare, FiHeart } from "react-icons/fi";
+import { FiMessageSquare } from "react-icons/fi";
 import { CharacterSearchSkeleton } from './CharacterSearchSkeleton/CharacterSearchSkeleton';
 
 interface CharacterSearchProps {
@@ -32,8 +32,7 @@ const POPOVER_GAP = 8;
 export const CharacterSearch = ({ personagem, creatorsMap, setCreatorsMap, isLoading }: CharacterSearchProps) => {
   const router = useRouter(); 
   const { estaLogado } = useAuth();
-  const { isLiked, isFavorite, handleToggleLike, handleToggleFavorite, getQuantityLikes } = useSocial();
-  const [likesCount, setLikesCount] = useState<number>(0);
+  const { isFavorite, handleToggleFavorite } = useSocial();
 
   // Estado do popover (agora via portal, igual ao CarouselRow)
   const [activeProfile, setActiveProfile] = useState<MiniProfileType | null>(null);
@@ -66,23 +65,6 @@ export const CharacterSearch = ({ personagem, creatorsMap, setCreatorsMap, isLoa
     const id = personagem.id ?? personagem.characterId ?? personagem.personagem_id;
     return Number.isInteger(Number(id)) && Number(id) > 0 ? String(id) : undefined;
   };
-
-  useEffect(() => {
-    let mounted = true;
-    const loadLikes = async () => {
-      const characterId = getCharacterIdentifier();
-      if (!characterId) {
-        setLikesCount(0);
-        return;
-      }
-
-      const total = await getQuantityLikes(characterId);
-      if (mounted) setLikesCount(total ?? 0);
-    };
-    
-    loadLikes();
-    return () => { mounted = false; };
-  }, [personagem, getQuantityLikes]);
 
   useEffect(() => {
     let mounted = true;
@@ -176,26 +158,6 @@ export const CharacterSearch = ({ personagem, creatorsMap, setCreatorsMap, isLoa
 
   const characterId = getCharacterIdentifier();
 
-  const handleLikeClick = async () => {
-    if (!characterId) return;
-
-    const liked = isLiked(characterId);
-
-    // Atualiza imediatamente
-    setLikesCount(prev =>
-      Math.max(0, prev + (liked ? -1 : 1))
-    );
-
-    try {
-      await handleToggleLike(characterId);
-    } catch {
-      // Reverte caso dê erro
-      setLikesCount(prev =>
-        Math.max(0, prev + (liked ? 1 : -1))
-      );
-    }
-  };
-
   return (
     <div className={styles.polyCard} onClick={() => router.push(`/chat/${personagem.public_id}`)}>
       
@@ -215,7 +177,7 @@ export const CharacterSearch = ({ personagem, creatorsMap, setCreatorsMap, isLoa
           <h3 className={styles.polyName}>{personagem.nome}</h3>
 
           <p className={styles.polyBio}>
-            {personagem.bio || 'Sem descrição bio'}
+            {personagem.bio || 'No bio description'}
           </p>
 
           {personagem.tags && personagem.tags.length > 0 && (
@@ -239,26 +201,6 @@ export const CharacterSearch = ({ personagem, creatorsMap, setCreatorsMap, isLoa
       </div>
 
       <div className={styles.polyActionsContainer} onClick={(e) => e.stopPropagation()}>
-        <button
-          onClick={handleLikeClick}
-          className={`${styles.polyLikeButton} ${
-            characterId && isLiked(characterId)
-              ? styles.polyActiveLike
-              : ""
-          }`}
-        >
-          <FiHeart
-            size={15}
-            className={styles.statIcon}
-            style={{
-              fill: characterId && isLiked(characterId)
-                ? "#ff4b4b"
-                : "none",
-            }}
-          />
-          <span className={styles.statIcon}>{likesCount}</span>
-        </button>
-
         <button
           className={styles.polyFavButton}
           onClick={() => {

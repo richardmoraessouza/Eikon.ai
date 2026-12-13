@@ -72,13 +72,17 @@ const CharacterProfile: React.FC<ProfilePersonProps> = ({
   const hoverTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const [activeProfile, setActiveProfile] = useState<MiniProfileType | null>(null);
   const [showMiniProfile, setShowMiniProfile] = useState<boolean>(false);
+  const [miniProfileLoading, setMiniProfileLoading] = useState<boolean>(false);
 
   const loadMiniProfileData = useCallback(async (userId: number) => {
+    setMiniProfileLoading(true);
     try {
       const data = await getMiniProfileService(userId);
       setActiveProfile(data);
     } catch (err) {
       console.error("Erro ao carregar dados do mini perfil:", err);
+    } finally {
+      setMiniProfileLoading(false);
     }
   }, []);
 
@@ -104,6 +108,7 @@ const CharacterProfile: React.FC<ProfilePersonProps> = ({
   const handleMouseLeaveAuthor = () => {
     if (hoverTimerRef.current) clearTimeout(hoverTimerRef.current);
     setShowMiniProfile(false);
+    setMiniProfileLoading(false);
     setActiveProfile(null);
   };
 
@@ -364,6 +369,7 @@ const CharacterProfile: React.FC<ProfilePersonProps> = ({
                 setActiveTab={setActiveTab}
                 activeProfile={activeProfile}
                 showMiniProfile={showMiniProfile}
+                miniProfileLoading={miniProfileLoading}
                 handleMouseEnterAuthor={handleMouseEnterAuthor}
                 handleMouseLeaveAuthor={handleMouseLeaveAuthor}
                 handleAuthorRedirect={handleAuthorRedirect}

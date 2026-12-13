@@ -8,7 +8,7 @@ import { useMissions } from '@/hooks/useMissions/UseMissions';
 import MissionsTab from './Taps/MissionsTab/MissionsTab';
 import OverviewTab from './Taps/OverviewTab/OverviewTab';
 // TabsSpecialMissions removed
-import PaymentModal from '@/components/navigation/PaymentModal/PaymentModal';
+import PaymentModal from '@/components/payments/PaymentModal/PaymentModal';
 import { getFrameUnlocksService } from '@/services/users/userService';
 import type { FrameUnlock } from '@/types/users/users';
 

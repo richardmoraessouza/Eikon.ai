@@ -67,7 +67,7 @@ function CharacterCard({ type, abaAtiva, usuarioId: externalUsuarioId, hideFavor
 
   const { updateVisibility, deleteCharacter } = useCharacters();
   const [openMenuId, setOpenMenuId] = useState<string | null>(null);
-  const [publicoOverride, setPublicoOverride] = useState<Record<number, boolean>>({});
+  const [publicoOverride, setPublicoOverride] = useState<Record<string, boolean>>({});
   const [actionError, setActionError] = useState("");
   const menuRef = useRef<HTMLDivElement>(null);
 
@@ -122,8 +122,9 @@ function CharacterCard({ type, abaAtiva, usuarioId: externalUsuarioId, hideFavor
   };
 
   const isPublicoPersonagem = (p: CharacterComVisibilidade) => {
+    const key = p.public_id || String(p.id);
     const valorExplicito = p.is_public ?? p.publico;
-    return publicoOverride[p.id] ?? valorExplicito ?? true;
+    return publicoOverride[key] ?? valorExplicito ?? true;
   };
 
   const handleTogglePublico = async (p: CharacterComVisibilidade) => {
@@ -134,14 +135,15 @@ function CharacterCard({ type, abaAtiva, usuarioId: externalUsuarioId, hideFavor
     const novoValor = !atual;
 
     // Atualização otimista na UI
-    setPublicoOverride(prev => ({ ...prev, [p.id]: novoValor }));
+    const key = p.public_id || String(p.id);
+    setPublicoOverride(prev => ({ ...prev, [key]: novoValor }));
 
     try {
       // Usando a função correta do hook passando public_id, boolean e token
       await updateVisibility(p.public_id, novoValor, token);
     } catch (err: unknown) {
       // Reverte o estado caso dê erro
-      setPublicoOverride(prev => ({ ...prev, [p.id]: atual }));
+      setPublicoOverride(prev => ({ ...prev, [key]: atual }));
       if (
         typeof err === "object" &&
         err !== null &&
@@ -255,8 +257,17 @@ function CharacterCard({ type, abaAtiva, usuarioId: externalUsuarioId, hideFavor
               </div>
             </div>
 
-            {canEdit && (
-              <div className={styles.actions}>
+            <div className={styles.actions}>
+              {!publico && (
+                <span
+                  className={styles.visibilityBadge}
+                  aria-label="Private character"
+                  title="Private"
+                >
+                  <FiLock size={14} aria-hidden="true" />
+                </span>
+              )}
+              {canEdit && (
                 <div className={styles.menuWrapper} ref={menuOpen ? menuRef : undefined}>
                   <button
                     type="button"
@@ -315,8 +326,8 @@ function CharacterCard({ type, abaAtiva, usuarioId: externalUsuarioId, hideFavor
                     </div>
                   )}
                 </div>
-              </div>
-            )}
+              )}
+            </div>
           </div>
         );
       })}

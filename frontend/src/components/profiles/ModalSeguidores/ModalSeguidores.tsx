@@ -3,6 +3,7 @@
 import { useState, useEffect, useRef } from 'react';
 import { useRouter } from 'next/navigation';
 import Image from 'next/image';
+import SafeImage from '../../common/SafeImage/SafeImage';
 import axios from 'axios';
 import { FiX } from "react-icons/fi";
 import { API_URL } from '../../../config/api';
@@ -111,11 +112,11 @@ function ModalSeguidores({ tipo, lista = [], onClose, usuario, usuarioLogado, oc
 
                 {oculto ? (
                     <p className={styles.warningMessage}>
-                        Este perfil mantém isso privado.
+                        This profile keeps this private.
                     </p>
                 ) : usuarios.length === 0 ? (
                     <p className={styles.emptyMessage}>
-                        {abaAtiva === 'seguidores' ? 'Nenhum seguidor' : 'Não está seguindo ninguém'}
+                    {abaAtiva === 'seguidores' ? 'No followers' : 'Not following anyone'}
                     </p>
                 ) : (
                     <ul>
@@ -130,7 +131,7 @@ function ModalSeguidores({ tipo, lista = [], onClose, usuario, usuarioLogado, oc
                                     onClick={() => irParaPerfil(item)}
                                 >
                                     <div className={styles.avatarWrap}>
-                                        <Image
+                                        <SafeImage
                                             src={item.foto_perfil || '/image/semPerfil.jpg'}
                                             alt={nomeExibido}
                                             width={56}

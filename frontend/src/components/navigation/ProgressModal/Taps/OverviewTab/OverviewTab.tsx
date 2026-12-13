@@ -58,8 +58,8 @@ const OverviewTab: React.FC<OverviewTabProps> = ({
     <div className={styles.wrap}>
       <div className={styles.stickyHeader}>
         <div className={styles.overviewHeader}>
-          <p className={styles.overviewLabel}>Visão Geral</p>
-          <p className={styles.overviewHint}>Acompanhe seu avanço, conquistas e evolução na plataforma.</p>
+          <p className={styles.overviewLabel}>Overview</p>
+          <p className={styles.overviewHint}>Track your progress, achievements, and growth.</p>
         </div>
         
         <div className={styles.header}>
@@ -68,7 +68,7 @@ const OverviewTab: React.FC<OverviewTabProps> = ({
               <span>{currentLevel}</span>
             </div>
             <div className={styles.xpInfo}>
-              <p className={styles.xpLabel}>Próximo nível</p>
+              <p className={styles.xpLabel}>Next level</p>
               <p className={styles.xpVal}><strong>{xpAtual} / {xpNecessario}</strong> pts</p>
             </div>
           </div>

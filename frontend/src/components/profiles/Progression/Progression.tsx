@@ -120,7 +120,7 @@ export default function Progression({ onClose }: ProgressionProps) {
     return (
       <div className={styles.modalOverlay}>
         <div className={styles.wrap}>
-          <p className={styles.stateMessage}>Usuário não logado</p>
+          <p className={styles.stateMessage}>User not logged in</p>
         </div>
       </div>
     );
@@ -164,7 +164,7 @@ export default function Progression({ onClose }: ProgressionProps) {
                 <span>{currentLevel}</span>
               </div>
               <div>
-                <p className={styles.xpLabel}>Próximo Nível</p>
+                <p className={styles.xpLabel}>Next Level</p>
                 <p className={styles.xpVal}><strong>{xpAtualNum} / {xpNecessario}</strong> pts</p>
               </div>
             </div>

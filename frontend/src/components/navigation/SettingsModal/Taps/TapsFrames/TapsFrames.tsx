@@ -2,6 +2,7 @@
 
 import { useEffect, useMemo, useState } from 'react';
 import Image from 'next/image';
+import SafeImage from '../../../../common/SafeImage/SafeImage';
 import { FiCheck } from 'react-icons/fi';
 import { FiLock } from 'react-icons/fi';
 import { useAuth } from '../../../../../contexts/AuthContext/AuthContext';
@@ -137,7 +138,7 @@ const TapsFrames = () => {
     <section className={styles.section}>
       <div className={styles.previewBig}>
         <div className={styles.previewBigWrapper}>
-          <Image
+          <SafeImage
             src={fotoPerfil || '/image/semPerfil.jpg'}
             alt="Seu avatar"
             className={styles.previewBigAvatar}

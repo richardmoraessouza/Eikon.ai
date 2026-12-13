@@ -2,6 +2,7 @@
 
 import { useState, useRef, useEffect } from 'react';
 import Image from 'next/image';
+import SafeImage from '../../common/SafeImage/SafeImage';
 import ReactMarkdown from 'react-markdown';
 import { FiMoreVertical, FiCopy, FiTrash2, FiCornerUpLeft } from 'react-icons/fi';
 import { BsPin } from 'react-icons/bs';
@@ -87,9 +88,9 @@ export function ChatMessage({
   const isUser = msg.sender === 'user';
 
   const avatarSrc  = isUser ? (fotoPerfil || '/image/semPerfil.jpg') : (characterPhoto || '/image/semPerfil.jpg');
-  const avatarAlt  = isUser ? (usuario ?? 'Você') : characterName;
+  const avatarAlt  = isUser ? (usuario ?? 'You') : characterName;
   const framePath  = isUser ? userFramePath : charFramePath;
-  const senderLabel = isUser ? (usuario ?? 'Você') : (msg.authorName || characterName);
+  const senderLabel = isUser ? (usuario ?? 'You') : (msg.authorName || characterName);
 
   return (
     <article
@@ -101,7 +102,7 @@ export function ChatMessage({
         {/* Avatar + nome */}
         <div className={`${styles.authorRow} ${isUser ? styles.authorRowUser : styles.authorRowBot}`}>
           <div className={styles.avatarWrapper}>
-            <Image
+            <SafeImage
               src={avatarSrc}
               alt={avatarAlt}
               fill
@@ -137,7 +138,7 @@ export function ChatMessage({
             {msg.quote && (
               <div className={styles.quoteBubble}>
                 <span className={styles.quoteBubbleLabel}>
-                  {msg.quote.sender === 'user' ? 'Você' : characterName}
+                  {msg.quote.sender === 'user' ? 'You' : characterName}
                 </span>
                 <span className={styles.quoteBubbleText}>{msg.quote.text}</span>
               </div>

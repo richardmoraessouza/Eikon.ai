@@ -5,6 +5,16 @@
   padding: 80px 0 0;
   width: 100vw;
   min-height: 100dvh;
+  box-sizing: border-box;
+  transition: width 180ms ease, margin-left 180ms ease;
+}
+
+.menuOpen {
+  padding-left: var(--navigation-menu-width, 280px);
+}
+
+.menuClosed {
+  padding-left: 0;
 }
 
 .content {
@@ -65,5 +75,12 @@
 @media (min-width: 641px) {
   .gridCards {
     width: 50%;
+  }
+}
+
+@media (max-width: 768px) {
+  .menuOpen,
+  .menuClosed {
+    padding-left: 0;
   }
 }

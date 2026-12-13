@@ -3,7 +3,7 @@
 import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
-import { FiSearch, FiPlusCircle } from "react-icons/fi";
+import { FiUsers, FiPlusCircle } from "react-icons/fi";
 import styles from './HeroBanner.module.css';
 import characters from './characters.json';
 
@@ -31,21 +31,21 @@ export const HeroBanner = () => {
     <section className={styles.hero}>
       <div className={styles.left}>
         <h1 className={styles.title}>
-          Converse com{' '}
-          <span className={styles.gradientText}>Personagens IA</span>
+          Chat with{' '}
+          <span className={styles.gradientText}>AI Characters</span>
         </h1>
 
         <p className={styles.description}>
-          Explore personagens criados pela comunidade ou crie o seu próprio companheiro virtual em segundos. Romance, RPG, Anime, Fantasia e muito mais.
+          Explore community-created characters or create your own virtual companion in seconds. Romance, RPG, Anime, Fantasy, and much more.
         </p>
 
         <div className={styles.btnGroup}>
-          <Link href='/create-character' className={styles.primaryButton}>
-            <FiPlusCircle /> Criar personagem
+          <Link href='/create_character' className={styles.primaryButton}>
+            <FiPlusCircle /> Create Character
           </Link>
-          <button className={styles.secondaryButton}>
-            <FiSearch /> Explorar
-          </button>
+          <Link href='/create_group' className={styles.secondaryButton}>
+            <FiUsers /> Create Group
+          </Link>
         </div>
       </div>
 
@@ -65,7 +65,7 @@ export const HeroBanner = () => {
               <span className={styles.chatHeaderName}>{char.name}</span>
               <span className={styles.chatHeaderStatus}>
                 <span className={styles.statusDot} />
-                online agora
+                online now
               </span>
             </div>
           </div>
@@ -79,7 +79,7 @@ export const HeroBanner = () => {
                 <Image src={char.image} alt={char.name} className={styles.avatar} width={40} height={40} />
               )}
               {msg.from === 'user' && (
-                <Image src="/image/semPerfil.jpg" alt="Você" className={styles.avatar} width={40} height={40} />
+                <Image src="/image/semPerfil.jpg" alt="You" className={styles.avatar} width={40} height={40} />
               )}
               <div
                 className={`${styles.bubble} ${

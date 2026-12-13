@@ -145,7 +145,7 @@ export default function ProfileGroupList({ userId, kind }: ProfileGroupListProps
               <Link className={styles.groupLink} href={`/group/${group.id}`}>
                 <div className={styles.avatar}>
                   <Image
-                    src={group.image_url || "/image/semPerfil.jpg"}
+                    src={group.image_url || "/image/group_without_a_photo.jpg"}
                     alt=""
                     width={56}
                     height={56}
@@ -156,7 +156,7 @@ export default function ProfileGroupList({ userId, kind }: ProfileGroupListProps
                   <strong className={styles.name}>{group.name_group}</strong>
                   {group.describe_group && <span className={styles.description}>{group.describe_group}</span>}
                 </div>
-                {isPrivate && (
+                {kind === "created" && isPrivate && (
                   <span className={styles.private} aria-label="Grupo privado" title="Grupo privado">
                     <FiLock size={14} aria-hidden="true" />
                   </span>

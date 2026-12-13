@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from 'react';
 import Image from 'next/image';
+import SafeImage from '../../common/SafeImage/SafeImage';
 import { useParams, useRouter } from 'next/navigation';
 import axios from 'axios';
 import { FiUsers, FiUserPlus, FiUserCheck } from 'react-icons/fi';
@@ -242,7 +243,7 @@ function Profile() {
     <main className={styles.containerPerfil}>
       <section className={styles.hero}>
         {erroPerfil ? (
-          <div>Não foi possível carregar este perfil.</div>
+          <div>Unable to load this profile.</div>
         ) : carregando ? (
           <div className={styles.heroCard} aria-busy="true" aria-label="Carregando perfil">
             <div className={styles.profileHeader}>
@@ -287,7 +288,7 @@ function Profile() {
                   />
                 </svg>
 
-                <Image
+                <SafeImage
                   src={fotoPerfil || '/image/semPerfil.jpg'}
                   alt={nome || 'Foto de perfil'}
                   className={styles.avatar}
@@ -317,7 +318,7 @@ function Profile() {
             {descricao && descricao.trim() !== '' ? (
               <p className={styles.descricao}>{descricao}</p>
             ) : (
-              !ehMeuProprioPerfil && <p className={styles.descricao}>{nome} ainda não tem descrição</p>
+              !ehMeuProprioPerfil && <p className={styles.descricao}>{nome} has no description yet</p>
             )}
 
             <div className={styles.statsInline}>

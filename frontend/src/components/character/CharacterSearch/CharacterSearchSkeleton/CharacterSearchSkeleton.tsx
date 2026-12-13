@@ -34,7 +34,6 @@ export const CharacterSearchSkeleton = () => {
 
       {/* 3. Ações na Extrema Direita */}
       <div className={styles.polyActionsContainer}>
-        <div className={`${styles.polyLikeButton} ${styles.skeletonPulse} ${styles.skeletonBlock}`} style={{ width: '32px', height: '20px' }} />
         <div className={`${styles.polyFavButton} ${styles.skeletonPulse} ${styles.skeletonBlock}`} style={{ width: '20px', height: '20px' }} />
         <div className={`${styles.polyStats} ${styles.skeletonPulse} ${styles.skeletonBlock}`} style={{ width: '28px', height: '16px' }} />
       </div>

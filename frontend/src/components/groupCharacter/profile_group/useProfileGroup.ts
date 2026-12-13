@@ -142,7 +142,7 @@ export function useProfileGroup(groupId: string | number) {
             top: messageListRef.current.scrollHeight,
             behavior: 'smooth',
         });
-    }, [messages.length, isLoadingMessages]);
+    }, [messages.length, isLoadingMessages, isSending]);
 
     useEffect(() => {
         if (!isProfileOpen) return;

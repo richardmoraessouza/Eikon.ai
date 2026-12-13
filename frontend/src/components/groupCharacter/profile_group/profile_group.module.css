@@ -141,6 +141,52 @@
   flex-direction: column;
 }
 
+.typingMessage {
+  display: flex;
+  width: 100%;
+  justify-content: flex-start;
+  margin-top: 4px;
+  animation: typingIn 0.2s ease-out;
+}
+
+.typingBubble {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  height: 40px;
+  padding: 0 16px;
+  border: 1px solid var(--bot-bubble-message-border);
+  border-radius: 12px;
+  background: var(--bot-bubble-message-bg);
+  box-shadow: 0 2px 8px rgb(0 0 0 / 20%);
+}
+
+.typingBubble span {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--profile-text-secondary, #71717a);
+  animation: typingBounce 1.2s infinite ease-in-out;
+}
+
+.typingBubble span:nth-child(2) {
+  animation-delay: 0.15s;
+}
+
+.typingBubble span:nth-child(3) {
+  animation-delay: 0.3s;
+}
+
+@keyframes typingBounce {
+  0%, 60%, 100% { opacity: 0.35; transform: translateY(0); }
+  30% { opacity: 1; transform: translateY(-4px); }
+}
+
+@keyframes typingIn {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
 .emptyState {
   display: flex;
   width: min(100%, 480px);
@@ -381,7 +427,7 @@
   padding: 0;
   border: 0;
   background: transparent;
-  color: #008069;
+  color: var(--text-main, #18181b);
   font: inherit;
   font-size: 13px;
   font-weight: 600;

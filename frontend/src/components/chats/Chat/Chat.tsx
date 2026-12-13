@@ -63,6 +63,10 @@ function Chat() {
     }
   }, [replyTo, scrollContainerRef]);
 
+  useEffect(() => {
+    chatEndRef.current?.scrollIntoView({ behavior: 'smooth' });
+  }, [isLoading, chatHistory.length, chatEndRef]);
+
   const handleSendVoiceMessage = (text: string) => {
     const trimmed = text.trim();
     if (!trimmed) return;

@@ -97,6 +97,15 @@ export function ProfileGroupChat({
                         );
                     })
                 )}
+                {isSending && (
+                    <article className={styles.typingMessage} aria-label="Personagens estão respondendo" aria-live="polite">
+                        <div className={styles.typingBubble}>
+                            <span />
+                            <span />
+                            <span />
+                        </div>
+                    </article>
+                )}
             </section>
 
             {messageError && messages.length > 0 && (

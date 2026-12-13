@@ -271,7 +271,7 @@ function GroupProfile({
                             aria-expanded={isDescriptionExpanded}
                             onClick={onToggleDescription}
                         >
-                            {isDescriptionExpanded ? 'Ver menos' : 'Ver mais'}
+                            {isDescriptionExpanded ? 'See less' : 'See more'}
                         </button>
                     )}
                 </div>

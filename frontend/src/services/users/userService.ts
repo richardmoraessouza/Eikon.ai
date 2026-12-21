@@ -36,6 +36,7 @@ export async function updateUserService(
     usuarioId: number,
     userData: { nome?: string; foto_perfil?: string; descricao?: string; username?: string; hide_favorite_character?: boolean; hide_recent_character?: boolean; hide_followers?: boolean; hide_following?: boolean },
     token?: string | null,
+    logError = true,
 ): Promise<UpdateUserResponse> {
     try {
         const response = await axios.put(`${API_URL}/users/edit-profile/${usuarioId}`, userData, {
@@ -46,7 +47,9 @@ export async function updateUserService(
         });
         return response.data;
     } catch (error) {
-         console.error('Error updating user:', error);
+         if (logError) {
+             console.error('Error updating user:', error);
+         }
          throw error;
     }
 }

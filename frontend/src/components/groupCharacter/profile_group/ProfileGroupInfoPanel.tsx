@@ -3,7 +3,10 @@
 import { type RefObject, useEffect, useRef, useState } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
+import ReactMarkdown from 'react-markdown';
 import { FiArrowLeft, FiLock, FiMessageCircle, FiShare2, FiX } from 'react-icons/fi';
+import { BsPin } from 'react-icons/bs';
+import type { ChatMessage } from '@/types/chat/chat';
 import type { GroupCharacter, GroupChat } from '@/types/groupCharacter/groupCharacter';
 import styles from './profile_group.module.css';
 import { formatCreatedAt } from './profile_group.utils';
@@ -12,9 +15,13 @@ type ProfileGroupInfoPanelProps = {
     group: GroupChat;
     selectedCharacter: GroupCharacter | null;
     groupCreatorPhoto?: string | null;
+    messages: ChatMessage[];
+    isLoadingMessages: boolean;
+    conversationSeconds: number;
     getCharacterPhoto: (character: GroupCharacter | undefined) => string;
     onSelectCharacter: (character: GroupCharacter) => void;
     onClearSelectedCharacter: () => void;
+    onUnpin: (message: ChatMessage) => void;
     onClose: () => void;
 };
 
@@ -22,11 +29,16 @@ export function ProfileGroupInfoPanel({
     group,
     selectedCharacter,
     groupCreatorPhoto,
+    messages,
+    isLoadingMessages,
+    conversationSeconds,
     getCharacterPhoto,
     onSelectCharacter,
     onClearSelectedCharacter,
+    onUnpin,
     onClose,
 }: ProfileGroupInfoPanelProps) {
+    const [activeTab, setActiveTab] = useState<'Perfil' | 'histórico'>('Perfil');
     const [isDescriptionExpanded, setIsDescriptionExpanded] = useState(false);
     const [isDescriptionOverflowing, setIsDescriptionOverflowing] = useState(false);
     const descriptionRef = useRef<HTMLParagraphElement | null>(null);
@@ -111,20 +123,128 @@ export function ProfileGroupInfoPanel({
                             getCharacterPhoto={getCharacterPhoto}
                         />
                     ) : (
-                        <GroupProfile
-                            group={group}
-                            groupCreatorPhoto={groupCreatorPhoto}
-                            getCharacterPhoto={getCharacterPhoto}
-                            isDescriptionExpanded={isDescriptionExpanded}
-                            isDescriptionOverflowing={isDescriptionOverflowing}
-                            descriptionRef={descriptionRef}
-                            onToggleDescription={() => setIsDescriptionExpanded((expanded) => !expanded)}
-                            onSelectCharacter={onSelectCharacter}
-                        />
+                        <>
+                            <div className={styles.panelTabs}>
+                                <button
+                                    type="button"
+                                    className={`${styles.panelTab} ${activeTab === 'Perfil' ? styles.panelTabActive : ''}`}
+                                    onClick={() => setActiveTab('Perfil')}
+                                >
+                                    Perfil
+                                </button>
+                                <button
+                                    type="button"
+                                    className={`${styles.panelTab} ${activeTab === 'histórico' ? styles.panelTabActive : ''}`}
+                                    onClick={() => setActiveTab('histórico')}
+                                >
+                                    Histórico
+                                </button>
+                            </div>
+
+                            {activeTab === 'Perfil' ? (
+                                <GroupProfile
+                                    group={group}
+                                    groupCreatorPhoto={groupCreatorPhoto}
+                                    getCharacterPhoto={getCharacterPhoto}
+                                    isDescriptionExpanded={isDescriptionExpanded}
+                                    isDescriptionOverflowing={isDescriptionOverflowing}
+                                    descriptionRef={descriptionRef}
+                                    onToggleDescription={() => setIsDescriptionExpanded((expanded) => !expanded)}
+                                    onSelectCharacter={onSelectCharacter}
+                                />
+                            ) : (
+                                <GroupHistory
+                                    messages={messages}
+                                    isLoadingMessages={isLoadingMessages}
+                                    conversationSeconds={conversationSeconds}
+                                    onUnpin={onUnpin}
+                                />
+                            )}
+                        </>
                     )}
                 </div>
             </aside>
         </>
+    );
+}
+
+const formatConversationTime = (seconds: number): string => {
+    if (seconds < 60) return `${seconds}s`;
+    const minutes = Math.floor(seconds / 60);
+    if (minutes < 60) return `${minutes}min`;
+    const hours = Math.floor(minutes / 60);
+    const remainingMinutes = minutes % 60;
+    return remainingMinutes > 0 ? `${hours}h ${remainingMinutes}min` : `${hours}h`;
+};
+
+function GroupHistory({
+    messages,
+    isLoadingMessages,
+    conversationSeconds,
+    onUnpin,
+}: {
+    messages: ChatMessage[];
+    isLoadingMessages: boolean;
+    conversationSeconds: number;
+    onUnpin: (message: ChatMessage) => void;
+}) {
+    const pinnedMessages = messages.filter((message) => message.pinned);
+    return (
+        <div className={styles.historyContent}>
+            <section className={styles.historySection}>
+                <h3>Tempo de conversa</h3>
+                <p>
+                    {conversationSeconds > 0
+                        ? formatConversationTime(conversationSeconds)
+                        : 'Nenhuma conversa registrada ainda.'}
+                </p>
+            </section>
+
+            <section className={styles.historySection}>
+                <h3>Mensagens fixadas</h3>
+                {isLoadingMessages ? (
+                    <p>Carregando mensagens fixadas...</p>
+                ) : pinnedMessages.length > 0 ? (
+                    <div className={styles.pinnedMessageList}>
+                        {pinnedMessages.map((message) => {
+                            const isUser = message.sender === 'user';
+                            return (
+                                <div
+                                    key={message.id}
+                                    className={`${styles.pinnedMessageItem} ${
+                                        isUser ? styles.pinnedMessageUser : styles.pinnedMessageBot
+                                    }`}
+                                >
+                                    <div className={styles.pinnedMessageMeta}>
+                                        <span>{isUser ? 'Você' : message.authorName || 'Personagem'}</span>
+                                        <button
+                                            type="button"
+                                            className={styles.unpinButton}
+                                            onClick={() => onUnpin(message)}
+                                            title="Desafixar"
+                                            aria-label="Desafixar mensagem"
+                                        >
+                                            <BsPin size={13} />
+                                        </button>
+                                    </div>
+                                    <div className={styles.pinnedMessageBubble}>
+                                        <ReactMarkdown
+                                            components={{
+                                                p: (props) => <p {...props} />,
+                                            }}
+                                        >
+                                            {message.text}
+                                        </ReactMarkdown>
+                                    </div>
+                                </div>
+                            );
+                        })}
+                    </div>
+                ) : (
+                    <p>Nenhuma mensagem fixada.</p>
+                )}
+            </section>
+        </div>
     );
 }
 

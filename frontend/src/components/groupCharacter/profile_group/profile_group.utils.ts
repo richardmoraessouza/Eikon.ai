@@ -20,7 +20,7 @@ export const toChatMessage = (entry: GroupChatMessage): ChatMessage => ({
     id: entry.id,
     sender: entry.role,
     text: entry.content,
-    pinned: false,
+    pinned: entry.is_pinned ?? false,
     isError: false,
     authorName: entry.sender_name || undefined,
     reply_to_id: entry.reply_to_id ?? null,

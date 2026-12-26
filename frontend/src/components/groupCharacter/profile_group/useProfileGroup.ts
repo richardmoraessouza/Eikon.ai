@@ -16,7 +16,15 @@ import {
 } from './profile_group.utils';
 
 export function useProfileGroup(groupId: string | number) {
-    const { getGroupCharacter, getGroupChatMessages, sendGroupChatMessage } = useGroupCharacter();
+    const {
+        getGroupCharacter,
+        getGroupChatMessages,
+        sendGroupChatMessage,
+        deleteGroupChatMessage,
+        toggleGroupChatMessagePin,
+        saveGroupConversationTime,
+        getGroupConversationTime,
+    } = useGroupCharacter();
     const { usuario: authenticatedUserName, usuarioId, username, fotoPerfil } = useAuth();
     const [group, setGroup] = useState<GroupChat | null>(null);
     const [sourceCharacterPhotos, setSourceCharacterPhotos] = useState<Record<string, string>>({});
@@ -35,9 +43,12 @@ export function useProfileGroup(groupId: string | number) {
     const [isLoadingMessages, setIsLoadingMessages] = useState(true);
     const [isSending, setIsSending] = useState(false);
     const [messageError, setMessageError] = useState('');
+    const [conversationSeconds, setConversationSeconds] = useState(0);
     const messageListRef = useRef<HTMLElement | null>(null);
     const requestedSourcePhotosRef = useRef(new Set<string>());
     const sendInFlightRef = useRef(false);
+    const timerStartRef = useRef(0);
+    const timerFlushedRef = useRef(false);
 
     useEffect(() => {
         let isCurrent = true;
@@ -155,6 +166,50 @@ export function useProfileGroup(groupId: string | number) {
     }, [getGroupChatMessages, groupId]);
 
     useEffect(() => {
+        let isCurrent = true;
+        getGroupConversationTime(groupId)
+            .then((seconds) => {
+                if (isCurrent) setConversationSeconds(seconds);
+            })
+            .catch((error: unknown) => {
+                console.error('[ProfileGroup] Erro ao carregar tempo da conversa:', error);
+            });
+
+        return () => {
+            isCurrent = false;
+        };
+    }, [getGroupConversationTime, groupId]);
+
+    useEffect(() => {
+        if (!usuarioId) return;
+
+        timerStartRef.current = Date.now();
+        timerFlushedRef.current = false;
+
+        const getElapsed = () => Math.floor((Date.now() - timerStartRef.current) / 1000);
+        const flush = () => {
+            if (timerFlushedRef.current) return;
+            const seconds = getElapsed();
+            if (seconds < 5) return;
+            timerFlushedRef.current = true;
+            void saveGroupConversationTime(groupId, seconds)
+                .catch((error: unknown) =>
+                    console.error('[ProfileGroup] Erro ao salvar tempo da conversa:', error)
+                );
+        };
+
+        const handleVisibility = () => {
+            if (document.visibilityState === 'hidden') flush();
+        };
+
+        document.addEventListener('visibilitychange', handleVisibility);
+        return () => {
+            flush();
+            document.removeEventListener('visibilitychange', handleVisibility);
+        };
+    }, [groupId, saveGroupConversationTime, usuarioId]);
+
+    useEffect(() => {
         messageListRef.current?.scrollTo({
             top: messageListRef.current.scrollHeight,
             behavior: 'smooth',
@@ -224,6 +279,47 @@ export function useProfileGroup(groupId: string | number) {
         }
     };
 
+    const handleDeleteMessage = useCallback(async (message: ChatMessage) => {
+        const messageIndex = messages.findIndex((item) => item.id === message.id);
+        if (messageIndex < 0) return;
+
+        setMessages((current) => current.filter((item) => item.id !== message.id));
+        setMessageError('');
+        try {
+            await deleteGroupChatMessage(groupId, message.id);
+        } catch (error) {
+            console.error('[ProfileGroup] Erro ao excluir mensagem:', error);
+            setMessages((current) => {
+                if (current.some((item) => item.id === message.id)) return current;
+                const restored = [...current];
+                restored.splice(messageIndex, 0, message);
+                return restored;
+            });
+            setMessageError(getErrorMessage(error, 'Não foi possível excluir a mensagem.'));
+        }
+    }, [deleteGroupChatMessage, groupId, messages]);
+
+    const handleTogglePinMessage = useCallback(async (message: ChatMessage) => {
+        const nextPinnedState = !message.pinned;
+        setMessages((current) =>
+            current.map((item) =>
+                item.id === message.id ? { ...item, pinned: nextPinnedState } : item
+            )
+        );
+        setMessageError('');
+        try {
+            await toggleGroupChatMessagePin(groupId, message.id, nextPinnedState);
+        } catch (error) {
+            console.error('[ProfileGroup] Erro ao fixar mensagem:', error);
+            setMessages((current) =>
+                current.map((item) =>
+                    item.id === message.id ? { ...item, pinned: message.pinned } : item
+                )
+            );
+            setMessageError(getErrorMessage(error, 'Não foi possível alterar a fixação da mensagem.'));
+        }
+    }, [groupId, toggleGroupChatMessagePin]);
+
     const getCharacterPhoto = useCallback((character: GroupCharacter | undefined) =>
         character?.profile_image?.trim() ||
         sourceCharacterPhotos[character?.source_character_public_id ?? ''] ||
@@ -246,6 +342,7 @@ export function useProfileGroup(groupId: string | number) {
         messages,
         isLoadingMessages,
         messageError,
+        conversationSeconds,
         message,
         setMessage,
         replyTo,
@@ -258,6 +355,8 @@ export function useProfileGroup(groupId: string | number) {
         messageListRef,
         handleSendMessage,
         handleInputKeyPress,
+        handleDeleteMessage,
+        handleTogglePinMessage,
         getCharacterPhoto,
         groupCreatorName,
         groupCreatorPhoto,

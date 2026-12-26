@@ -111,6 +111,45 @@ export const sendGroupChatMessageService = async (
     return response.data;
 };
 
+export const deleteGroupChatMessageService = async (
+    groupId: string | number,
+    messageId: number
+): Promise<void> => {
+    await axios.delete(`${API_URL}/group-chat/${groupId}/messages/${messageId}`);
+};
+
+export const toggleGroupChatMessagePinService = async (
+    groupId: string | number,
+    messageId: number,
+    isPinned: boolean
+): Promise<GroupChatMessage> => {
+    const response = await axios.patch<GroupChatMessage>(
+        `${API_URL}/group-chat/${groupId}/messages/${messageId}/pin`,
+        { isPinned }
+    );
+    return response.data;
+};
+
+export const saveGroupConversationTimeService = async (
+    groupId: string | number,
+    seconds: number
+): Promise<{ success: boolean; total_seconds: number }> => {
+    const response = await axios.post(
+        `${API_URL}/group-chat/${groupId}/conversation-time`,
+        { seconds }
+    );
+    return response.data;
+};
+
+export const getGroupConversationTimeService = async (
+    groupId: string | number
+): Promise<{ total_seconds: number }> => {
+    const response = await axios.get(
+        `${API_URL}/group-chat/${groupId}/conversation-time`
+    );
+    return response.data;
+};
+
 export const getAllGroupsService = async (
     offset = 0,
     limit = 10,

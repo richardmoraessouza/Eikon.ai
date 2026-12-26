@@ -325,6 +325,145 @@
   padding-bottom: 24px;
 }
 
+.panelTabs {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 20px 18px;
+}
+
+.panelTab {
+  padding: 4px 0;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  background: transparent;
+  color: var(--profile-text-muted, #71717a);
+  font: inherit;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.panelTabActive {
+  border-bottom-color: var(--profile-accent);
+  color: var(--profile-accent);
+}
+
+.historyContent {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  padding: 8px 20px 24px;
+}
+
+.historySection {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.historySection h3 {
+  margin: 0;
+  color: var(--profile-text-muted, #71717a);
+  font-size: 11px;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+}
+
+.historySection > p {
+  margin: 0;
+  color: var(--text-main, #18181b);
+  font-size: 14px;
+}
+
+.pinnedMessageList {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  max-height: calc(100dvh - 270px);
+  overflow-y: auto;
+  scrollbar-width: none;
+}
+
+.pinnedMessageList::-webkit-scrollbar {
+  display: none;
+}
+
+.pinnedMessageItem {
+  display: flex;
+  width: 100%;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.pinnedMessageUser {
+  align-items: flex-end;
+}
+
+.pinnedMessageBot {
+  align-items: flex-start;
+}
+
+.pinnedMessageMeta {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  color: var(--profile-text-secondary, #71717a);
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.pinnedMessageUser .pinnedMessageMeta {
+  flex-direction: row-reverse;
+}
+
+.pinnedMessageBubble {
+  max-width: 82%;
+  padding: 10px 14px;
+  border: 1px solid var(--bot-bubble-message-border, #e4e4e7);
+  border-radius: 12px;
+  background: var(--bot-bubble-message-bg, #fff);
+  color: var(--text-main, #18181b);
+  font-size: 13px;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.pinnedMessageUser .pinnedMessageBubble {
+  border-color: transparent;
+  background: var(--user-bubble-message-bg, #dff3ea);
+  box-shadow: 0 2px 8px rgb(0 0 0 / 18%);
+}
+
+.pinnedMessageBot .pinnedMessageBubble {
+  box-shadow: 0 2px 8px rgb(0 0 0 / 18%);
+}
+
+.pinnedMessageBubble p {
+  display: inline;
+  margin: 0;
+}
+
+.unpinButton {
+  display: grid;
+  width: 26px;
+  height: 26px;
+  flex: 0 0 26px;
+  place-items: center;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--profile-text-secondary, #71717a);
+  cursor: pointer;
+}
+
+.unpinButton:hover {
+  background: rgb(127 127 127 / 14%);
+}
+
 .groupSummary {
   display: flex;
   align-items: center;

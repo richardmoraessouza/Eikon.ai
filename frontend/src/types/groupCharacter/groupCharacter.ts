@@ -72,6 +72,7 @@ export interface GroupChatMessage {
   quoted_role?: 'user' | 'model' | null;
   quoted_sender_name?: string | null;
   quoted_content?: string | null;
+  is_pinned?: boolean;
   criado_em: string;
 }
 

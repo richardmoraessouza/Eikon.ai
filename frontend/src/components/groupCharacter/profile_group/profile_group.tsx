@@ -32,6 +32,9 @@ function ProfileGroupContent({ groupId }: ProfileGroupProps) {
         messageListRef,
         handleSendMessage,
         handleInputKeyPress,
+        handleDeleteMessage,
+        handleTogglePinMessage,
+        conversationSeconds,
         getCharacterPhoto,
         groupCreatorPhoto,
     } = useProfileGroup(groupId);
@@ -78,6 +81,8 @@ function ProfileGroupContent({ groupId }: ProfileGroupProps) {
                             id: msg.id,
                             authorName: msg.authorName,
                         })}
+                        onDelete={(msg) => void handleDeleteMessage(msg)}
+                        onPin={(msg) => void handleTogglePinMessage(msg)}
                         onCancelReply={() => setReplyTo(null)}
                         onKeyPress={handleInputKeyPress}
                         onOpenDetails={openDetails}
@@ -90,9 +95,13 @@ function ProfileGroupContent({ groupId }: ProfileGroupProps) {
                     group={group}
                     selectedCharacter={selectedCharacter}
                     groupCreatorPhoto={groupCreatorPhoto}
+                    messages={messages}
+                    isLoadingMessages={isLoadingMessages}
+                    conversationSeconds={conversationSeconds}
                     getCharacterPhoto={getCharacterPhoto}
                     onSelectCharacter={setSelectedCharacter}
                     onClearSelectedCharacter={() => setSelectedCharacter(null)}
+                    onUnpin={(message) => void handleTogglePinMessage(message)}
                     onClose={() => setIsProfileOpen(false)}
                 />
             )}

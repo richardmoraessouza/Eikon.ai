@@ -12,6 +12,10 @@ import {
     postGroupCharacterService,
     updateGroupCharacterService,
     sendGroupChatMessageService,
+    deleteGroupChatMessageService,
+    toggleGroupChatMessagePinService,
+    saveGroupConversationTimeService,
+    getGroupConversationTimeService,
 } from "@/services/groupCharacter/groupCharacterService";
 
 export function useGroupCharacter() {
@@ -58,6 +62,39 @@ export function useGroupCharacter() {
         []
     );
 
+    const deleteGroupChatMessage = useCallback(
+        async (groupId: string | number, messageId: number): Promise<void> => {
+            await deleteGroupChatMessageService(groupId, messageId);
+        },
+        []
+    );
+
+    const toggleGroupChatMessagePin = useCallback(
+        async (
+            groupId: string | number,
+            messageId: number,
+            isPinned: boolean
+        ): Promise<GroupChatMessage> => {
+            return await toggleGroupChatMessagePinService(groupId, messageId, isPinned);
+        },
+        []
+    );
+
+    const saveGroupConversationTime = useCallback(
+        async (groupId: string | number, seconds: number): Promise<void> => {
+            await saveGroupConversationTimeService(groupId, seconds);
+        },
+        []
+    );
+
+    const getGroupConversationTime = useCallback(
+        async (groupId: string | number): Promise<number> => {
+            const response = await getGroupConversationTimeService(groupId);
+            return Number(response.total_seconds ?? 0);
+        },
+        []
+    );
+
     const getGroupChat = useCallback(
         async (groupId: string | number): Promise<GroupChat> => {
             return await getGroupCharacterService(groupId);
@@ -71,6 +108,10 @@ export function useGroupCharacter() {
         postGroupCharacter,
         updateGroupCharacter,
         sendGroupChatMessage,
+        deleteGroupChatMessage,
+        toggleGroupChatMessagePin,
+        saveGroupConversationTime,
+        getGroupConversationTime,
         getGroupChat,
     };
 }

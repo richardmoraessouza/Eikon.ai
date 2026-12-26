@@ -23,6 +23,8 @@ type ProfileGroupChatProps = {
     onMessageChange: (message: string) => void;
     onSend: () => void;
     onReply: (message: ChatMessageType) => void;
+    onDelete: (message: ChatMessageType) => void;
+    onPin: (message: ChatMessageType) => void;
     onCancelReply: () => void;
     onKeyPress: (event: ReactKeyboardEvent<HTMLInputElement>) => void;
     onOpenDetails: () => void;
@@ -43,6 +45,8 @@ export function ProfileGroupChat({
     onMessageChange,
     onSend,
     onReply,
+    onDelete,
+    onPin,
     onCancelReply,
     onKeyPress,
     onOpenDetails,
@@ -96,10 +100,9 @@ export function ProfileGroupChat({
                                 characterName={messageCharacter?.name || group.name_group}
                                 characterPhoto={getCharacterPhoto(messageCharacter)}
                                 onReply={onReply}
-                                onDelete={() => undefined}
-                                onPin={() => undefined}
+                                onDelete={onDelete}
+                                onPin={onPin}
                                 enableActions
-                                enableReplyOnly
                             />
                         );
                     })

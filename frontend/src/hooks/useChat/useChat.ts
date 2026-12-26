@@ -20,12 +20,12 @@ const storage = {
 };
 
 const MISSION_LABELS: Record<string, string> = {
-  CHAT_MESSAGES:        '🏆 Missão completa: Mande mensagens!',
-  TALK_CHARACTER:       '🏆 Missão completa: Novo personagem!',
-  MAKE_CHARACTER_ANGRY: '🏆 Missão completa: Personagem irritado!',
-  MAKE_CHARACTER_SAD:   '🏆 Missão completa: Personagem triste!',
-  MAKE_CHARACTER_HAPPY: '🏆 Missão completa: Personagem feliz!',
-  MAKE_CHARACTER_LOVE:  '🏆 Missão completa: Personagem apaixonado!',
+  CHAT_MESSAGES:        '🏆 Mission complete: Send messages!',
+  TALK_CHARACTER:       '🏆 Mission complete: New character!',
+  MAKE_CHARACTER_ANGRY: '🏆 Mission complete: Angry character!',
+  MAKE_CHARACTER_SAD:   '🏆 Mission complete: Sad character!',
+  MAKE_CHARACTER_HAPPY: '🏆 Mission complete: Happy character!',
+  MAKE_CHARACTER_LOVE:  '🏆 Mission complete: Character in love!',
 };
 
 export function useChat(personagemId: string | number | undefined) {
@@ -253,8 +253,8 @@ export function useChat(personagemId: string | number | undefined) {
         );
       }
 
-      if (charId && token) {
-        incrementChatViews(charId, token ?? undefined).catch((e) =>
+      if (charId) {
+        incrementChatViews(charId).catch((e) =>
           console.warn('[Analytics Warning] View frame tracker engine issue:', e.message)
         );
       }
@@ -262,7 +262,7 @@ export function useChat(personagemId: string | number | undefined) {
       // ── Exibe notificação para cada missão completada ──
       if ((data?.missoesCompletadas?.length ?? 0) > 0) {
         const labels = (data.missoesCompletadas as string[]).map(
-          (tipo) => MISSION_LABELS[tipo] ?? '🏆 Missão completa!'
+          (tipo) => MISSION_LABELS[tipo] ?? '🏆 Mission complete!'
         );
         setMissionToasts(labels);
         setTimeout(() => setMissionToasts([]), 4000);

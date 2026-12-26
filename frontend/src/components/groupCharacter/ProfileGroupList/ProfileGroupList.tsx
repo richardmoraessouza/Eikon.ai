@@ -21,8 +21,8 @@ interface ProfileGroupListProps {
 }
 
 const emptyMessages = {
-  created: "Este usuário ainda não criou nenhum grupo.",
-  recent: "Este usuário ainda não conversou em grupos.",
+  created: "This user hasn't created any groups yet.",
+  recent: "This user hasn't chatted in any groups yet.",
 };
 
 // Display groups from profile APIs and navigate to group chat rather than solo-character chat.
@@ -81,7 +81,7 @@ export default function ProfileGroupList({ userId, kind }: ProfileGroupListProps
   }
 
   if (error) {
-    return <p className={styles.status} role="alert">Não foi possível carregar os grupos. Tente novamente mais tarde.</p>;
+    return <p className={styles.status} role="alert">Could not load groups. Try again later.</p>;
   }
 
   if (visibleGroups.length === 0) {
@@ -96,7 +96,7 @@ export default function ProfileGroupList({ userId, kind }: ProfileGroupListProps
     );
   }
 
-  const handleTogglePrivacy = async (groupId: number) => {
+  const handleTogglePrivacy = async (groupId: number, groupPublicId: string) => {
     if (!canManageGroups) {
       router.replace("/login");
       return;
@@ -105,30 +105,30 @@ export default function ProfileGroupList({ userId, kind }: ProfileGroupListProps
     const currentPrivacy = privacyOverrides[groupId] ?? groups.find((group) => group.id === groupId)?.is_private ?? false;
     setActionError("");
     try {
-      await updateGroupCharacterVisibilityService(groupId, !currentPrivacy);
+      await updateGroupCharacterVisibilityService(groupPublicId, !currentPrivacy);
       setPrivacyOverrides((current) => ({ ...current, [groupId]: !currentPrivacy }));
       setOpenMenuId(null);
     } catch (actionError) {
       console.error("Falha ao alterar privacidade do grupo:", actionError);
-      setActionError("Não foi possível alterar a privacidade do grupo. Tente novamente.");
+      setActionError("Could not change the group's privacy. Try again.");
     }
   };
 
-  const handleDelete = async (groupId: number, groupName: string) => {
+  const handleDelete = async (groupId: number, groupPublicId: string, groupName: string) => {
     if (!canManageGroups) {
       router.replace("/login");
       return;
     }
-    if (!window.confirm(`Tem certeza que deseja excluir "${groupName}"? As conversas desse grupo também serão removidas.`)) return;
+    if (!window.confirm(`Are you sure you want to delete "${groupName}"? This group's conversations will also be removed.`)) return;
 
     setActionError("");
     try {
-      await deleteGroupCharacterService(groupId);
+      await deleteGroupCharacterService(groupPublicId);
       setDeletedGroupIds((current) => [...current, groupId]);
       setOpenMenuId(null);
     } catch (actionError) {
       console.error("Falha ao excluir grupo:", actionError);
-      setActionError("Não foi possível excluir o grupo. Tente novamente.");
+      setActionError("Could not delete the group. Try again.");
     }
   };
 
@@ -142,7 +142,7 @@ export default function ProfileGroupList({ userId, kind }: ProfileGroupListProps
 
           return (
             <article className={styles.group} key={group.id}>
-              <Link className={styles.groupLink} href={`/group/${group.id}`}>
+              <Link className={styles.groupLink} href={`/group/${group.public_id}`}>
                 <div className={styles.avatar}>
                   <Image
                     src={group.image_url || "/image/group_without_a_photo.jpg"}
@@ -157,7 +157,7 @@ export default function ProfileGroupList({ userId, kind }: ProfileGroupListProps
                   {group.describe_group && <span className={styles.description}>{group.describe_group}</span>}
                 </div>
                 {kind === "created" && isPrivate && (
-                  <span className={styles.private} aria-label="Grupo privado" title="Grupo privado">
+                  <span className={styles.private} aria-label="Private group" title="Private group">
                     <FiLock size={14} aria-hidden="true" />
                   </span>
                 )}
@@ -167,7 +167,7 @@ export default function ProfileGroupList({ userId, kind }: ProfileGroupListProps
                   <button
                     type="button"
                     className={styles.actionButton}
-                    aria-label={`Opções de ${group.name_group}`}
+                    aria-label={`Options for ${group.name_group}`}
                     aria-expanded={menuOpen}
                     onClick={() => setOpenMenuId(menuOpen ? null : group.id)}
                   >
@@ -181,7 +181,7 @@ export default function ProfileGroupList({ userId, kind }: ProfileGroupListProps
                         role="menuitem"
                         onClick={() => {
                           setOpenMenuId(null);
-                          router.push(`/create_group?edit=${group.id}`);
+                          router.push(`/create_group?edit=${group.public_id}`);
                         }}
                       >
                         <FiEdit2 size={14} />
@@ -191,16 +191,16 @@ export default function ProfileGroupList({ userId, kind }: ProfileGroupListProps
                         type="button"
                         className={styles.menuItem}
                         role="menuitem"
-                        onClick={() => handleTogglePrivacy(group.id)}
+                        onClick={() => handleTogglePrivacy(group.id, group.public_id)}
                       >
                         {isPrivate ? <FiGlobe size={14} /> : <FiLock size={14} />}
-                        {isPrivate ? "Tornar público" : "Tornar privado"}
+                        {isPrivate ? "Make public" : "Make private"}
                       </button>
                       <button
                         type="button"
                         className={`${styles.menuItem} ${styles.menuItemDanger}`}
                         role="menuitem"
-                        onClick={() => handleDelete(group.id, group.name_group)}
+                        onClick={() => handleDelete(group.id, group.public_id, group.name_group)}
                       >
                         <FiTrash2 size={14} />
                         Excluir

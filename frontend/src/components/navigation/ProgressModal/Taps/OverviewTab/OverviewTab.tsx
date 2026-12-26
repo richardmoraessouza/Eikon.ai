@@ -89,7 +89,7 @@ const OverviewTab: React.FC<OverviewTabProps> = ({
       <div className={styles.rewardOverview}>
         {loading ? (
           <div className={styles.rewardOverviewEmpty}>
-            <p className={styles.rewardOverviewMessage}>Carregando próxima recompensa...</p>
+            <p className={styles.rewardOverviewMessage}>Loading next reward...</p>
           </div>
         ) : (() => {
           const nextReward = [...frameUnlocks]
@@ -99,7 +99,7 @@ const OverviewTab: React.FC<OverviewTabProps> = ({
           if (!nextReward) {
             return (
               <div className={styles.rewardOverviewEmpty}>
-                <p className={styles.rewardOverviewMessage}>Você já desbloqueou todas as recompensas disponíveis.</p>
+                <p className={styles.rewardOverviewMessage}>You've unlocked all available rewards.</p>
               </div>
             );
           }
@@ -111,9 +111,9 @@ const OverviewTab: React.FC<OverviewTabProps> = ({
           return (
             <div className={styles.rewardPreview}>
               <div className={styles.rewardPreviewHeader}>
-                <p className={styles.rewardPreviewTitle}>Próxima recompensa</p>
+                <p className={styles.rewardPreviewTitle}>Next reward</p>
                 <p className={styles.rewardPreviewSubtitle}>
-                  {nextRewardLevel > 0 ? `Desbloqueie no nível ${nextRewardLevel}` : 'Continue subindo de nível para ganhar esta recompensa'}
+                  {nextRewardLevel > 0 ? `Unlock at level ${nextRewardLevel}` : 'Keep leveling up to earn this reward'}
                 </p>
               </div>
 
@@ -133,11 +133,11 @@ const OverviewTab: React.FC<OverviewTabProps> = ({
 
                   <div className={styles.rewardPreviewDetails}>
                     <p className={styles.rewardPreviewItemName}>Moldura especial</p>
-                    <p className={styles.rewardPreviewItemText}>Sua próxima conquista de nível</p>
+                    <p className={styles.rewardPreviewItemText}>Your next level achievement</p>
                     <p className={styles.rewardPreviewItemMeta}>
                       {remainingLevels > 0
-                        ? `${remainingLevels} nível${remainingLevels > 1 ? 's' : ''} para desbloquear`
-                        : 'Pronto para ser desbloqueada'}
+                        ? `${remainingLevels} level${remainingLevels > 1 ? 's' : ''} to unlock`
+                        : 'Ready to unlock'}
                     </p>
                   </div>
                 </div>
@@ -156,7 +156,7 @@ const OverviewTab: React.FC<OverviewTabProps> = ({
             aria-valuenow={currentLevel}
             aria-valuemin={1}
             aria-valuemax={100}
-            aria-label="Progresso de nível"
+            aria-label="Level progress"
           >
             <div className={styles.levelTrackFill} style={{ width: `${fillPx}px` }} />
             {LEVEL_TICKS.map((mark) => {
@@ -207,7 +207,7 @@ const OverviewTab: React.FC<OverviewTabProps> = ({
 
       <div className={styles.premiumPromo}>
         <div className={styles.promoContent}>
-          <p className={styles.promoTitle}>Quer subir de nível mais rápido?</p>
+          <p className={styles.promoTitle}>Want to level up faster?</p>
           <p className={styles.promoText}>Acesse os planos premium e avance com mais velocidade.</p>
         </div>
         <button type="button" className={styles.premiumButton} onClick={onOpenPremiumModal}>

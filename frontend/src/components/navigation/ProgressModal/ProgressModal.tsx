@@ -20,8 +20,8 @@ interface MissionsModalProps {
 type MissionTab = 'nivel' | 'principais';
 
 const TABS = [
-  { id: 'nivel', label: 'Nível e XP', icon: <FiTrendingUp size={15} /> },
-  { id: 'principais', label: 'Missões principais', icon: <FiTarget size={15} /> },
+  { id: 'nivel', label: 'Level and XP', icon: <FiTrendingUp size={15} /> },
+  { id: 'principais', label: 'Main missions', icon: <FiTarget size={15} /> },
   // 'especiais' tab removed with component
 ] as const;
 
@@ -150,7 +150,7 @@ const MissionsModal: React.FC<MissionsModalProps> = ({ isOpen, onClose }) => {
     <div className={styles.modalOverlay} style={{ zIndex: 99998 }}>
       <div className={styles.backdropClick} onClick={onClose} aria-hidden="true" />
       <div className={styles.modalContainer}>
-        <button onClick={onClose} className={styles.closeBtn} aria-label="Fechar">✕</button>
+        <button onClick={onClose} className={styles.closeBtn} aria-label="Close">✕</button>
 
         <aside className={styles.sidebar}>
           <div className={styles.containerBtn}>

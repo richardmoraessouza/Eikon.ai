@@ -141,7 +141,7 @@ export function ChatCallModal({
       .replace(/\[.*?\]\(.*?\)/g, '');
 
     const utterance = new SpeechSynthesisUtterance(cleanText);
-    utterance.lang = 'pt-BR';
+    utterance.lang = 'en-US';
     utterance.rate = 1.1;
 
     utterance.onend = () => {
@@ -175,7 +175,7 @@ export function ChatCallModal({
     const rec = new SpeechRecognition();
     rec.continuous = false;
     rec.interimResults = true;
-    rec.lang = 'pt-BR';
+    rec.lang = 'en-US';
 
     rec.onstart = () => {
       setStatus('ouvindo');
@@ -261,10 +261,10 @@ export function ChatCallModal({
         <h2 className="text-3xl font-extrabold tracking-wide">{characterName}</h2>
 
         <p className="mt-2 text-zinc-400 font-medium">
-          {status === 'conectando' && 'Conectando linha...'}
-          {status === 'ouvindo' && (isMuted ? 'Microfone mutado' : '🎙️ Pode falar, estou ouvindo...')}
-          {status === 'processando' && 'Pensando na resposta...'}
-          {status === 'falando' && '🔊 Falando...'}
+          {status === 'conectando' && 'Connecting...'}
+          {status === 'ouvindo' && (isMuted ? 'Microphone muted' : '🎙️ You can speak, I’m listening...')}
+          {status === 'processando' && 'Thinking of a response...'}
+          {status === 'falando' && '🔊 Speaking...'}
         </p>
       </div>
 
@@ -297,11 +297,11 @@ export function ChatCallModal({
   )}
 
   <p className="text-zinc-500 text-xs font-medium">
-    {status === 'ouvindo' && !isMuted && !transcription && "Fale alguma coisa para começar..."}
-    {status === 'ouvindo' && !isMuted && transcription && "Ouvindo você..."}
-    {status === 'falando' && "A IA está te respondendo por voz..."}
-    {status === 'processando' && "Gerando ondas de voz..."}
-    {isMuted && "Desmute o microfone para voltar a conversar."}
+    {status === 'ouvindo' && !isMuted && !transcription && "Say something to get started..."}
+    {status === 'ouvindo' && !isMuted && transcription && "Listening to you..."}
+    {status === 'falando' && "The AI is answering you by voice..."}
+    {status === 'processando' && "Generating voice waves..."}
+    {isMuted && "Unmute the microphone to continue the conversation."}
   </p>
 </div>
 

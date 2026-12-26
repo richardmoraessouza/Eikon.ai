@@ -140,7 +140,7 @@ const TapsFrames = () => {
         <div className={styles.previewBigWrapper}>
           <SafeImage
             src={fotoPerfil || '/image/semPerfil.jpg'}
-            alt="Seu avatar"
+            alt="Your avatar"
             className={styles.previewBigAvatar}
             width={160} // Ajuste conforme o tamanho real da preview grande no seu CSS
             height={160}
@@ -149,7 +149,7 @@ const TapsFrames = () => {
           {selectedFrame && (
             <Image
               src={`/image/frames/${selectedFrame.file}`}
-              alt="Frame selecionado"
+              alt="Selected frame"
               className={styles.previewBigFrame}
               width={170}
               height={170}
@@ -158,7 +158,7 @@ const TapsFrames = () => {
           )}
         </div>
         <p className={styles.previewBigLabel}>
-          {selected ? 'Pré-visualização com frame' : 'Sem frame selecionado'}
+          {selected ? 'Frame preview' : 'No frame selected'}
         </p>
       </div>
 
@@ -173,7 +173,7 @@ const TapsFrames = () => {
           <div className={styles.previewWrapper}>
             <Image
               src={fotoPerfil || '/image/semPerfil.jpg'}
-              alt="Sem moldura"
+              alt="No frame"
               className={styles.previewAvatar}
               width={64} // Ajuste conforme o tamanho dos cards do grid no seu CSS
               height={64}
@@ -184,7 +184,7 @@ const TapsFrames = () => {
               </div>
             )}
           </div>
-          <span className={styles.frameLabel}>Nenhuma</span>
+          <span className={styles.frameLabel}>None</span>
         </button>
 
         {/* Render unlocked frames first */}
@@ -227,7 +227,7 @@ const TapsFrames = () => {
         {/* Separator label for blocked frames */}
         {frameStatus && (
           <div style={{ gridColumn: '1 / -1', marginTop: 6 }}>
-            <div className={styles.sectionLabel}>Bloqueadas</div>
+            <div className={styles.sectionLabel}>Locked</div>
           </div>
         )}
 
@@ -273,7 +273,7 @@ const TapsFrames = () => {
       <div className={styles.footer}>
         {sucesso && (
           <span className={styles.successMsg}>
-            <FiCheck size={13} /> Salvo com sucesso!
+            <FiCheck size={13} /> Saved successfully!
           </span>
         )}
         <button
@@ -282,7 +282,7 @@ const TapsFrames = () => {
           disabled={saving}
           type="button"
         >
-          {saving ? 'Salvando...' : 'Salvar frame'}
+          {saving ? 'Saving...' : 'Save frame'}
         </button>
       </div>
     </section>

@@ -99,7 +99,7 @@ export const ExploreSections = ({ router, onTagChange }: ExploreSectionsProps) =
                 onClick={() => setActiveTag('')}
                 className={`${styles.tagBtn} ${activeTag === '' ? styles.tagBtnActive : ''}`}
               >
-                Todos
+                All
               </button>
             )}
 

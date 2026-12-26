@@ -151,7 +151,7 @@ export const CarouselRow = ({ characters, loading = false }: CarouselRowProps) =
             const creator = await searchCreatorNameService(id);
             return { id, nome: creator.nome, username: creator.username ?? null };
           } catch {
-            return { id, nome: "Desconhecido", username: null };
+            return { id, nome: "Unknown", username: null };
           }
         })
       );
@@ -204,7 +204,7 @@ export const CarouselRow = ({ characters, loading = false }: CarouselRowProps) =
   if (loading && characters.length === 0) {
     return (
       <div className={styles.carouselWrapper}>
-        <div className={styles.carouselTrack} aria-busy="true" aria-label="Carregando conteúdos">
+        <div className={styles.carouselTrack} aria-busy="true" aria-label="Loading content">
           {Array.from({ length: SKELETON_COUNT }).map((_, index) => (
             <div key={`skeleton-${index}`} className={`${styles.card} ${styles.skeletonCard}`}>
               <div className={styles.imageWrapper}>
@@ -270,7 +270,7 @@ export const CarouselRow = ({ characters, loading = false }: CarouselRowProps) =
                 </div>
 
                 <p className={styles.bio}>
-                  {character.bio ? character.bio : ` ${character.nome} ainda não tem bio.`}
+                  {character.bio ? character.bio : ` ${character.nome} doesn't have a bio yet.`}
                 </p>
                 {displayTags.length > 0 && (
                   <div className={styles.tagsContainer}>

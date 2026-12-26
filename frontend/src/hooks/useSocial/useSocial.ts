@@ -59,7 +59,7 @@ export function useSocial(): SocialContextType {
         setLikes(normalizedLikes);
       } catch (error: unknown) {
         console.error('[useSocial] Erro ao buscar dados sociais:', error);
-        setError(getErrorMessage(error, 'Erro ao buscar dados sociais'));
+        setError(getErrorMessage(error, 'Could not load social data'));
       } finally {
         setLoading(false);
       }
@@ -71,7 +71,7 @@ export function useSocial(): SocialContextType {
   // Toggle like
   const handleToggleLike = async (personagemId: string): Promise<void> => {
     if (!estaLogado || !userId) {
-      setError('Usuário não autenticado');
+      setError('User is not authenticated');
       router.push('/login');
       return;
     }
@@ -89,7 +89,7 @@ export function useSocial(): SocialContextType {
         wasLiked ? [...prev, personagemId] : prev.filter(id => id !== personagemId)
       );
       console.error('[useSocial] Erro ao fazer toggle like:', error);
-      setError(getErrorMessage(error, 'Erro ao fazer like'));
+      setError(getErrorMessage(error, 'Could not like the character'));
       throw error;
     }
   };
@@ -97,7 +97,7 @@ export function useSocial(): SocialContextType {
   // Toggle favorite
   const handleToggleFavorite = async (personagemId: string): Promise<void> => {
     if (!estaLogado || !userId) {
-      setError('Usuário não autenticado');
+      setError('User is not authenticated');
       router.push('/login');
       return;
     }
@@ -111,7 +111,7 @@ export function useSocial(): SocialContextType {
       setError(null);
     } catch (error: unknown) {
       console.error('[useSocial] Erro ao fazer toggle favorite:', error);
-      setError(getErrorMessage(error, 'Erro ao adicionar aos favoritos'));
+      setError(getErrorMessage(error, 'Could not add to favorites'));
     }
   };
 
@@ -171,7 +171,7 @@ export function useSeguir(usuarioId: number | null, token: string | null) {
         setSeguindo(segInd);
       } catch (error: unknown) {
         console.error("Erro ao carregar seguidores:", error);
-        setError(getErrorMessage(error, "Erro ao carregar seguidores"));
+        setError(getErrorMessage(error, "Could not load followers"));
       } finally {
         setLoading(false);
       }

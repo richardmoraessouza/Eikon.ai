@@ -194,15 +194,15 @@ export const extractErrorMessage = (err: unknown): string => {
   const axiosErr = err as { response?: { status?: number; data?: { message?: string; error?: string } } };
   const status = axiosErr.response?.status;
 
-  if (status === 401) return 'Sua sessão expirou. Por favor, faça login novamente.';
-  if (status === 404) return 'Personagem não encontrado.';
-  if (status === 429) return 'Muitas requisições. Aguarde um instante e tente novamente.';
-  if (status === 503) return 'Minha mente está um pouco confusa agora... me chame novamente daqui a pouco.';
+  if (status === 401) return 'Your session has expired. Please sign in again.';
+  if (status === 404) return 'Character not found.';
+  if (status === 429) return 'Too many requests. Wait a moment and try again.';
+  if (status === 503) return 'My mind is a little confused right now... call me again in a moment.';
 
   // Loga o erro completo só no console (dev/observability), nunca na UI.
   console.error('[ChatService] Unhandled error:', err);
 
-  return 'Ocorreu um erro, tente novamente mais tarde.';
+  return 'An error occurred. Try again later.';
 };
 
 /**

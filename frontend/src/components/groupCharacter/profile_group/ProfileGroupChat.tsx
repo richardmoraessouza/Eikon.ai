@@ -53,9 +53,9 @@ export function ProfileGroupChat({
 }: ProfileGroupChatProps) {
     return (
         <>
-            <section className={styles.messageList} aria-label="Conversa do grupo" ref={messageListRef}>
+            <section className={styles.messageList} aria-label="Group conversation" ref={messageListRef}>
                 {isLoadingMessages ? (
-                    <div className={styles.loadingMessages} role="status" aria-label="Carregando mensagens">
+                    <div className={styles.loadingMessages} role="status" aria-label="Loading messages">
                         {Array.from({ length: 5 }).map((_, index) => (
                             <ChatMessageSkeleton
                                 key={index}
@@ -79,7 +79,7 @@ export function ProfileGroupChat({
                         <h1>{group.name_group}</h1>
                         <p>
                             {group.describe_group?.trim() ||
-                                'Este é o início da conversa. Envie uma mensagem para conversar com os membros do grupo.'}
+                                'This is the beginning of the conversation. Send a message to chat with the group members.'}
                         </p>
                         <button type="button" className={styles.detailsButton} onClick={onOpenDetails}>
                             <FiUsers aria-hidden="true" />
@@ -108,7 +108,7 @@ export function ProfileGroupChat({
                     })
                 )}
                 {isSending && (
-                    <article className={styles.typingMessage} aria-label="Personagens estão respondendo" aria-live="polite">
+                    <article className={styles.typingMessage} aria-label="Characters are responding" aria-live="polite">
                         <div className={styles.typingBubble}>
                             <span />
                             <span />
@@ -130,7 +130,7 @@ export function ProfileGroupChat({
                 groupChat
                 isLoading={isSending}
                 replyTo={replyTo}
-                placeholder=" Digite uma mensagem"
+                placeholder=" Type a message"
                 onChange={onMessageChange}
                 onSend={onSend}
                 onKeyPress={onKeyPress}

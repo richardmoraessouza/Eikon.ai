@@ -172,7 +172,7 @@ const TapsPreferencesTheme: React.FC<TapsPreferencesThemeProps> = ({ onThemeChan
               className={`${styles.themeButton} ${fontSize === size ? styles.active : ''}`}
             >
               {fontSize === size && <Dot />}
-              {size === 'small' ? 'Pequeno' : size === 'medium' ? 'Médio' : 'Grande'}
+              {size === 'small' ? 'Small' : size === 'medium' ? 'Medium' : 'Large'}
             </button>
           ))}
         </div>
@@ -199,7 +199,7 @@ const TapsPreferencesTheme: React.FC<TapsPreferencesThemeProps> = ({ onThemeChan
             </div>
           </div>
 
-          <button onClick={handleResetColors} className={styles.resetColorsButton} title="Resetar fundos padrão">
+          <button onClick={handleResetColors} className={styles.resetColorsButton} title="Reset default backgrounds">
             ↺
             <span>Reset</span>
           </button>
@@ -209,7 +209,7 @@ const TapsPreferencesTheme: React.FC<TapsPreferencesThemeProps> = ({ onThemeChan
 
       {/* Preview */}
       <div className={styles.section}>
-        <label className={styles.label}>Visualização</label>
+        <label className={styles.label}>Preview</label>
         <div className={styles.previewChatBox}>
 
           <div className={`${styles.previewMessage} ${styles.previewBot}`}>
@@ -220,7 +220,7 @@ const TapsPreferencesTheme: React.FC<TapsPreferencesThemeProps> = ({ onThemeChan
 
           <div className={`${styles.previewMessage} ${styles.previewUser}`}>
             <div className={styles.previewBubble} style={{ background: userBg }}>
-              Ficou ótimo!
+              Looks great!
             </div>
           </div>
 

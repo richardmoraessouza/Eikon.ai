@@ -36,7 +36,7 @@ export function useCharacterSearch() {
       return resultados;
     } catch (err) {
       console.error('Erro ao buscar personagem por nome:', err);
-      setSearchError('Erro ao buscar personagens.');
+      setSearchError('Could not search for characters.');
       setSearchResults([]);
       setSearchHasMore(false);
       return [];
@@ -61,7 +61,7 @@ export function useCharacterSearch() {
       if (novos.length < SEARCH_LIMIT) setSearchHasMore(false);
     } catch (err) {
       console.error('Erro ao carregar mais personagens:', err);
-      setSearchError('Erro ao buscar personagens.');
+      setSearchError('Could not search for characters.');
     } finally {
       setSearchLoading(false);
       searchLoadingRef.current = false;

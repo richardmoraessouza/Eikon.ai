@@ -78,13 +78,13 @@ export function ChatInput({
           value={message}
           onChange={(e) => onChange(e.target.value)}
           onKeyDown={onKeyPress}
-          placeholder={replyTo ? 'Respondendo...' : (placeholder ?? `Fale com ${characterName}...`)}
+          placeholder={replyTo ? 'Replying...' : (placeholder ?? `Talk to ${characterName}...`)}
           disabled={isLoading}
         />
         <button 
           onClick={onSend} 
           disabled={isLoading || !message.trim()} 
-          title="Enviar (Enter)" 
+          title="Send (Enter)"
           className={styles.sendButton}
         >
           <FiSend size={20} />

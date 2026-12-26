@@ -6,7 +6,7 @@ import CreateGroupChat from "@/components/groupCharacter/CreateGroupChat/CreateG
 // Route entry point for the group creation form.
 export default function CreateGroup() {
     return (
-        <Suspense fallback={<main role="status">Carregando formulário...</main>}>
+        <Suspense fallback={<main role="status">Loading form...</main>}>
             <CreateGroupChat />
         </Suspense>
     )

@@ -11,17 +11,17 @@ import {
 // Helper para validar e limpar token
 function validateToken(token: string | null): string {
   if (!token) {
-    throw new Error('Token não fornecido');
+    throw new Error('Token not provided');
   }
   
   const cleanToken = token.trim();
   
   if (!cleanToken) {
-    throw new Error('Token vazio');
+    throw new Error('Token is empty');
   }
   
   if (!cleanToken.includes('.')) {
-    throw new Error('Token não é um JWT válido');
+    throw new Error('Token is not a valid JWT');
   }
   
   return cleanToken;

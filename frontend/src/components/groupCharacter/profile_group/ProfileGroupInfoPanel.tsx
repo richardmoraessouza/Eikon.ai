@@ -79,7 +79,7 @@ export function ProfileGroupInfoPanel({
             <div className={styles.backdrop} aria-hidden="true" />
             <aside
                 className={styles.profilePanel}
-                aria-label={selectedCharacter ? `Perfil de ${selectedCharacter.name}` : 'Dados do grupo'}
+                aria-label={selectedCharacter ? `Profile of ${selectedCharacter.name}` : 'Group data'}
                 aria-modal="true"
                 role="dialog"
             >
@@ -89,7 +89,7 @@ export function ProfileGroupInfoPanel({
                             type="button"
                             className={styles.closeButton}
                             onClick={onClearSelectedCharacter}
-                            aria-label="Voltar para dados do grupo"
+                            aria-label="Back to group data"
                         >
                             <FiArrowLeft size={20} />
                         </button>
@@ -98,18 +98,18 @@ export function ProfileGroupInfoPanel({
                             type="button"
                             className={styles.closeButton}
                             onClick={closePanel}
-                            aria-label="Fechar"
+                            aria-label="Close"
                         >
                             <FiX size={20} />
                         </button>
                     )}
-                    <h2>{selectedCharacter?.name || 'Dados do grupo'}</h2>
+                    <h2>{selectedCharacter?.name || 'Group data'}</h2>
                     {selectedCharacter && (
                         <button
                             type="button"
                             className={styles.closeButton}
                             onClick={clearCharacterAndClose}
-                            aria-label="Fechar perfil do personagem"
+                            aria-label="Close character profile"
                         >
                             <FiX size={20} />
                         </button>
@@ -130,14 +130,14 @@ export function ProfileGroupInfoPanel({
                                     className={`${styles.panelTab} ${activeTab === 'Perfil' ? styles.panelTabActive : ''}`}
                                     onClick={() => setActiveTab('Perfil')}
                                 >
-                                    Perfil
+                                    Profile
                                 </button>
                                 <button
                                     type="button"
                                     className={`${styles.panelTab} ${activeTab === 'histórico' ? styles.panelTabActive : ''}`}
                                     onClick={() => setActiveTab('histórico')}
                                 >
-                                    Histórico
+                                    History
                                 </button>
                             </div>
 
@@ -192,18 +192,18 @@ function GroupHistory({
     return (
         <div className={styles.historyContent}>
             <section className={styles.historySection}>
-                <h3>Tempo de conversa</h3>
+                <h3>Conversation time</h3>
                 <p>
                     {conversationSeconds > 0
                         ? formatConversationTime(conversationSeconds)
-                        : 'Nenhuma conversa registrada ainda.'}
+                        : 'No conversations recorded yet.'}
                 </p>
             </section>
 
             <section className={styles.historySection}>
-                <h3>Mensagens fixadas</h3>
+                <h3>Pinned messages</h3>
                 {isLoadingMessages ? (
-                    <p>Carregando mensagens fixadas...</p>
+                    <p>Loading pinned messages...</p>
                 ) : pinnedMessages.length > 0 ? (
                     <div className={styles.pinnedMessageList}>
                         {pinnedMessages.map((message) => {
@@ -216,13 +216,13 @@ function GroupHistory({
                                     }`}
                                 >
                                     <div className={styles.pinnedMessageMeta}>
-                                        <span>{isUser ? 'Você' : message.authorName || 'Personagem'}</span>
+                                        <span>{isUser ? 'You' : message.authorName || 'Character'}</span>
                                         <button
                                             type="button"
                                             className={styles.unpinButton}
                                             onClick={() => onUnpin(message)}
-                                            title="Desafixar"
-                                            aria-label="Desafixar mensagem"
+                                            title="Unpin"
+                                            aria-label="Unpin message"
                                         >
                                             <BsPin size={13} />
                                         </button>
@@ -241,7 +241,7 @@ function GroupHistory({
                         })}
                     </div>
                 ) : (
-                    <p>Nenhuma mensagem fixada.</p>
+                    <p>No pinned messages.</p>
                 )}
             </section>
         </div>
@@ -257,7 +257,7 @@ function CharacterProfile({ character, getCharacterPhoto }: CharacterProfileProp
     const sourceCharacterId = character.source_character_public_id?.trim();
     const details = [
         { label: 'Bio', value: character.bio },
-        { label: 'Descrição', value: character.description },
+        { label: 'Description', value: character.description },
     ].filter((detail) => detail.value?.trim());
 
     const shareCharacter = async () => {
@@ -266,7 +266,7 @@ function CharacterProfile({ character, getCharacterPhoto }: CharacterProfileProp
         const url = `${window.location.origin}/character/${encodeURIComponent(sourceCharacterId)}`;
         const shareData = {
             title: character.name,
-            text: `Conheca ${character.name}`,
+            text: `Meet ${character.name}`,
             url,
         };
 
@@ -292,7 +292,7 @@ function CharacterProfile({ character, getCharacterPhoto }: CharacterProfileProp
                 <Image
                     className={`${styles.profileAvatar} ${styles.characterProfileAvatar}`}
                     src={getCharacterPhoto(character)}
-                    alt={`Foto de ${character.name}`}
+                    alt={`Photo of ${character.name}`}
                     width={112}
                     height={112}
                     unoptimized
@@ -305,7 +305,7 @@ function CharacterProfile({ character, getCharacterPhoto }: CharacterProfileProp
                             className={styles.characterProfileAction}
                         >
                             <FiMessageCircle size={17} aria-hidden="true" />
-                            Conversar
+                            Chat
                         </Link>
                         <button
                             type="button"
@@ -313,7 +313,7 @@ function CharacterProfile({ character, getCharacterPhoto }: CharacterProfileProp
                             onClick={() => void shareCharacter()}
                         >
                             <FiShare2 size={17} aria-hidden="true" />
-                            Compartilhar
+                            Share
                         </button>
                     </div>
                 )}
@@ -329,7 +329,7 @@ function CharacterProfile({ character, getCharacterPhoto }: CharacterProfileProp
                         ))}
                     </dl>
                 ) : (
-                    <p>Este personagem ainda não tem detalhes cadastrados.</p>
+                    <p>This character doesn't have any registered details yet.</p>
                 )}
             </section>
         </>
@@ -363,14 +363,14 @@ function GroupProfile({
                 <Image
                     className={styles.profileAvatar}
                     src={group.image_url || '/image/group_without_a_photo.jpg'}
-                    alt={`Foto do grupo ${group.name_group}`}
+                    alt={`Photo of the group ${group.name_group}`}
                     width={112}
                     height={112}
                     unoptimized
                 />
                 <h3>{group.name_group}</h3>
                 <p className={styles.memberCount}>
-                    Grupo · membros: {(group.personagens?.length ?? 0) + 1}
+                    Group · members: {(group.personagens?.length ?? 0) + 1}
                 </p>
 
                 <div className={styles.groupDescription}>
@@ -382,7 +382,7 @@ function GroupProfile({
                                 : styles.descriptionClamped
                         }
                     >
-                        {group.describe_group?.trim() || 'Não tem descrição'}
+                        {group.describe_group?.trim() || 'No description'}
                     </p>
                     {group.describe_group?.trim() && isDescriptionOverflowing && (
                         <button
@@ -398,7 +398,7 @@ function GroupProfile({
             </section>
 
             <section className={styles.infoSection}>
-                <h3>Membros · {(group.personagens?.length ?? 0) + 1}</h3>
+                <h3>Members · {(group.personagens?.length ?? 0) + 1}</h3>
                 <ul className={styles.characterList}>
                     <li className={styles.characterItem}>
                         <Image
@@ -410,7 +410,7 @@ function GroupProfile({
                             unoptimized
                         />
                         <span className={styles.characterDetails}>
-                            <strong>Você</strong>
+                            <strong>You</strong>
                         </span>
                     </li>
                     {(group.personagens ?? []).map((character, index) => (
@@ -420,7 +420,7 @@ function GroupProfile({
                                 className={`${styles.characterItem} ${styles.characterSelectButton}`}
                                 onClick={() => onSelectCharacter(character)}
                                 aria-haspopup="dialog"
-                                aria-label={`Ver perfil de ${character.name}`}
+                                aria-label={`View ${character.name}'s profile`}
                             >
                                 <Image
                                     className={styles.characterAvatarImage}
@@ -440,21 +440,21 @@ function GroupProfile({
             </section>
 
             <section className={styles.infoSection}>
-                <h3>Informações</h3>
+                <h3>Information</h3>
                 <dl className={styles.groupFacts}>
                     <div>
-                        <dt><FiLock aria-hidden="true" /> Privacidade</dt>
-                        <dd>{group.is_private ? 'Privado' : 'Público'}</dd>
+                        <dt><FiLock aria-hidden="true" /> Privacy</dt>
+                        <dd>{group.is_private ? 'Private' : 'Public'}</dd>
                     </div>
                     {group.style_group && (
                         <div>
-                            <dt>Estilo da conversa</dt>
+                            <dt>Conversation style</dt>
                             <dd>{group.style_group}</dd>
                         </div>
                     )}
                     {group.create_time_group && (
                         <div>
-                            <dt>Criado em</dt>
+                            <dt>Created on</dt>
                             <dd>{formatCreatedAt(group.create_time_group)}</dd>
                         </div>
                     )}

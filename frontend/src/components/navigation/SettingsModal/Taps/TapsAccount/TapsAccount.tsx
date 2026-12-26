@@ -73,7 +73,7 @@ const TapsAccount = () => {
 
         <div className={styles.statsGrid}>
           <div className={styles.statBox}>
-            <span className={styles.statLabel}>Nível</span>
+            <span className={styles.statLabel}>Level</span>
             <strong className={styles.statValue}>{loading ? '—' : level ?? 1}</strong>
           </div>
 

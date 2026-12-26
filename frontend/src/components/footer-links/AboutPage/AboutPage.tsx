@@ -17,84 +17,83 @@ const AboutPage: React.FC = () => {
           role="button"
           tabIndex={0}
         >
-          <span>‹</span> Sobre a Eikon.ai
+          <span>‹</span> About Eikon.ai
         </div>
 
-        <h1>Sobre a Eikon.ai</h1>
+        <h1>About Eikon.ai</h1>
         
         <section>
-          <h2>O que é a Eikon.ai?</h2>
+          <h2>What is Eikon.ai?</h2>
           <p>
-            Eikon.ai é uma plataforma inovadora de chat que permite você conversar com personagens criados e alimentados por 
-            Inteligência Artificial. Nossa missão é proporcionar um espaço seguro, criativo e divertido onde usuários possam 
-            explorar diferentes personalidades, histórias e perspectivas através de interações inteligentes.
+            Eikon.ai is an innovative chat platform that lets you talk with characters created and powered by
+            Artificial Intelligence. Our mission is to provide a safe, creative, and fun space where users can
+            explore different personalities, stories, and perspectives through intelligent interactions.
           </p>
         </section>
 
         <section>
-          <h2>Nossa Visão</h2>
+          <h2>Our Vision</h2>
           <p>
-            Imaginamos um futuro onde a tecnologia de IA pode criar conexões significativas e proporcionar experiências 
-            personalizadas. Eikon.ai é o primeiro passo nessa jornada, oferecendo uma plataforma onde a criatividade encontra 
-            a tecnologia.
+            We imagine a future where AI technology can create meaningful connections and provide personalized experiences.
+            Eikon.ai is the first step in that journey, offering a platform where creativity meets technology.
           </p>
         </section>
 
         <section>
-          <h2>Como Funciona?</h2>
+          <h2>How It Works</h2>
           <p>
-            Eikon.ai funciona através de modelos avançados de Inteligência Artificial que:
+            Eikon.ai works through advanced Artificial Intelligence models that:
           </p>
           <ul>
-            <li>Processam suas mensagens em tempo real;</li>
-            <li>Geram respostas baseadas na personalidade e contexto do personagem;</li>
-            <li>Mantêm a coerência e imersão durante longas sessões de conversação;</li>
-            <li>Respeitam as limitações de segurança e conteúdo apropriado.</li>
+            <li>Process your messages in real time;</li>
+            <li>Generate responses based on the character's personality and context;</li>
+            <li>Maintain coherence and immersion during long conversations;</li>
+            <li>Respect safety limits and appropriate-content guidelines.</li>
           </ul>
         </section>
 
         <section>
-          <h2>Privacidade e Segurança</h2>
+          <h2>Privacy and Security</h2>
           <p>
-            Levamos sua privacidade e segurança muito a sério. Todos os dados são:
+            We take your privacy and security very seriously. All data is:
           </p>
           <ul>
-            <li>Armazenados seguindo rígidos protocolos de criptografia e proteção contra acessos maliciosos;</li>
-            <li>Protegidos na camada de transporte via conexões SSL/HTTPS seguras;</li>
-            <li>Nunca comercializados ou compartilhados com terceiros sem consentimento explícito;</li>
-            <li>Sujeitos à nossa Política de Privacidade e em estrita conformidade legal.</li>
+            <li>Stored using strict encryption and protection protocols against unauthorized access;</li>
+            <li>Protected in transit through secure SSL/HTTPS connections;</li>
+            <li>Never sold or shared with third parties without explicit consent;</li>
+            <li>Subject to our Privacy Policy and strict legal compliance.</li>
           </ul>
         </section>
 
         <section>
-          <h2>Comunidade e Criação</h2>
+          <h2>Community and Creation</h2>
           <p>
-            Eikon.ai é moldada por criadores. Na nossa plataforma, você pode:
+            Eikon.ai is shaped by creators. On our platform, you can:
           </p>
           <ul>
-            <li>Criação de novos personagens customizados com diretrizes específicas;</li>
-            <li>Compartilhar suas criações e interagir com o catálogo público da comunidade;</li>
-            <li>Explorar cenários fictícios, assistentes de produtividade e ferramentas de RPG.</li>
+            <li>Create new custom characters with specific guidelines;</li>
+            <li>Share your creations and interact with the community's public catalog;</li>
+            <li>Explore fictional scenarios, productivity assistants, and RPG tools.</li>
           </ul>
         </section>
 
         <section>
-          <h2>Valores Fundamentais</h2>
+          <h2>Core Values</h2>
           <p>
-            Guiamos o desenvolvimento do ecossistema sob os seguintes pilares:
+            We guide the development of the ecosystem around the following pillars:
           </p>
           <ul>
-            <li><strong>Transparência:</strong> Clareza total sobre o processamento de dados e limitações de modelos generativos;</li>
-            <li><strong>Controle do Usuário:</strong> Você tem total autonomia para gerenciar seu histórico e preferências de conta;</li>
-            <li><strong>Segurança Contínua:</strong> Auditorias periódicas para blindar a infraestrutura e mitigar brechas digitais;</li>
-            <li><strong>Fomento à Expressão:</strong> Estímulo à originalidade criativa dentro de limites éticos e seguros.</li>
+            <li><strong>Transparency:</strong> Complete clarity about data processing and generative-model limitations;</li>
+            <li><strong>User Control:</strong> Full autonomy to manage your history and account preferences;</li>
+            <li><strong>Continuous Security:</strong> Regular audits to strengthen infrastructure and mitigate digital vulnerabilities;</li>
+            <li><strong>Encouraging Expression:</strong> Supporting creative originality within ethical and safe boundaries.</li>
           </ul>
         </section>
 
         {/* Última atualização e Rodapé juntos lá embaixo */}
         <footer className={styles.footer}>
-          <p className={styles.lastUpdated}>Última atualização: 19 de junho de 2026</p>
-          <p>© {new Date().getFullYear()} Eikon.ai — Todos os direitos reservados.</p>
+          <p className={styles.lastUpdated}>Last updated: June 19, 2026</p>
+          <p>© {new Date().getFullYear()} Eikon.ai — All rights reserved.</p>
         </footer>
       </div>
     </div>

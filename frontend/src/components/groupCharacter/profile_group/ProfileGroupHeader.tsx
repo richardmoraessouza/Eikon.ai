@@ -24,7 +24,7 @@ export function ProfileGroupHeader({
                 type="button"
                 className={styles.groupButton}
                 onClick={onOpen}
-                aria-label="Abrir informações do grupo"
+                aria-label="Open group information"
                 aria-expanded={isProfileOpen}
                 disabled={!group}
             >
@@ -38,7 +38,7 @@ export function ProfileGroupHeader({
                 />
                 <span className={styles.groupHeading}>
                     <span className={styles.groupName}>
-                        {isLoading ? 'Carregando grupo...' : group?.name_group || 'Grupo'}
+                        {isLoading ? 'Loading group...' : group?.name_group || 'Group'}
                     </span>
                     <span className={styles.groupSubtitle}>Clique para ver os dados do grupo</span>
                 </span>

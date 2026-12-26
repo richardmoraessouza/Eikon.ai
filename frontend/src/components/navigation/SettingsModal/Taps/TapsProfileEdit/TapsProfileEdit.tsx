@@ -97,8 +97,8 @@ const TapsProfileEdit: React.FC = () => {
     const validarUsername = (value: string): string => {
         if (value.length === 0) return '';
         if (value.length < USERNAME_MIN) return `O username precisa ter pelo menos ${USERNAME_MIN} caracteres.`;
-        if (value.length > USERNAME_MAX) return `O username pode ter no máximo ${USERNAME_MAX} caracteres.`;
-        if (!USERNAME_REGEX.test(value)) return 'Use apenas letras, números, ponto (.) e underscore (_) — sem espaços.';
+        if (value.length > USERNAME_MAX) return `Your username can have at most ${USERNAME_MAX} characters.`;
+        if (!USERNAME_REGEX.test(value)) return 'Use only letters, numbers, periods (.), and underscores (_) — no spaces.';
         return '';
     };
 
@@ -113,7 +113,7 @@ const TapsProfileEdit: React.FC = () => {
         if (!file) return;
 
         if (!file.type.startsWith('image/')) {
-            setErro('Selecione um arquivo de imagem válido.');
+            setErro('Select a valid image file.');
             e.target.value = '';
             return;
         }
@@ -126,7 +126,7 @@ const TapsProfileEdit: React.FC = () => {
         setFotoSelecionada(file);
         setPreviewFoto(objectUrl);
         setErro(null);
-        setSucesso('Foto escolhida. Clique em salvar para enviar e persistir.');
+        setSucesso('Photo selected. Click save to upload and persist it.');
         e.target.value = '';
     };
 
@@ -138,12 +138,12 @@ const TapsProfileEdit: React.FC = () => {
         const authToken = token ?? getCurrentAuthToken();
 
         if (!usuarioId) {
-            setErro("Você precisa estar logado para editar o perfil.");
+            setErro("You must be signed in to edit your profile.");
             return;
         }
 
         if (!novoNome || novoNome.trim().length === 0) {
-            setErro("O nome é obrigatório.");
+            setErro("Name is required.");
             return;
         }
 
@@ -155,12 +155,12 @@ const TapsProfileEdit: React.FC = () => {
         }
 
         if (/[^A-Za-zÀ-ú0-9 ]/.test(novoNome)) {
-            setErro("O nome contém caracteres inválidos.");
+            setErro("The name contains invalid characters.");
             return;
         }
 
         if (!/[A-Za-zÀ-ú]/.test(novoNome)) {
-            setErro("O nome deve conter letras.");
+            setErro("The name must contain letters.");
             return;
         }
 
@@ -195,14 +195,14 @@ const TapsProfileEdit: React.FC = () => {
             }
             setFotoSelecionada(null);
             setPreviewFoto(null);
-            setSucesso("Perfil atualizado com sucesso!");
+            setSucesso("Profile updated successfully!");
             setTimeout(() => setSucesso(null), 3000);
         } catch (err: any) {
             console.error("Erro ao atualizar dados do perfil:", err);
-            const mensagemErro = err?.response?.data?.error || err?.message || "Erro ao salvar alterações. Tente novamente.";
+            const mensagemErro = err?.response?.data?.error || err?.message || "Could not save changes. Try again.";
             if (mensagemErro.includes('username')) {
-                setUsernameErro('Esse username já existe. Escolha outro.');
-                setErro('Esse username já existe. Escolha outro.');
+                setUsernameErro('That username already exists. Choose another.');
+                setErro('That username already exists. Choose another.');
             } else {
                 setErro(mensagemErro);
             }
@@ -243,13 +243,13 @@ const TapsProfileEdit: React.FC = () => {
                         <div className={styles.avatarWrapper}>
                             <SafeImage
                                 src={imagemExibida} 
-                                alt="Foto Perfil" 
+                                alt="Profile photo"
                                 className={styles.avatar}
                                 width={120}
                                 height={120} 
                                 priority
                             />
-                            <label htmlFor="foto" className={styles.avatarOverlay} title="Alterar foto">
+                            <label htmlFor="foto" className={styles.avatarOverlay} title="Change photo">
                                 <FiCamera size={18} />
                                 <span>Alterar</span>
                             </label>
@@ -312,13 +312,13 @@ const TapsProfileEdit: React.FC = () => {
                 <div className={styles.field}>
                     <label className={styles.label} htmlFor="nome">
                         <FiUser size={13} />
-                        Nome
+                        Name
                     </label>
                     <input 
                         type="text" 
                         id="nome"
                         className={styles.input}
-                        placeholder="Nome" 
+                        placeholder="Name"
                         maxLength={20} 
                         minLength={2} 
                         value={novoNome}
@@ -333,12 +333,12 @@ const TapsProfileEdit: React.FC = () => {
                 <div className={styles.field}>
                     <label className={styles.label} htmlFor="descricao">
                         <FiFileText size={13} />
-                        Descrição
+                        Description
                     </label>
                     <textarea 
                         id="descricao"
                         className={styles.textarea}
-                        placeholder="Descrição"
+                        placeholder="Description"
                         maxLength={150}
                         value={descricao}
                         onChange={e => setDescricao(e.target.value)}
@@ -355,12 +355,12 @@ const TapsProfileEdit: React.FC = () => {
                     {salvando ? (
                         <>
                             <div className={styles.btnSpinner} />
-                            Salvando...
+                            Saving...
                         </>
                     ) : (
                         <>
                             <FiCheck size={14} />
-                            Salvar alterações
+                            Save changes
                         </>
                     )}
                 </button>

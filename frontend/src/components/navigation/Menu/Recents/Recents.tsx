@@ -143,7 +143,7 @@ function Recents({ searchTerm, onCharacterSelect }: RecentsProps) {
                         filteredRecentGroups.map((group) => (
                             <li key={group.id}>
                                 <Link
-                                    href={`/group/${group.id}`}
+                                    href={`/group/${group.public_id}`}
                                     className={styles.characterLink}
                                     onClick={onCharacterSelect}
                                 >

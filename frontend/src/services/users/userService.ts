@@ -6,7 +6,7 @@ import { normalizeFrame } from "../../utils/frame";
 // search for the name of the character's creator
 export async function searchCreatorNameService(usuarioId: number | null, token?: string): Promise<User> {
     if (!usuarioId) {
-        throw new Error('Usuario ID é obrigatório');
+        throw new Error('User ID is required');
     }
 
     try {
@@ -57,7 +57,7 @@ export async function updateUserService(
 // Shows user data in mini profile
 export async function getMiniProfileService(usuarioId: number): Promise<MiniProfileType> {
   if (!usuarioId) {
-    throw new Error('Usuario ID é obrigatório');
+    throw new Error('User ID is required');
   }
 
   try {
@@ -102,7 +102,7 @@ export async function updateFrameService (usuarioId: number, frame: string, toke
 // Get frame unlock status by user level
 export async function getFrameUnlocksService(usuarioId: number, token?: string): Promise<FrameUnlocksResponse> {
     if (!usuarioId) {
-        throw new Error('Usuario ID é obrigatório');
+        throw new Error('User ID is required');
     }
 
     try {

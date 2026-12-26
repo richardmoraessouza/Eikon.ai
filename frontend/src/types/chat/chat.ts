@@ -43,12 +43,6 @@ export interface BackendMessage {
   is_pinned: boolean;
   criado_em?: string;
   reply_to_id?: number | null;
-  media?: Array<{
-    id?: number;
-    media_type?: string;
-    media_data?: string | null;
-    media_url?: string | null;
-  }>;
 }
 
 export interface ConversationTimePayload {

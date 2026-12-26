@@ -28,7 +28,7 @@ export function useExploreCharacters() {
       setExploreOffset(prev => prev + EXPLORE_LIMIT);
     } catch (err) {
       console.error('Error loading explore data:', err);
-      setExploreError('Erro ao carregar personagens.');
+      setExploreError('Could not load characters.');
     } finally {
       setExploreLoading(false);
       exploreLoadingRef.current = false;

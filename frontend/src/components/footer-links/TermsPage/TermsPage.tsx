@@ -18,77 +18,77 @@ const TermsPage: React.FC = () => {
           role="button"
           tabIndex={0}
         >
-          <span>‹</span> Termos de Serviço da Eikon.ai
+          <span>‹</span> Eikon.ai Terms of Service
         </div>
 
-        <h1>Termos de Serviço</h1>
+        <h1>Terms of Service</h1>
         
         <section>
           <p>
-            Esta página descreve as regras, diretrizes e responsabilidades ao utilizar a plataforma Eikon.ai. 
-            Ao acessar ou interagir com nossos serviços, você confirma que leu, compreendeu e concorda em cumprir integralmente com os termos estabelecidos abaixo.
+            This page describes the rules, guidelines, and responsibilities for using the Eikon.ai platform.
+            By accessing or interacting with our services, you confirm that you have read, understood, and agree to fully comply with the terms set out below.
           </p>
         </section>
 
         <section>
-          <h2>1. Aceitação dos Termos</h2>
+          <h2>1. Acceptance of Terms</h2>
           <p>
-            Ao acessar e usar a plataforma Eikon.ai, você concorda em cumprir estes Termos de Serviço. 
-            Se não concordar com qualquer parte destes termos, você não deve usar este serviço.
+            By accessing and using the Eikon.ai platform, you agree to comply with these Terms of Service.
+            If you do not agree with any part of these terms, you must not use this service.
           </p>
         </section>
 
         <section>
-          <h2>2. Uso do Serviço</h2>
+          <h2>2. Use of the Service</h2>
           <p>
-            Eikon.ai é uma plataforma de chat com personagens de Inteligência Artificial. Você concorda em usar o serviço 
-            apenas para fins legais e de forma que não viole os direitos de terceiros ou restrinja o uso e aproveitamento 
-            do serviço por outras partes.
+            Eikon.ai is a chat platform with Artificial Intelligence characters. You agree to use the service
+            only for lawful purposes and in a way that does not violate third-party rights or restrict other parties'
+            use and enjoyment of the service.
           </p>
           <ul>
-            <li>Você não pode usar a plataforma para enviar conteúdo ilegal, ofensivo ou prejudicial;</li>
-            <li>Você não pode tentar ganhar acesso não autorizado aos sistemas do servidor;</li>
-            <li>Você não pode copiar, extrair ou distribuir conteúdo gerado sem a devida autorização;</li>
-            <li>Você não pode assediar, simular comportamentos abusivos ou prejudicar outros usuários.</li>
+            <li>You may not use the platform to send illegal, offensive, or harmful content;</li>
+            <li>You may not attempt to gain unauthorized access to server systems;</li>
+            <li>You may not copy, extract, or distribute generated content without proper authorization;</li>
+            <li>You may not harass others, simulate abusive behavior, or harm other users.</li>
           </ul>
         </section>
 
         <section>
-          <h2>3. Conteúdo Gerado por IA</h2>
+          <h2>3. AI-Generated Content</h2>
           <p>
-            As respostas dos personagens são geradas de forma automatizada por modelos de Inteligência Artificial. 
-            Compreendemos que essas respostas podem conter imprecisões, alucinações de IA, erros ou não refletir com total precisão 
-            opiniões de pessoas ou entidades reais. Você reconhece e aceita esse fato ao usar a plataforma.
+            Character responses are generated automatically by Artificial Intelligence models.
+            We understand that these responses may contain inaccuracies, AI hallucinations, errors, or may not fully reflect
+            the opinions of real people or entities. You acknowledge and accept this when using the platform.
           </p>
         </section>
 
         <section>
-          <h2>4. Processamento e Armazenamento de Dados</h2>
+          <h2>4. Data Processing and Storage</h2>
           <p>
-            Todas as mensagens que você envia no ambiente de chat são processadas por Inteligência Artificial e armazenadas 
-            em nosso banco de dados relacional seguro para permitir a persistência da sua sessão e dar continuidade ao seu histórico de conversação.
+            Every message you send in the chat environment is processed by Artificial Intelligence and stored
+            in our secure relational database so your session can persist and your conversation history can continue.
           </p>
         </section>
 
         <section>
-          <h2>5. Limitação de Responsabilidade</h2>
+          <h2>5. Limitation of Liability</h2>
           <p>
-            A Eikon.ai não será responsável por quaisquer danos indiretos, incidentais, especiais, consequentes ou 
-            punitivos resultantes do uso ou da incapacidade de usar o serviço de chat, inclusive imprecisões originadas pelas respostas dos modelos de linguagem.
+            Eikon.ai will not be liable for any indirect, incidental, special, consequential, or
+            punitive damages arising from use or inability to use the chat service, including inaccuracies originating from language-model responses.
           </p>
         </section>
 
         <section>
-          <h2>6. Modificações dos Termos</h2>
+          <h2>6. Changes to the Terms</h2>
           <p>
-            Reservamos o direito de modificar estes termos a qualquer momento. Mudanças significativas na nossa estrutura legal serão comunicadas 
-            aos usuários através de avisos na plataforma. O uso continuado do serviço após as modificações constitui aceitação dos novos termos.
+            We reserve the right to modify these terms at any time. Significant changes to our legal framework will be communicated
+            to users through notices on the platform. Continued use of the service after changes constitutes acceptance of the new terms.
           </p>
         </section>
 
         <footer className={styles.footer}>
-          <p>Última atualização: 19 de junho de 2026</p>
-          <p>© {new Date().getFullYear()} Eikon.ai — Todos os direitos reservados.</p>
+          <p>Last updated: June 19, 2026</p>
+          <p>© {new Date().getFullYear()} Eikon.ai — All rights reserved.</p>
         </footer>
       </div>
     </div>

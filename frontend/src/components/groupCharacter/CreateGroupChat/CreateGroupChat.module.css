@@ -357,6 +357,40 @@
     grid-column: 1 / -1;
 }
 
+.characterPhotoGroup {
+    grid-column: 1 / -1;
+}
+
+.characterPhotoRow {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.characterPhotoPreview {
+    width: 72px;
+    height: 72px;
+    flex: 0 0 auto;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid var(--card-border);
+}
+
+.characterPhotoButton {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 9px 13px;
+    border: 1px solid var(--card-border);
+    border-radius: 999px;
+    background: var(--settings-bg);
+    color: var(--text-main);
+    font: inherit;
+    font-size: 0.85rem;
+    font-weight: 600;
+    cursor: pointer;
+}
+
 .removeCharacterButton {
     width: 34px;
     height: 34px;

@@ -55,7 +55,7 @@ const TapsPrivacy = () => {
 
             const updated = response.usuario_atualizado;
             if (!updated) {
-                throw new Error('Usuário não atualizado');
+                throw new Error('User not updated');
             }
 
             updateProfile({
@@ -93,7 +93,7 @@ const TapsPrivacy = () => {
             <div className={styles.section}>
                 <div className={styles.optionRow}>
                     <div className={styles.optionInfo}>
-                        <span className={styles.optionText}>Não mostrar o histórico de personagens favoritos</span>
+                        <span className={styles.optionText}>Don't show favorite-character history</span>
                     </div>
                     <label className={styles.switch}>
                         <input
@@ -113,7 +113,7 @@ const TapsPrivacy = () => {
 
                 <div className={styles.optionRow}>
                     <div className={styles.optionInfo}>
-                        <span className={styles.optionText}>Não mostrar o histórico de personagens recentemente falados</span>
+                        <span className={styles.optionText}>Don't show recently talked-to character history</span>
                     </div>
                     <label className={styles.switch}>
                         <input
@@ -133,7 +133,7 @@ const TapsPrivacy = () => {
 
                 <div className={styles.optionRow}>
                     <div className={styles.optionInfo}>
-                        <span className={styles.optionText}>Ocultar listas de seguidores e seguindo para outros usuários</span>
+                        <span className={styles.optionText}>Hide follower and following lists from other users</span>
                     </div>
                     <label className={styles.switch}>
                         <input

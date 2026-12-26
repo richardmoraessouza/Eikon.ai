@@ -153,7 +153,7 @@ const CardExplore = () => {
             const creator = await searchCreatorNameService(id);
             return { id, nome: creator.nome, username: creator.username ?? null };
           } catch {
-            return { id, nome: "Desconhecido", username: null };
+            return { id, nome: "Unknown", username: null };
           }
         })
       );
@@ -215,7 +215,7 @@ const CardExplore = () => {
 
   if (exploreError) return (
     <article className={styles.container}>
-      <div className={styles.header}><h2>Para Você</h2></div>
+      <div className={styles.header}><h2>For You</h2></div>
       <div className={styles.error}>{exploreError}</div>
     </article>
   );
@@ -223,10 +223,10 @@ const CardExplore = () => {
   if (exploreLoading && exploreCharacters.length === 0) return (
     <article className={styles.container}>
       <div className={styles.header}>
-        <h2>Para Você</h2>
+        <h2>For You</h2>
       </div>
       <div className={styles.carouselWrapper}>
-        <div className={styles.carouselTrack} aria-busy="true" aria-label="Carregando conteúdos">
+        <div className={styles.carouselTrack} aria-busy="true" aria-label="Loading content">
           {Array.from({ length: SKELETON_COUNT }).map((_, index) => (
             <div key={index} className={`${styles.card} ${styles.skeletonCard}`}>
               <div className={styles.imageWrapper}>
@@ -245,15 +245,15 @@ const CardExplore = () => {
 
   if (!exploreCharacters || exploreCharacters.length === 0) return (
     <article className={styles.container}>
-      <div className={styles.header}><h2>Para Você</h2></div>
-      <div className={styles.empty}>Nenhum personagem encontrado.</div>
+      <div className={styles.header}><h2>For You</h2></div>
+      <div className={styles.empty}>No characters found.</div>
     </article>
   );
 
   return (
     <article className={styles.container}>
       <div className={styles.header}>
-        <h2>Para Você</h2>
+        <h2>For You</h2>
       </div>
 
       <div className={styles.carouselWrapper}>
@@ -292,13 +292,13 @@ const CardExplore = () => {
                 >
                   <p className={styles.author}>
                     {character.usuario_id
-                      ? `@${creatorUsernames[character.usuario_id] || creatorNames[character.usuario_id] || "Desconhecido"}`
-                      : "@Desconhecido"}
+                      ? `@${creatorUsernames[character.usuario_id] || creatorNames[character.usuario_id] || "Unknown"}`
+                      : "@Unknown"}
                   </p>
                 </div>
 
                 <p className={styles.bio}>
-                  {character.bio ? character.bio : ` ${character.nome} ainda não tem bio.`}
+                  {character.bio ? character.bio : ` ${character.nome} doesn't have a bio yet.`}
                 </p>
                 {(() => {
                   const displayTags = normalizeTags(character.tags);

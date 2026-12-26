@@ -50,7 +50,7 @@ export default function MissionsTabs({ coletadas, coletandoMissao, onColetar }: 
     <section className={styles.missionsSection}>
       <div className={styles.missionsHeader}>
         <div>
-          <p className={styles.missionsLabel}>Missões diárias</p>
+          <p className={styles.missionsLabel}>Daily missions</p>
           <p className={styles.missionsHint}>Conclua as metas e receba XP diretamente no painel.</p>
         </div>
       </div>
@@ -78,7 +78,7 @@ export default function MissionsTabs({ coletadas, coletandoMissao, onColetar }: 
           </div>
         )}
         {!loading && error && renderState(error, true)}
-        {!loading && !error && missions.length === 0 && renderState("Nenhuma missão disponível no momento.")}
+        {!loading && !error && missions.length === 0 && renderState("No missions available right now.")}
 
         {!loading && !error && missions.map((m) => {
           const concluida = m.progresso >= m.objetivo;
@@ -126,7 +126,7 @@ export default function MissionsTabs({ coletadas, coletandoMissao, onColetar }: 
 
                   <div className={styles.missionMeta}>
                     <span className={styles.missionPct}>
-                      {concluida ? "Concluída!" : `${m.progresso} / ${m.objetivo}`}
+                      {concluida ? "Complete!" : `${m.progresso} / ${m.objetivo}`}
                     </span>
                     <span className={styles.missionXp}>+{m.xp} XP</span>
                   </div>
@@ -139,7 +139,7 @@ export default function MissionsTabs({ coletadas, coletandoMissao, onColetar }: 
                 onClick={() => podeColeta && onColetar?.(m.mission_id, m.titulo)}
                 disabled={!podeColeta}
               >
-                {coletando ? "..." : coletada ? "Coletado" : concluida ? "Concluído" : "Incompleto"}
+                {coletando ? "..." : coletada ? "Collected" : concluida ? "Completed" : "Incomplete"}
               </button>
             </article>
           );

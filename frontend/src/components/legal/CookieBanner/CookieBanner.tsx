@@ -84,7 +84,7 @@ const CookieBanner: React.FC<CookieBannerProps> = ({ autoShow = true, position =
               setIsVisible(false);
               setShowDetails(false);
             }}
-            aria-label="Fechar banner de cookies"
+            aria-label="Close cookie banner"
           >
             ✕
           </button>
@@ -93,19 +93,19 @@ const CookieBanner: React.FC<CookieBannerProps> = ({ autoShow = true, position =
         {!showDetails ? (
           <div className={styles.basicView}>
             <p className={styles.description}>
-              Utilizamos cookies para melhorar sua experiência. Alguns são essenciais para o
-              funcionamento do site, enquanto outros nos ajudam a entender como você o utiliza.
+              We use cookies to improve your experience. Some are essential for the
+              website to function, while others help us understand how you use it.
             </p>
 
             <div className={styles.buttonGroup}>
               <button className={styles.buttonReject} onClick={handleRejectAll}>
-                Rejeitar Tudo
+                Reject All
               </button>
               <button className={styles.buttonDetails} onClick={() => setShowDetails(true)}>
-                Ver Detalhes
+                View Details
               </button>
               <button className={styles.buttonAccept} onClick={handleAcceptAll}>
-                Aceitar Tudo
+                Accept All
               </button>
             </div>
           </div>
@@ -116,13 +116,13 @@ const CookieBanner: React.FC<CookieBannerProps> = ({ autoShow = true, position =
               <div className={styles.cookieItem}>
                 <div className={styles.cookieHeader}>
                   <label className={styles.cookieLabel}>
-                    <input type="checkbox" checked={true} disabled aria-label="Cookies essenciais" />
-                    <span className={styles.cookieName}>Essenciais</span>
+                    <input type="checkbox" checked={true} disabled aria-label="Essential cookies" />
+                    <span className={styles.cookieName}>Essential</span>
                     <span className={styles.cookieBadge}>Required</span>
                   </label>
                 </div>
                 <p className={styles.cookieDescription}>
-                  Necessários para o funcionamento básico do site, segurança e autenticação. Não podem ser desabilitados.
+                  Necessary for basic website operation, security, and authentication. They cannot be disabled.
                 </p>
               </div>
 
@@ -134,14 +134,14 @@ const CookieBanner: React.FC<CookieBannerProps> = ({ autoShow = true, position =
                       type="checkbox"
                       checked={consent.analytics}
                       onChange={() => handleToggle('analytics')}
-                      aria-label="Cookies de analytics"
+                      aria-label="Analytics cookies"
                     />
                     <span className={styles.cookieName}>Analytics</span>
-                    <span className={styles.cookieBadge}>Opcional</span>
+                    <span className={styles.cookieBadge}>Optional</span>
                   </label>
                 </div>
                 <p className={styles.cookieDescription}>
-                  Nos ajuda a entender como você utiliza o site de forma anônima e agregada.
+                  Helps us understand how you use the site anonymously and in aggregate.
                 </p>
               </div>
 
@@ -153,14 +153,14 @@ const CookieBanner: React.FC<CookieBannerProps> = ({ autoShow = true, position =
                       type="checkbox"
                       checked={consent.marketing}
                       onChange={() => handleToggle('marketing')}
-                      aria-label="Cookies de marketing"
+                      aria-label="Marketing cookies"
                     />
                     <span className={styles.cookieName}>Marketing</span>
-                    <span className={styles.cookieBadge}>Opcional</span>
+                    <span className={styles.cookieBadge}>Optional</span>
                   </label>
                 </div>
                 <p className={styles.cookieDescription}>
-                  Utilizados para acompanhar a relevância de interações e anúncios.
+                  Used to track the relevance of interactions and ads.
                 </p>
               </div>
 
@@ -172,27 +172,27 @@ const CookieBanner: React.FC<CookieBannerProps> = ({ autoShow = true, position =
                       type="checkbox"
                       checked={consent.preferences}
                       onChange={() => handleToggle('preferences')}
-                      aria-label="Cookies de preferências"
+                      aria-label="Preference cookies"
                     />
-                    <span className={styles.cookieName}>Preferências</span>
-                    <span className={styles.cookieBadge}>Opcional</span>
+                    <span className={styles.cookieName}>Preferences</span>
+                    <span className={styles.cookieBadge}>Optional</span>
                   </label>
                 </div>
                 <p className={styles.cookieDescription}>
-                  Lembram suas preferências customizadas (como tema e idioma) para as próximas sessões.
+                  Remember your custom preferences (such as theme and language) for future sessions.
                 </p>
               </div>
             </div>
 
             <div className={styles.detailsButtonGroup}>
               <button className={styles.buttonReject} onClick={handleRejectAll}>
-                Rejeitar Tudo
+                Reject All
               </button>
               <button className={styles.buttonSave} onClick={handleSavePreferences}>
-                Salvar Preferências
+                Save Preferences
               </button>
               <button className={styles.buttonAccept} onClick={handleAcceptAll}>
-                Aceitar Tudo
+                Accept All
               </button>
             </div>
           </div>

@@ -77,7 +77,7 @@ export const CardsGroup = () => {
             </header>
 
             {loading ? (
-                <div className={styles.carousel} aria-busy="true" aria-label="Carregando grupos">
+                <div className={styles.carousel} aria-busy="true" aria-label="Loading groups">
                     {Array.from({ length: PAGE_SIZE }, (_, index) => (
                         <div className={styles.skeletonCard} key={index}>
                             <div className={styles.skeletonImage} />
@@ -90,10 +90,10 @@ export const CardsGroup = () => {
                 </div>
             ) : error ? (
                 <p className={styles.status} role="alert">
-                    Não foi possível carregar os grupos. Tente novamente mais tarde.
+                    Could not load groups. Try again later.
                 </p>
             ) : groups.length === 0 ? (
-                <p className={styles.status}>Nenhum grupo disponível no momento.</p>
+                <p className={styles.status}>No groups available right now.</p>
             ) : (
                 <>
                     <div
@@ -102,13 +102,13 @@ export const CardsGroup = () => {
                         onScroll={handleScroll}
                         tabIndex={0}
                         role="region"
-                        aria-label="Grupos disponíveis"
+                        aria-label="Available groups"
                         {...dragProps}
                     >
                         {groups.map((group) => (
                             <Link
                                 className={styles.card}
-                                href={`/group/${group.id}`}
+                                href={`/group/${group.public_id}`}
                                 key={group.id}
                                 onClick={(event) => {
                                     if (hasDragged) {
@@ -152,7 +152,7 @@ export const CardsGroup = () => {
                             </Link>
                         ))}
                         {loadingMore && (
-                            <div className={styles.skeletonCard} aria-label="Carregando mais grupos">
+                            <div className={styles.skeletonCard} aria-label="Loading more groups">
                                 <div className={styles.skeletonImage} />
                                 <div className={styles.skeletonContent}>
                                     <span />
@@ -163,7 +163,7 @@ export const CardsGroup = () => {
                     </div>
                     {loadMoreError && (
                         <p className={styles.status} role="alert">
-                            Não foi possível carregar mais grupos.{' '}
+                            Could not load more groups.{' '}
                             <button className={styles.retry} onClick={() => void loadMoreGroups()}>
                                 Tentar novamente
                             </button>

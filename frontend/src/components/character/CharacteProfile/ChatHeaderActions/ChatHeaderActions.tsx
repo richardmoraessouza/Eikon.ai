@@ -64,7 +64,7 @@ export function ChatHeaderActions({
           onIniciarChamada();
         }}
         className={`${styles.callButton} flex items-center justify-center p-2 rounded-full transition-colors cursor-pointer`}
-        title="Iniciar ligação de voz"
+        title="Start voice call"
       >
         <FiPhone size={18} />
       </button>
@@ -76,7 +76,7 @@ export function ChatHeaderActions({
             setMenuOpcoesAberto((prev) => !prev);
           }}
           className={`${styles.menuButton} flex items-center justify-center p-2 rounded-full transition-colors cursor-pointer`}
-          title="Mais opções"
+          title="More options"
         >
           <FiMoreVertical size={18} />
         </button>
@@ -88,7 +88,7 @@ export function ChatHeaderActions({
               className={`${styles.dropdownItem} w-full flex items-center gap-3 px-4 py-2.5 text-sm transition-colors cursor-pointer`}
             >
               <FiUser size={16} />
-              Ver perfil completo
+              View full profile
             </button>
 
             <button
@@ -96,7 +96,7 @@ export function ChatHeaderActions({
               className={`${styles.dropdownItem} w-full flex items-center gap-3 px-4 py-2.5 text-sm transition-colors cursor-pointer`}
             >
               <FiShare2 size={16} />
-              Compartilhar personagem
+              Share character
             </button>
 
             <button

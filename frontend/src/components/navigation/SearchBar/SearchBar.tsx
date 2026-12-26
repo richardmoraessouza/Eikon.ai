@@ -55,7 +55,7 @@ function SearchBar({ onSearch, onSearchStart }: SearchBarProps) {
               type="submit" 
               className={styles.botaoPesquisar}
               disabled={searchLoading}
-              aria-label="Pesquisar"
+              aria-label="Search"
             >
               <FiSearch />
             </button>

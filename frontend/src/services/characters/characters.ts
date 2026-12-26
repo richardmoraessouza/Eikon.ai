@@ -38,12 +38,12 @@ export async function searchCharacterById(personagemPublicId: string | number): 
     }
 }
 
-export async function incrementChatViews(personagemPublicId: string | number, token: string): Promise<views> {
+export async function incrementChatViews(personagemPublicId: string | number): Promise<views> {
     try {
         const res = await axios.post<views>(
             `${API_URL}/character/increment-chat-views-public/${personagemPublicId}`,
             {},
-            { headers: { Authorization: `Bearer ${token}` } }
+            { withCredentials: true }
         );
         return res.data;
     } catch (err: any) {
@@ -105,18 +105,41 @@ export async function getCharactersByUserId(usuarioId: number): Promise<Characte
     try {
         const res = await axios.get(`${API_URL}/character/user-search-by-id/${usuarioId}`);
         const data = res.data;
-        return Array.isArray(data) ? data : (data?.personagens || []);
+        const characters = Array.isArray(data) ? data : (data?.personagens || []);
+
+        return await enrichCharactersWithViewCounts(characters);
     } catch (error) {
         console.error(`Error fetching characters for user ${usuarioId}:`, error);
         return [];
     }
+
+}
+
+export async function enrichCharactersWithViewCounts(characters: Character[]): Promise<Character[]> {
+    return await Promise.all(
+        characters.map(async (character) => {
+            if (!character.public_id) return character;
+
+            try {
+                const details = await searchCharacterById(character.public_id);
+                return {
+                    ...character,
+                    visualizacoes: details.visualizacoes ?? 0,
+                };
+            } catch (error) {
+                console.error(`Error fetching view count for character ${character.public_id}:`, error);
+                return character;
+            }
+        })
+    );
 }
 
 export async function getRecentCharacters(usuarioId: number): Promise<Character[]> {
     try {
         const res = await axios.get(`${API_URL}/character/get-recent-characters/${usuarioId}`);
         const data = res.data;
-        return Array.isArray(data) ? data : (data?.personagens || []);
+        const characters = Array.isArray(data) ? data : (data?.personagens || []);
+        return await enrichCharactersWithViewCounts(characters);
     } catch (error) {
         console.error(`Error fetching recent characters for user ${usuarioId}:`, error);
         return [];

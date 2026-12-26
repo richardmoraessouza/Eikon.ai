@@ -24,65 +24,65 @@ const Feedback: React.FC = () => {
         className={styles.backButton}
         type="button"
       >
-        ← Voltar
+        ← Back
       </button>
 
       <header className={styles.header}>
-        <h1>Feedback & Sugestões</h1>
-        <p>Sua opinião nos ajuda a moldar o futuro do Eikon.ai.</p>
+        <h1>Feedback & Suggestions</h1>
+        <p>Your feedback helps shape the future of Eikon.ai.</p>
       </header>
 
       {sent ? (
         <div className={styles.successCard}>
-          <h3>Muito obrigado! 🚀</h3>
-          <p>Sua mensagem foi recebida com sucesso. Analisamos todas as sugestões da nossa comunidade.</p>
+          <h3>Thank you! 🚀</h3>
+          <p>Your message was received successfully. We review every suggestion from our community.</p>
           <div className={styles.successActions}>
             <button 
               type="button"
               onClick={() => { setSent(false); setFormData({ category: 'sugestao', message: '' }); }}
               className={styles.secondaryButton}
             >
-              Enviar outro feedback
+              Send another feedback
             </button>
             <button 
               type="button" 
               onClick={() => router.push('/explorar')} // router.push() substitui o navigate('/rota')
               className={styles.primaryButton}
             >
-              Voltar para Explorar
+              Back to Explore
             </button>
           </div>
         </div>
       ) : (
         <form onSubmit={handleSubmit} className={styles.form}>
           <div className={styles.formGroup}>
-            <label htmlFor="category">Tipo de Feedback</label>
+            <label htmlFor="category">Feedback Type</label>
             <select
               id="category"
               value={formData.category}
               onChange={(e) => setFormData({ ...formData, category: e.target.value })}
             >
-              <option value="sugestao">Sugestão de Feature</option>
-              <option value="bug">Relatar um Problema/Bug</option>
-              <option value="elogio">Elogio</option>
-              <option value="outro">Outro</option>
+              <option value="sugestao">Feature Suggestion</option>
+              <option value="bug">Report a Problem/Bug</option>
+              <option value="elogio">Praise</option>
+              <option value="outro">Other</option>
             </select>
           </div>
 
           <div className={styles.formGroup}>
-            <label htmlFor="message">Sua Mensagem</label>
+            <label htmlFor="message">Your Message</label>
             <textarea
               id="message"
               required
               rows={6}
-              placeholder="Descreva detalhadamente o que você gostaria de ver ou o que aconteceu..."
+              placeholder="Describe in detail what you would like to see or what happened..."
               value={formData.message}
               onChange={(e) => setFormData({ ...formData, message: e.target.value })}
             />
           </div>
 
           <button type="submit" className={styles.submitButton}>
-            Enviar Feedback
+            Submit Feedback
           </button>
         </form>
       )}

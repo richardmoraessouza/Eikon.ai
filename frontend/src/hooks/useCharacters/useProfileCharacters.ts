@@ -3,6 +3,7 @@ import type { Character } from "../../types/characters/characters";
 import {
   getCharactersByUserId,
   getRecentCharacters,
+  enrichCharactersWithViewCounts,
 } from "../../services/characters/characters";
 import { SearchFavoritesUser } from "../../services/social/socialService";
 import { useEffect, useState, useCallback } from "react";
@@ -13,7 +14,9 @@ export interface ProfileCharacter extends Character {
   tipo_personagem?: string;
 }
 
-function normalizeFavorites(favData: Array<string | number | { public_id?: string; id?: number }> | null | undefined): ProfileCharacter[] {
+function normalizeFavorites(
+  favData: Array<string | number | Partial<ProfileCharacter>> | null | undefined
+): ProfileCharacter[] {
   if (!Array.isArray(favData)) return [];
 
   return favData.map((item) => {
@@ -25,10 +28,14 @@ function normalizeFavorites(favData: Array<string | number | { public_id?: strin
       return { id: item } as ProfileCharacter;
     }
 
-    const publicId = typeof item?.public_id === "string" ? item.public_id : undefined;
-    const id = typeof item?.id === "number" ? item.id : 0;
+    const publicId = typeof item.public_id === "string" ? item.public_id : undefined;
+    const id = typeof item.id === "number" ? item.id : 0;
 
-    return { ...(publicId ? { public_id: publicId } : {}), ...(id ? { id } : {}) } as ProfileCharacter;
+    return {
+      ...item,
+      ...(publicId ? { public_id: publicId } : {}),
+      ...(id ? { id } : {}),
+    } as ProfileCharacter;
   });
 }
 
@@ -55,7 +62,7 @@ export function useProfileCharacters(
         data = await getCharactersByUserId(usuarioId);
       } else if (type === "favoritos") {
         const favData = await SearchFavoritesUser(usuarioId);
-        data = normalizeFavorites(favData);
+        data = await enrichCharactersWithViewCounts(normalizeFavorites(favData));
       } else {
         data = await getRecentCharacters(usuarioId);
       }

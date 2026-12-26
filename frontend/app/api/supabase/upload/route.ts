@@ -20,7 +20,7 @@ export async function POST(request: Request) {
     const previousPath = String(formData.get('previousPath') || '').trim();
 
     if (!file && !sourceUrl) {
-      return NextResponse.json({ error: 'Arquivo ausente' }, { status: 400 });
+      return NextResponse.json({ error: 'File is missing' }, { status: 400 });
     }
 
     const bucketName = process.env.SUPABASE_BUCKET || 'photos from eikon.ia';
@@ -31,13 +31,13 @@ export async function POST(request: Request) {
     };
     const folder = folderByType[tipo];
     if (!folder) {
-      return NextResponse.json({ error: 'Tipo de mídia inválido' }, { status: 400 });
+      return NextResponse.json({ error: 'Invalid media type' }, { status: 400 });
     }
 
     if (!supabaseUrl || !supabaseSecretKey || !supabaseAdmin) {
       return NextResponse.json(
         {
-          error: 'Configuração do Supabase incompleta. Configure SUPABASE_URL e SUPABASE_SECRET_KEY no ambiente do servidor.',
+          error: 'Incomplete Supabase configuration. Set SUPABASE_URL and SUPABASE_SECRET_KEY in the server environment.',
         },
         { status: 500 }
       );
@@ -47,7 +47,7 @@ export async function POST(request: Request) {
     let originalName = file?.name || '';
     if (!file && sourceUrl) {
       if (tipo !== 'grupo') {
-        return NextResponse.json({ error: 'A cópia de imagens só é permitida para grupos.' }, { status: 400 });
+        return NextResponse.json({ error: 'Image copying is only allowed for groups.' }, { status: 400 });
       }
 
       let sourcePath = '';
@@ -58,12 +58,12 @@ export async function POST(request: Request) {
         const bucketPrefix = `/storage/v1/object/public/${bucketName}/`;
 
         if (parsedSourceUrl.origin !== supabaseOrigin || !decodedPath.startsWith(bucketPrefix)) {
-          return NextResponse.json({ error: 'A imagem de origem não pertence ao bucket configurado.' }, { status: 400 });
+          return NextResponse.json({ error: 'The source image does not belong to the configured bucket.' }, { status: 400 });
         }
 
         sourcePath = decodedPath.slice(bucketPrefix.length);
       } catch {
-        return NextResponse.json({ error: 'URL da imagem de origem inválida.' }, { status: 400 });
+        return NextResponse.json({ error: 'Invalid source-image URL.' }, { status: 400 });
       }
 
       const sourceFolder = sourcePath.split('/')[0];
@@ -72,7 +72,7 @@ export async function POST(request: Request) {
         sourcePath.split('/').some((segment) => !segment || segment === '.' || segment === '..') ||
         sourcePath.includes('\\')
       ) {
-        return NextResponse.json({ error: 'A imagem de origem não está em uma pasta de personagens permitida.' }, { status: 400 });
+        return NextResponse.json({ error: 'The source image is not in an allowed character folder.' }, { status: 400 });
       }
 
       const { data: sourceFile, error: downloadError } = await supabaseAdmin.storage
@@ -80,7 +80,7 @@ export async function POST(request: Request) {
         .download(sourcePath);
       if (downloadError || !sourceFile) {
         return NextResponse.json(
-          { error: 'Falha ao carregar a imagem do personagem', detail: downloadError?.message },
+          { error: 'Could not load the character image', detail: downloadError?.message },
           { status: 500 }
         );
       }
@@ -89,7 +89,7 @@ export async function POST(request: Request) {
     }
 
     if (!fileData) {
-      return NextResponse.json({ error: 'Arquivo ausente' }, { status: 400 });
+      return NextResponse.json({ error: 'File is missing' }, { status: 400 });
     }
 
     const extension = (originalName.split('.').pop() || 'bin').toLowerCase().replace(/[^a-z0-9]+/g, '');
@@ -125,7 +125,7 @@ export async function POST(request: Request) {
       });
 
     if (uploadError) {
-      return NextResponse.json({ error: 'Falha no upload do Supabase', detail: uploadError.message }, { status: 500 });
+      return NextResponse.json({ error: 'Supabase upload failed', detail: uploadError.message }, { status: 500 });
     }
 
 
@@ -138,7 +138,7 @@ export async function POST(request: Request) {
       previousPath,
     });
   } catch (error: unknown) {
-    const message = error instanceof Error ? error.message : 'Erro inesperado';
+    const message = error instanceof Error ? error.message : 'Unexpected error';
     return NextResponse.json({ error: message }, { status: 500 });
   }
 }

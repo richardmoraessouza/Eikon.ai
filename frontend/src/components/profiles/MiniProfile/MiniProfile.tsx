@@ -114,7 +114,7 @@ export const MiniProfile = ({
               <div className={styles.badgeInfo}>
                 <span className={styles.badgeName}>{badge.nome}</span>
                 <span className={styles.badgeXp}>
-                  {badge.xp.toLocaleString('pt-BR')} XP acumulados
+                  {badge.xp.toLocaleString('en-US')} XP accumulated
                 </span>
               </div>
             </div>

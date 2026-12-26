@@ -15,16 +15,16 @@ const HelpCenter: React.FC = () => {
 
   const faqs: FAQItem[] = [
     {
-      question: 'Como criar um personagem no Eikon.ai?',
-      answer: 'Para criar um personagem, clique em "Criar Personagem" no menu ou rodapé, defina o nome, a personalidade, a saudação inicial e dê o contexto base para a inteligência artificial agir de acordo com o esperado.'
+      question: 'How do I create a character on Eikon.ai?',
+      answer: 'To create a character, click "Create Character" in the menu or footer, then define the name, personality, opening greeting, and base context so the AI behaves as expected.'
     },
     {
-      question: 'As minhas conversas são privadas?',
-      answer: 'Sim, suas interações são vinculadas estritamente à sua conta. Processamos os dados para manter o histórico das mensagens ativos, respeitando as diretrizes de privacidade.'
+      question: 'Are my conversations private?',
+      answer: 'Yes. Your interactions are strictly linked to your account. We process the data to keep your message history active while respecting our privacy guidelines.'
     },
     {
-      question: 'Por que a IA gerou uma resposta incorreta ou estranha?',
-      answer: 'As respostas são automatizadas baseadas em modelos generativos de linguagem de grande escala. Elas podem conter inconsistências ou imprecisões históricas/factuais.'
+      question: 'Why did the AI generate an incorrect or unusual response?',
+      answer: 'Responses are automated and based on large-scale generative language models. They may contain inconsistencies or historical/factual inaccuracies.'
     }
   ];
 
@@ -36,16 +36,16 @@ const HelpCenter: React.FC = () => {
         className={styles.backButton}
         type="button" // Adicionado explicitamente como boa prática
       >
-        ← Voltar
+        ← Back
       </button>
 
       <header className={styles.header}>
-        <h1>Central de Ajuda</h1>
-        <p>Como podemos ajudar você hoje?</p>
+        <h1>Help Center</h1>
+        <p>How can we help you today?</p>
       </header>
 
       <section className={styles.faqSection}>
-        <h2>Perguntas Frequentes</h2>
+        <h2>Frequently Asked Questions</h2>
         <div className={styles.accordion}>
           {faqs.map((faq, index) => (
             <div key={index} className={styles.faqItem}>

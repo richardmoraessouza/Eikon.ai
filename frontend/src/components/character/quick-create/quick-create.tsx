@@ -53,21 +53,21 @@ export const QuickCreateMode: React.FC<QuickCreateModeProps> = ({
   return (
     <div className={styles.modoRapidoContainer}>      
       <div className={styles.formGroup}>
-        <label htmlFor="nome_rapido">Nome do Personagem: </label>
+        <label htmlFor="nome_rapido">Character Name: </label>
         <input
           id="nome_rapido"
           type="text"
           value={nome}
           required
           maxLength={20}
-          placeholder="Ex: Shadow the Hedgehog"
+          placeholder="e.g. Shadow the Hedgehog"
           onChange={(e) => {
             onNomeChange(validarNome(e.target.value));
           }}
           className={styles.input}
         />
     
-        <p style={{ color: 'var(--input-placeholder)', fontSize: '12px', textAlign: 'right', marginTop: '4px' }}>{nome.length}/20 caracteres</p>
+        <p style={{ color: 'var(--input-placeholder)', fontSize: '12px', textAlign: 'right', marginTop: '4px' }}>{nome.length}/20 characters</p>
       </div>
 
       <div className={styles.formGroup}>
@@ -77,18 +77,18 @@ export const QuickCreateMode: React.FC<QuickCreateModeProps> = ({
           type="text"
           value={bio}
           maxLength={50}
-          placeholder="Ex: Um guerreiro ciberpunk"
+          placeholder="e.g. A cyberpunk warrior"
           onChange={(e) => {
             onBioChange(e.target.value);
           }}
           className={styles.input}
         />
-        <p style={{ color: 'var(--input-placeholder)', fontSize: '12px', textAlign: 'right', marginTop: '4px' }}>{bio.length}/50 caracteres</p>
+        <p style={{ color: 'var(--input-placeholder)', fontSize: '12px', textAlign: 'right', marginTop: '4px' }}>{bio.length}/50 characters</p>
       </div>
 
       {isFiccional && (
         <div className={styles.formGroup}>
-          <label htmlFor="obra_rapido">Obra / Universo</label>
+          <label htmlFor="obra_rapido">Work / Universe</label>
           <input
             id="obra_rapido"
             type="text"
@@ -101,7 +101,7 @@ export const QuickCreateMode: React.FC<QuickCreateModeProps> = ({
               }}
             className={styles.input}
           />
-          <p style={{ color: 'var(--input-placeholder)', fontSize: '12px', textAlign: 'right', marginTop: '4px' }}>{obra.length}/50 caracteres</p>
+          <p style={{ color: 'var(--input-placeholder)', fontSize: '12px', textAlign: 'right', marginTop: '4px' }}>{obra.length}/50 characters</p>
         </div>
       )}
 
@@ -117,11 +117,11 @@ export const QuickCreateMode: React.FC<QuickCreateModeProps> = ({
           }}
           className={styles.textarea}
         />
-        <p style={{ color: 'var(--input-placeholder)', fontSize: '12px', textAlign: 'right', marginTop: '4px' }}>{descricao.length}/500 caracteres</p>
+        <p style={{ color: 'var(--input-placeholder)', fontSize: '12px', textAlign: 'right', marginTop: '4px' }}>{descricao.length}/500 characters</p>
       </div>
 
       <div className={styles.formGroup}>
-        <label htmlFor="quick_prompt">Defina seu Personagem</label>
+        <label htmlFor="quick_prompt">Define Your Character</label>
         <textarea
           id="quick_prompt"
           value={quick_prompt}
@@ -132,12 +132,12 @@ export const QuickCreateMode: React.FC<QuickCreateModeProps> = ({
             onQuick_prompt(e.target.value);
           }}
         />
-        <p style={{ color: 'var(--input-placeholder)', fontSize: '12px', textAlign: 'right', marginTop: '4px' }}>{quick_prompt.length}/500 caracteres</p>
+        <p style={{ color: 'var(--input-placeholder)', fontSize: '12px', textAlign: 'right', marginTop: '4px' }}>{quick_prompt.length}/500 characters</p>
       </div>
 
        <div className={styles.formGroup}>
             {/* ID do select e htmlFor ajustados para um padrão limpo e sem caracteres inválidos */}
-            <label htmlFor="conversation_style">Como ele conversa?</label>
+            <label htmlFor="conversation_style">How does it speak?</label>
             <select 
               id="conversation_style"
               value={conversation_style} 

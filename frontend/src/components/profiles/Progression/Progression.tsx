@@ -130,7 +130,7 @@ export default function Progression({ onClose }: ProgressionProps) {
     return (
       <div className={styles.modalOverlay}>
         <div className={styles.wrap}>
-          <p className={styles.stateMessage}>Carregando progresso...</p>
+          <p className={styles.stateMessage}>Loading progress...</p>
         </div>
       </div>
     );
@@ -154,7 +154,7 @@ export default function Progression({ onClose }: ProgressionProps) {
         className={styles.wrap}
         role="dialog"
         aria-modal="true"
-        aria-label="Progressão de nível"
+        aria-label="Level progression"
         onClick={(e) => e.stopPropagation()}
       >
         <div className={styles.stickyHeader}>
@@ -201,7 +201,7 @@ export default function Progression({ onClose }: ProgressionProps) {
               aria-valuenow={currentLevelNum}
               aria-valuemin={1}
               aria-valuemax={100}
-              aria-label="Progresso de nível"
+              aria-label="Level progress"
             >
               <div
                 className={styles.levelTrackFill}

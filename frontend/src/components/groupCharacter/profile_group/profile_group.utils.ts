@@ -4,8 +4,8 @@ import type { GroupChatMessage } from '@/types/groupCharacter/groupCharacter';
 export const formatCreatedAt = (value: string) => {
     const date = new Date(value);
     return Number.isNaN(date.getTime())
-        ? 'Data indisponível'
-        : date.toLocaleDateString('pt-BR', { day: 'numeric', month: 'long', year: 'numeric' });
+        ? 'Date unavailable'
+        : date.toLocaleDateString('en-US', { day: 'numeric', month: 'long', year: 'numeric' });
 };
 
 export const getErrorMessage = (error: unknown, fallback: string) => {

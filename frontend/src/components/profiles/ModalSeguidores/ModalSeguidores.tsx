@@ -100,13 +100,13 @@ function ModalSeguidores({ tipo, lista = [], onClose, usuario, usuarioLogado, oc
                         onClick={() => setAbaAtiva('seguidores')}
                         className={`${styles.tabBtn} ${abaAtiva === 'seguidores' ? styles.ativa : ''}`}
                     >
-                        Seguidores
+                        Followers
                     </button>
                     <button
                         onClick={() => setAbaAtiva('seguindo')}
                         className={`${styles.tabBtn} ${abaAtiva === 'seguindo' ? styles.ativa : ''}`}
                     >
-                        Seguindo
+                        Following
                     </button>
                 </div>
 
@@ -122,7 +122,7 @@ function ModalSeguidores({ tipo, lista = [], onClose, usuario, usuarioLogado, oc
                     <ul>
                         {usuarios.map((item) => {
                             const frameAtivo = getFrameImagePath(item.frame);
-                            const nomeExibido = item.nome || `Usuário ${item.id}`;
+                            const nomeExibido = item.nome || `User ${item.id}`;
 
                             return (
                                 <li

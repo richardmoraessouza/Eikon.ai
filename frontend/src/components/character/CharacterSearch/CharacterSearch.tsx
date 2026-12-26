@@ -74,12 +74,12 @@ export const CharacterSearch = ({ personagem, creatorsMap, setCreatorsMap, isLoa
       if (!uid || creatorsMap[uid]) return;
 
       try {
-        const creatorData = await searchCreatorNameService(uid).catch(() => ({ nome: 'Desconhecido' }));
+        const creatorData = await searchCreatorNameService(uid).catch(() => ({ nome: 'Unknown' }));
         if (!mounted) return;
         
         setCreatorsMap(prev => ({
           ...prev,
-          [uid]: creatorData?.nome || 'Desconhecido'
+          [uid]: creatorData?.nome || 'Unknown'
         }));
       } catch (err) {
         console.error('Erro ao buscar nome do criador', err);
@@ -153,7 +153,7 @@ export const CharacterSearch = ({ personagem, creatorsMap, setCreatorsMap, isLoa
     if (uid !== undefined && creatorsMap[uid]) {
       return creatorsMap[uid];
     }
-    return personagem.criador || 'Desconhecido';
+    return personagem.criador || 'Unknown';
   };
 
   const characterId = getCharacterIdentifier();

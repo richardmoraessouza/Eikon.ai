@@ -36,7 +36,7 @@ export function useMissions(usuarioId: number | undefined) {
         setMissions(data);
       } catch (err) {
         console.error("Error loading daily missions hook:", err);
-        setError("Erro ao carregar missões diárias.");
+        setError("Could not load daily missions.");
       } finally {
         setLoading(false);
       }

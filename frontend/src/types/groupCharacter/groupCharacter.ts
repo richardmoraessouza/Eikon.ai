@@ -13,6 +13,7 @@ export interface GroupCharacter {
 // Group metadata returned by the backend group-chat API.
 export interface GroupChat {
   id: number;
+  public_id: string;
   name_group: string;
   describe_group?: string | null;
   tags_group?: string[] | null;
@@ -27,6 +28,7 @@ export interface GroupChat {
 // Compact group details used by created-group and recent-conversation profile lists.
 export interface ProfileGroup {
   id: number;
+  public_id: string;
   name_group: string;
   describe_group?: string | null;
   is_private: boolean;
@@ -51,6 +53,7 @@ export interface CreateGroupPayload {
 // Minimal group details returned after successful creation.
 export interface CreateGroupResponse {
   id: number;
+  public_id: string;
   name_group: string;
 }
 

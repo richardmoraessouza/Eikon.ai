@@ -33,19 +33,15 @@ export function useCharacters() {
     return await searchCharacterByIdService(personagemId);
   }, []);
 
-  // Increments the chat view count for a character — requires a valid token
+  // Increments the chat view count using the authenticated session cookie
   const incrementChatViews = useCallback(async (
-    personagemId: string | number | null,
-    token: string | null
-  ): Promise<views | null> => {
-    if (personagemId === null || !token) return null;
-    try {
-      const data = await incrementChatViewsService(personagemId, token);
-      return data;
-    } catch (err) {
-      console.error("Error incrementing chat views:", err);
-      return null;
+    personagemId: string | number | null
+  ): Promise<views> => {
+    if (personagemId === null) {
+      throw new Error("Character ID is required to increment chat views");
     }
+
+    return await incrementChatViewsService(personagemId);
   }, []);
 
   // Sends a request to create a new character under the given user ID

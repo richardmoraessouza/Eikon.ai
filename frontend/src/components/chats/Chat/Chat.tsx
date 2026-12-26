@@ -81,7 +81,7 @@ function Chat() {
     if (navigator.share) {
       try {
         await navigator.share({
-          title: character?.nome ?? 'Personagem',
+          title: character?.nome ?? 'Character',
           text: `Meet ${character?.nome ?? 'this character'}!`,
           url,
         });
@@ -148,7 +148,7 @@ function Chat() {
                 <ChatMessage
                   key={msg.id}
                   msg={msg}
-                  characterName={character?.nome ?? 'Personagem'}
+                  characterName={character?.nome ?? 'Character'}
                   onReply={(msg) => setReplyTo({ sender: msg.sender, text: msg.text, id: msg.id })}
                   onDelete={(msg) => handleDeleteMessage(msg)}
                   onPin={(msg) => handleTogglePinMessage(msg)}
@@ -172,7 +172,7 @@ function Chat() {
 
           <ChatInput
             message={message}
-            characterName={character?.nome ?? 'Personagem'}
+            characterName={character?.nome ?? 'Character'}
             menuOpen={menuOpen}
             perfilAberto={perfilPerson}
             isLoading={isLoading}
@@ -195,7 +195,7 @@ function Chat() {
       <ChatCallModal
         isOpen={chamadaAtiva}
         onClose={() => setChamadaAtiva(false)}
-        characterName={character?.nome ?? 'Personagem'}
+        characterName={character?.nome ?? 'Character'}
         characterPhoto={character?.fotoia}
         chatHistory={chatHistory}
         isLoading={isLoading}

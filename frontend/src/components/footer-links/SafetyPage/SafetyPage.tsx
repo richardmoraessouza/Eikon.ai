@@ -17,102 +17,102 @@ const SafetyPage: React.FC = () => {
           role="button"
           tabIndex={0}
         >
-          <span>‹</span> Diretrizes de Segurança da Eikon.ai
+          <span>‹</span> Eikon.ai Safety Guidelines
         </div>
 
-        <h1>Diretrizes de Segurança</h1>
+        <h1>Safety Guidelines</h1>
         
         <section>
-          <h2>1. Segurança de Conta</h2>
-          <p>Para manter sua conta protegida contra acessos maliciosos:</p>
+          <h2>1. Account Security</h2>
+          <p>To keep your account protected from unauthorized access:</p>
           <ul>
-            <li>Use uma senha forte e exclusiva que não seja reaproveitada em outros sites;</li>
-            <li>Não compartilhe suas credenciais com ninguém, inclusive membros da equipe Eikon.ai;</li>
-            <li>Mantenha o logout de sua conta ativo ao utilizar computadores públicos ou compartilhados;</li>
-            <li>Notifique-nos imediatamente caso identifique qualquer comportamento ou acesso suspeito.</li>
+            <li>Use a strong, unique password that isn't reused on other sites;</li>
+            <li>Never share your credentials with anyone, including Eikon.ai team members;</li>
+            <li>Log out of your account when using public or shared computers;</li>
+            <li>Notify us immediately if you notice any suspicious behavior or access.</li>
           </ul>
         </section>
 
         <section>
-          <h2>2. Dados Sensíveis</h2>
+          <h2>2. Sensitive Data</h2>
           <p>
-            Nunca compartilhe as seguintes informações privadas no ambiente de chat com os personagens de IA:
+            Never share the following private information in the chat environment with AI characters:
           </p>
           <ul>
-            <li>Senhas, chaves de criptografia ou tokens de segurança;</li>
-            <li>Números de cartão de crédito, dados bancários ou informações financeiras;</li>
-            <li>Documentos de identificação pessoal (CPF, RG, passaporte);</li>
-            <li>Dados sensíveis de saúde ou prontuários médicos;</li>
-            <li>Endereços residenciais exatos ou números de contato pessoal.</li>
+            <li>Password, encryption keys, or security tokens;</li>
+            <li>Credit-card numbers, bank details, or financial information;</li>
+            <li>Personal identification documents (Social Security number, driver's license, passport);</li>
+            <li>Sensitive health data or medical records;</li>
+            <li>Exact home addresses or personal contact numbers.</li>
           </ul>
         </section>
 
         <section>
-          <h2>3. Conteúdo Apropriado</h2>
+          <h2>3. Appropriate Content</h2>
           <p>
-            Eikon.ai visa sustentar um ecossistema saudável e criativo para todos os usuários. Evite enviar ou induzir:
+            Eikon.ai aims to maintain a healthy, creative ecosystem for every user. Avoid sending or prompting:
           </p>
           <ul>
-            <li>Conteúdo sexualmente explícito, pornográfico ou obsceno;</li>
-            <li>Imagens ou descrições violentas, de automutilação ou gore;</li>
-            <li>Discursos de ódio, assédio, injúria ou qualquer teor discriminatório;</li>
-            <li>Ameaças diretas, bullying ou perseguição de indivíduos;</li>
-            <li>Ações que promovam, facilitem ou instruam atividades ilegais.</li>
+            <li>Sexually explicit, pornographic, or obscene content;</li>
+            <li>Violent, self-harm, or gore images or descriptions;</li>
+            <li>Hate speech, harassment, abuse, or any discriminatory material;</li>
+            <li>Direct threats, bullying, or stalking of individuals;</li>
+            <li>Actions that promote, facilitate, or instruct illegal activities.</li>
           </ul>
         </section>
 
         <section>
-          <h2>4. Privacidade de Terceiros</h2>
+          <h2>4. Third-Party Privacy</h2>
           <p>
-            Respeite a integridade e privacidade de outras pessoas na plataforma:
+            Respect the integrity and privacy of other people on the platform:
           </p>
           <ul>
-            <li>Não expose dados pessoais ou registros de terceiros sem consentimento prévio e explícito;</li>
-            <li>Não utilize engenharia reversa ou scripts automatizados para extrair conteúdos protegidos;</li>
-            <li>Respeite as interações e a propriedade intelectual da comunidade.</li>
+            <li>Don't expose other people's personal data or records without prior, explicit consent;</li>
+            <li>Don't use reverse engineering or automated scripts to extract protected content;</li>
+            <li>Respect community interactions and intellectual property.</li>
           </ul>
         </section>
 
         <section>
-          <h2>5. Proteção Contra Phishing</h2>
+          <h2>5. Protection Against Phishing</h2>
           <p>
-            Evite golpes e roubo de identidade prestando atenção aos canais oficiais:
+            Avoid scams and identity theft by paying attention to official channels:
           </p>
           <ul>
-            <li>Certifique-se de que está acessando o domínio oficial da Eikon.ai na sua barra de endereços;</li>
-            <li>Verifique a presença do certificado SSL/HTTPS ativo (o ícone de cadeado do navegador);</li>
-            <li>Lembre-se de que a equipe Eikon.ai nunca solicitará sua senha secreta via e-mail ou chat de suporte.</li>
+            <li>Make sure you're accessing Eikon.ai's official domain in your address bar;</li>
+            <li>Check that the active SSL/HTTPS certificate is present (the browser's lock icon);</li>
+            <li>Remember that the Eikon.ai team will never ask for your secret password by email or support chat.</li>
           </ul>
         </section>
 
         <section>
-          <h2>6. Integridade do Dispositivo</h2>
+          <h2>6. Device Integrity</h2>
           <p>
-            Proteja o hardware e software que você utiliza para navegar:
+            Protect the hardware and software you use to browse:
           </p>
           <ul>
-            <li>Mantenha seu navegador web e sistema operacional atualizados com os últimos patches de segurança;</li>
-            <li>Evite o download de extensões ou arquivos suspeitos vindos de fontes não verificadas;</li>
-            <li>Utilize conexões de rede seguras e evite transferir dados sensíveis em redes Wi-Fi públicas abertas.</li>
+            <li>Keep your web browser and operating system updated with the latest security patches;</li>
+            <li>Avoid downloading extensions or suspicious files from unverified sources;</li>
+            <li>Use secure network connections and avoid transferring sensitive data over open public Wi-Fi networks.</li>
           </ul>
         </section>
 
         <section>
-          <h2>7. Reporte de Vulnerabilidades</h2>
+          <h2>7. Vulnerability Reports</h2>
           <p>
-            Se você for um desenvolvedor ou entusiasta de segurança e descobrir uma falha no sistema:
+            If you're a developer or security enthusiast who discovers a flaw in the system:
           </p>
           <ul>
-            <li>Não divulgue a vulnerabilidade publicamente antes da nossa correção;</li>
-            <li>Envie um relatório detalhado com os passos para reprodução através dos nossos canais de contato;</li>
-            <li>Trabalharemos juntos sob uma política de divulgação responsável para aplicar as correções o quanto antes.</li>
+            <li>Don't disclose the vulnerability publicly before we have fixed it;</li>
+            <li>Send a detailed report with reproduction steps through our contact channels;</li>
+            <li>We'll work together under a responsible-disclosure policy to apply fixes as soon as possible.</li>
           </ul>
         </section>
 
         {/* Rodapé e última atualização unificados embaixo */}
         <footer className={styles.footer}>
-          <p className={styles.lastUpdated}>Última atualização: 19 de junho de 2026</p>
-          <p>© {new Date().getFullYear()} Eikon.ai — Todos os direitos reservados.</p>
+          <p className={styles.lastUpdated}>Last updated: June 19, 2026</p>
+          <p>© {new Date().getFullYear()} Eikon.ai — All rights reserved.</p>
         </footer>
       </div>
     </div>

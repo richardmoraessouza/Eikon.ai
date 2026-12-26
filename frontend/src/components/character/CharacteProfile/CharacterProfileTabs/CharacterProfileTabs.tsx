@@ -88,12 +88,12 @@ const CharacterProfileTabs: React.FC<CharacterProfileTabsProps> = ({
       <section className={styles.tabsContainer}>
         <button className={styles.btnSetor} onClick={() => setActiveTab('Perfil')}>
           <span className={`${styles.labelSetor} ${activeTab === 'Perfil' ? styles.labelSetorAtivo : ''}`}>
-            Perfil
+            Profile
           </span>
         </button>
         <button className={styles.btnSetor} onClick={() => setActiveTab('histórico')}>
           <span className={`${styles.labelSetor} ${activeTab === 'histórico' ? styles.labelSetorAtivo : ''}`}>
-            Histórico
+            History
           </span>
         </button>
       </section>
@@ -104,19 +104,19 @@ const CharacterProfileTabs: React.FC<CharacterProfileTabsProps> = ({
           <div className={styles.campo}>
             <span className={styles.labelCampo}>Bio</span>
             <p className={styles.descricao}>
-              {personagem.bio || "Este personagem ainda não possui uma biografia detalhada."}
+              {personagem.bio || "This character doesn't have a detailed bio yet."}
             </p>
           </div>
 
           <div className={styles.campo}>
-            <span className={styles.labelCampo}>Descrição</span>
+            <span className={styles.labelCampo}>Description</span>
             <p className={styles.descricao}>
-              {personagem.descricao || "Este personagem ainda não possui uma descrição detalhada."}
+              {personagem.descricao || "This character doesn't have a detailed description yet."}
             </p>
           </div>
 
           <div className={styles.campo} style={{ position: 'relative' }}>
-            <span className={styles.labelCampo}>Criado por</span>
+            <span className={styles.labelCampo}>Created by</span>
             <button
               className={styles.btnCriador}
               onMouseEnter={() => personagem.usuario_id && handleMouseEnterAuthor(personagem.usuario_id)}
@@ -124,7 +124,7 @@ const CharacterProfileTabs: React.FC<CharacterProfileTabsProps> = ({
               onClick={(e) => personagem.usuario_id && handleAuthorRedirect(e, personagem.usuario_id)}
             >
               <i className="fa-regular fa-user" />
-              @{nome?.nome || "Carregando..."}
+              @{nome?.nome || "Loading..."}
             </button>
 
             {showMiniProfile && (
@@ -153,14 +153,14 @@ const CharacterProfileTabs: React.FC<CharacterProfileTabsProps> = ({
         <article className={styles.conteudoConfiguracoes}>
 
           <div className={styles.campo}>
-            <span className={styles.labelCampo}>Tempo de conversa</span>
+            <span className={styles.labelCampo}>Conversation time</span>
             <p>
-              {totalSeconds > 0 ? formatTime(totalSeconds) : "Nenhuma conversa registrada ainda."}
+              {totalSeconds > 0 ? formatTime(totalSeconds) : "No conversations recorded yet."}
             </p>
           </div>
 
           <div className={styles.campoMensagensFixadas}>
-            <span className={styles.labelCampo}>Mensagens fixadas</span>
+            <span className={styles.labelCampo}>Pinned messages</span>
 
             {isLoadingPinned ? (
               <div className={styles.pinnedMessageWrapper}>
@@ -191,7 +191,7 @@ const CharacterProfileTabs: React.FC<CharacterProfileTabsProps> = ({
                       {isUser && <div className={styles.pinnedSpacer} />}
 
                       {isUser && (
-                        <button className={styles.btnUnpin} onClick={() => onUnpin(msg)} title="Desafixar">
+                        <button className={styles.btnUnpin} onClick={() => onUnpin(msg)} title="Unpin">
                           <BsPin size={13} />
                         </button>
                       )}
@@ -214,7 +214,7 @@ const CharacterProfileTabs: React.FC<CharacterProfileTabsProps> = ({
                       </div>
 
                       {!isUser && (
-                        <button className={styles.btnUnpin} onClick={() => onUnpin(msg)} title="Desafixar">
+                        <button className={styles.btnUnpin} onClick={() => onUnpin(msg)} title="Unpin">
                           <BsPin size={13} />
                         </button>
                       )}
@@ -226,7 +226,7 @@ const CharacterProfileTabs: React.FC<CharacterProfileTabsProps> = ({
                 })}
               </div>
             ) : (
-              <p>Nenhuma mensagem fixada.</p>
+              <p>No pinned messages.</p>
             )}
           </div>
 

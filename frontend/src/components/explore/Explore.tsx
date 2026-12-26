@@ -42,7 +42,7 @@ const Explore = () => {
             characters={popularCharacters}
             loading={popularData.loading}
             error={popularData.error}
-            emptyMessage="Nenhum personagem popular esta semana."
+            emptyMessage="No popular characters this week."
           />
         )}
         {(recLoading || recCharacters.length > 0) && (

@@ -219,7 +219,7 @@ const CharacterProfile: React.FC<ProfilePersonProps> = ({
   
   useEffect(() => {
     const intervalo = setInterval(() => {
-      setStatus(prev => prev === "Online" ? "Toque aqui, para ver mais detalhes" : "Online");
+      setStatus(prev => prev === "Online" ? "Tap here to see more details" : "Online");
     }, 9000);
     return () => clearInterval(intervalo);
   }, []);
@@ -291,7 +291,7 @@ const CharacterProfile: React.FC<ProfilePersonProps> = ({
               <button 
                 className={styles.btnMenuProfile} 
                 onClick={() => setPerfilPerson(false)}
-                title="Fechar"
+                title="Close"
               >
                 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
                   <polyline points="9 18 15 12 9 6" />
@@ -315,7 +315,7 @@ const CharacterProfile: React.FC<ProfilePersonProps> = ({
                 <div className={styles.interacoes}>
                   <button
                     onClick={handleLikeClick}
-                    title="Curtir"
+                    title="Like"
                     disabled={isLoadingLike}
                     aria-pressed={isCharacterLiked}
                     style={{ opacity: isLoadingLike ? 0.7 : 1 }}
@@ -336,7 +336,7 @@ const CharacterProfile: React.FC<ProfilePersonProps> = ({
 
                   <button
                     onClick={handleFavoriteClick}
-                    title={isCharacterFavorite ? "Remover dos Favoritos" : "Adicionar aos Favoritos"}
+                    title={isCharacterFavorite ? "Remove from Favorites" : "Add to Favorites"}
                     disabled={isLoadingFav}
                     aria-pressed={isCharacterFavorite}
                     style={{ opacity: isLoadingFav ? 0.7 : 1 }}
@@ -350,12 +350,12 @@ const CharacterProfile: React.FC<ProfilePersonProps> = ({
                         transition: 'all 0.2s'
                       }}
                     />
-                    <span>{isCharacterFavorite ? "Favorito" : "Favoritar"}</span>
+                    <span>{isCharacterFavorite ? "Favorited" : "Favorite"}</span>
                   </button>
 
                   <span className={styles.divisoria}>|</span>
 
-                  <div className="flex items-center gap-1 text-gray-400" title="Visualizações">
+                  <div className="flex items-center gap-1 text-gray-400" title="Views">
                     <FiMessageSquare size={15} />
                     <span>{personagem.visualizacoes ?? 0}</span>
                   </div>

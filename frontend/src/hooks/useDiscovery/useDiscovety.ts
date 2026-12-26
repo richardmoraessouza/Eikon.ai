@@ -76,7 +76,7 @@ export function useRecommendations(usuarioId: number) {
                 }
             } catch (err) {
                 console.error('Error loading recommendations:', err);
-                setError('Erro ao carregar recomendações.');
+                setError('Could not load recommendations.');
             } finally {
                 setLoading(false);
             }

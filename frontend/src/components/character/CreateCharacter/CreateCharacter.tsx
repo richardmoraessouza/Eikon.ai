@@ -150,7 +150,7 @@ function CreateCharacter() {
                 if (dados.fotoia) setFotoia(dados.fotoia);
             } catch (err) {
                 console.error('[CreateCharacter] Erro ao carregar dados do personagem:', err);
-                setErro('Erro ao carregar dados do personagem');
+                setErro('Could not load character data');
             }
         };
 
@@ -203,8 +203,8 @@ function CreateCharacter() {
     };
 
     const validarFormulario = () => {
-        if (!nome.trim()) return "Por favor, insira o nome do personagem.";
-        if (nome.length < 2) return "O nome deve ter pelo menos 2 caracteres.";
+        if (!nome.trim()) return "Please enter the character's name.";
+        if (nome.length < 2) return "The name must have at least 2 characters.";
         if (isFiccional && !obra.trim()) return "Fictional characters require a work or universe.";
         return null;
     };
@@ -302,7 +302,7 @@ function CreateCharacter() {
             }
             const mensagemErro = err?.response?.data?.message ||
                                 err?.message ||
-                                "Falha ao salvar no servidor. Tente novamente mais tarde.";
+                                "Could not save to the server. Try again later.";
             setErro(mensagemErro);
             window.scrollTo({ top: 0, behavior: 'smooth' });
         } finally {

@@ -33,7 +33,7 @@ const sendUploadRequest = async (formData: FormData) => {
   const payload = await response.json().catch(() => ({}));
 
   if (!response.ok) {
-    throw new Error(payload?.detail || payload?.error || 'Falha ao enviar mídia ao Supabase.');
+    throw new Error(payload?.detail || payload?.error || 'Could not upload media to Supabase.');
   }
 
   return {

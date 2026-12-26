@@ -56,13 +56,13 @@ function ExistingCharacterPicker({
                 <div className={styles.header}>
                     <div>
                         <h2 id="character-picker-title">Adicionar personagem existente</h2>
-                        <p>Os dados cadastrados serão copiados para o grupo e você poderá ajustá-los antes de criar.</p>
+                        <p>The registered data will be copied to the group, and you can adjust it before creating.</p>
                     </div>
                     <button
                         type="button"
                         className={styles.closeButton}
                         onClick={onClose}
-                        aria-label="Fechar seleção de personagens"
+                        aria-label="Close character selection"
                     >
                         <FiX size={20} />
                     </button>
@@ -88,7 +88,7 @@ function ExistingCharacterPicker({
                                     />
                                     <div className={styles.characterDetails}>
                                         <h3>{character.nome}</h3>
-                                        <p>{character.bio?.trim() || character.descricao?.trim() || 'Sem descrição cadastrada.'}</p>
+                                        <p>{character.bio?.trim() || character.descricao?.trim() || 'No registered description.'}</p>
                                     </div>
                                     <button
                                         type="button"

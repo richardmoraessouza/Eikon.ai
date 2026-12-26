@@ -245,7 +245,7 @@ function Profile() {
         {erroPerfil ? (
           <div>Unable to load this profile.</div>
         ) : carregando ? (
-          <div className={styles.heroCard} aria-busy="true" aria-label="Carregando perfil">
+          <div className={styles.heroCard} aria-busy="true" aria-label="Loading profile">
             <div className={styles.profileHeader}>
               <div className={`${styles.avatarWrapper} ${styles.skeleton} ${styles.skeletonAvatar}`} />
 
@@ -290,7 +290,7 @@ function Profile() {
 
                 <SafeImage
                   src={fotoPerfil || '/image/semPerfil.jpg'}
-                  alt={nome || 'Foto de perfil'}
+                  alt={nome || 'Profile photo'}
                   className={styles.avatar}
                   width={120}
                   height={120}
@@ -330,7 +330,7 @@ function Profile() {
               >
                 <FiUsers size={14} className={styles.statIcon} />
                 <span className={styles.statNumber}>{esconderSeguidores ? '—' : seguidores.length}</span>
-                <span className={styles.statLabel}>Seguidores</span>
+                <span className={styles.statLabel}>Followers</span>
               </button>
 
               <button
@@ -341,7 +341,7 @@ function Profile() {
               >
                 <FiUserPlus size={14} className={styles.statIcon} />
                 <span className={styles.statNumber}>{esconderSeguindo ? '—' : seguindo.length}</span>
-                <span className={styles.statLabel}>Seguindo</span>
+                <span className={styles.statLabel}>Following</span>
               </button>
             </div>
 
@@ -352,7 +352,7 @@ function Profile() {
                 className={estaSeguindo ? styles.btnDeixarSeguir : styles.btnSeguir}
               >
                 {estaSeguindo ? <FiUserCheck size={14} /> : <FiUserPlus size={14} />}
-                {estaSeguindo ? 'Deixar de seguir' : 'Seguir'}
+                {estaSeguindo ? 'Unfollow' : 'Follow'}
               </button>
             )}
           </div>

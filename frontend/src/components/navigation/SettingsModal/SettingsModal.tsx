@@ -22,7 +22,7 @@ const TABS = [
 ];
 
 const PROFILE_SUB_TABS = [
-  { id: 'perfil', label: 'Perfil', icon: <FiUser size={13} /> },
+  { id: 'perfil', label: 'Profile', icon: <FiUser size={13} /> },
   { id: 'frame', label: 'Frame', icon: <FiImage size={13} /> },
   { id: 'miniPerfil', label: 'MiniPerfil', icon: <FiLayout size={13} /> },
 ];
@@ -53,7 +53,7 @@ const SettingsModal: React.FC<SettingsModalProps> = ({ isOpen, onClose }) => {
           <div className={styles.flex1}>
             {activeProfileSubTab === 'perfil' && (
               <div>
-                <h2 className={styles.titleTab}>Perfil</h2>
+                <h2 className={styles.titleTab}>Profile</h2>
                 <TapsProfileEdit />
               </div>
             )}
@@ -66,7 +66,7 @@ const SettingsModal: React.FC<SettingsModalProps> = ({ isOpen, onClose }) => {
               <div>
                 <h2 className={styles.titleTab}>MiniPerfil</h2>
                 <p style={{ color: 'var(--settings-text-muted, #a1a1aa)' }} className={styles.textSm}>
-                  Configure seu miniPerfil.
+                  Configure your mini profile.
                 </p>
               </div>
             )}
@@ -75,14 +75,14 @@ const SettingsModal: React.FC<SettingsModalProps> = ({ isOpen, onClose }) => {
       case 'conta':
         return (
           <div>
-            <h2 className={styles.titleTab}>Conta</h2>
+            <h2 className={styles.titleTab}>Account</h2>
             <TapsAccount />
           </div>
         );
       case 'preferencias':
         return (
           <div>
-            <h2 className={styles.titleTab}>Preferências</h2>
+            <h2 className={styles.titleTab}>Preferences</h2>
             <TapsPreferencesTheme />
           </div>
         );
@@ -191,7 +191,7 @@ const SettingsModal: React.FC<SettingsModalProps> = ({ isOpen, onClose }) => {
         <div className={styles.rightWrapper}>
 
           {/* Tab bar mobile */}
-          <nav className={styles.tabBar} aria-label="Navegação de configurações">
+          <nav className={styles.tabBar} aria-label="Settings navigation">
             <div className={styles.tabBarInner} style={{ display: 'flex', alignItems: 'center' }}>
               {TABS.map((tab) => (
                 <div key={tab.id} style={{ display: 'flex', alignItems: 'center', gap: '8px', flexShrink: 0 }}>

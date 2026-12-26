@@ -27,33 +27,33 @@ export default function PremiumModal({ currentTab = 'anual', onClose }: PremiumM
   const opcoes = [
     {
       id: 'mensal',
-      nome: 'Pagamento mensal',
-      descricao: 'Cobrado todo mês, cancele quando quiser',
+      nome: 'Monthly payment',
+      descricao: 'Billed every month; cancel anytime',
       preco: '154.90',
-      sufixo: '/mês',
-      nota: 'Cobrado mensalmente',
-      cta: 'Assinar mensal',
+      sufixo: '/month',
+      nota: 'Billed monthly',
+      cta: 'Subscribe monthly',
       tab: 'mensal',
     },
     {
       id: 'anual',
-      nome: 'Pagamento anual',
-      descricao: 'Pague o ano todo de uma vez e economize',
+      nome: 'Annual payment',
+      descricao: 'Pay for the whole year at once and save',
       preco: '85.17',
-      sufixo: '/mês',
-      nota: 'R$ 1.022,04 cobrado uma vez por ano',
+      sufixo: '/month',
+      nota: '$1,022.04 billed once per year',
       desconto: '-45%',
-      cta: 'Assinar o ano todo',
+      cta: 'Subscribe annually',
       tab: 'anual',
       destaque: true,
     },
   ];
 
   const features = [
-    'Criação em lote com mais rapidez',
-    'Modo de alta qualidade ativado',
-    'Liberação de recursos premium',
-    '+1.8K de créditos por dia',
+    'Faster batch creation',
+    'High-quality mode enabled',
+    'Premium resource access',
+    '+1.8K credits per day',
   ];
 
   return (
@@ -63,7 +63,7 @@ export default function PremiumModal({ currentTab = 'anual', onClose }: PremiumM
           type="button"
           onClick={onClose}
           className={`absolute right-4 top-4 z-10 flex h-9 w-9 items-center justify-center rounded-full text-sm transition ${styles.closeButton}`}
-          aria-label="Fechar modal de planos"
+          aria-label="Close plans modal"
         >
           ✕
         </button>
@@ -74,11 +74,11 @@ export default function PremiumModal({ currentTab = 'anual', onClose }: PremiumM
             <BoltIcon /> Eikon.ai Premium
           </span>
           <h2 className={`relative mt-5 text-[26px] font-black leading-[1.1] tracking-tight md:text-3xl ${styles.heroTitle}`}>
-            Mais potência para criar,
-            <br className="hidden md:block" /> testar e evoluir personagens
+            More power to create,
+            <br className="hidden md:block" /> test, and evolve characters
           </h2>
           <p className={`relative mx-auto mt-3 max-w-xl text-sm md:text-[15px] ${styles.heroText}`}>
-            Escolha como prefere pagar. O acesso e os recursos são exatamente os mesmos.
+            Choose how you prefer to pay. Access and features are exactly the same.
           </p>
         </div>
 
@@ -90,7 +90,7 @@ export default function PremiumModal({ currentTab = 'anual', onClose }: PremiumM
             >
               {opcao.destaque && (
                 <span className={`absolute -top-3 left-1/2 -translate-x-1/2 rounded-full px-3 py-1 text-[10px] font-black uppercase tracking-[0.2em] ${styles.planTag}`}>
-                  Melhor valor
+                  Best value
                 </span>
               )}
 
@@ -104,7 +104,7 @@ export default function PremiumModal({ currentTab = 'anual', onClose }: PremiumM
                 <p className={`mb-4 text-xs ${styles.heroText}`}>{opcao.descricao}</p>
 
                 <div className="mb-2 flex items-baseline gap-1">
-                  <span className={`text-sm font-bold ${styles.priceLabel}`}>R$</span>
+                  <span className={`text-sm font-bold ${styles.priceLabel}`}>$</span>
                   <span className={`text-[38px] font-black leading-none tracking-tight ${styles.priceValue}`}>
                     {opcao.preco}
                   </span>

@@ -57,7 +57,8 @@ export interface CharacterbyId {
 
 // increment the number of views of the character's chat
 export interface views {
-  personagemId: number;
+  success: boolean;
+  views: number;
 }
 
 export interface Tag {

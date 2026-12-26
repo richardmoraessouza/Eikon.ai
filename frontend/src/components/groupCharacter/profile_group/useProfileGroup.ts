@@ -60,7 +60,7 @@ export function useProfileGroup(groupId: string | number) {
             .catch((error: unknown) => {
                 if (!isCurrent) return;
                 console.error('[ProfileGroup] Erro ao carregar o grupo:', error);
-                setLoadError(getErrorMessage(error, 'Não foi possível carregar os dados do grupo.'));
+                setLoadError(getErrorMessage(error, 'Could not load group data.'));
             })
             .finally(() => {
                 if (isCurrent) setIsLoading(false);
@@ -120,14 +120,14 @@ export function useProfileGroup(groupId: string | number) {
                 if (isCurrent) {
                     setGroupCreator({
                         userId: group.create_user,
-                        name: creator.nome || creator.username || 'Usuário do grupo',
+                        name: creator.nome || creator.username || 'Group user',
                         photo: creator.foto,
                     });
                 }
             })
             .catch((error: unknown) => {
                 console.error('[ProfileGroup] Erro ao carregar o criador do grupo:', error);
-                if (isCurrent) setGroupCreator({ userId: group.create_user, name: 'Usuário do grupo', photo: null });
+                if (isCurrent) setGroupCreator({ userId: group.create_user, name: 'Group user', photo: null });
             });
 
         return () => {
@@ -154,7 +154,7 @@ export function useProfileGroup(groupId: string | number) {
             .catch((error: unknown) => {
                 if (!isCurrent) return;
                 console.error('[ProfileGroup] Erro ao carregar mensagens:', error);
-                setMessageError('Não foi possível carregar as mensagens do grupo.');
+                setMessageError('Could not load group messages.');
             })
             .finally(() => {
                 if (isCurrent) setIsLoadingMessages(false);
@@ -265,7 +265,7 @@ export function useProfileGroup(groupId: string | number) {
             setReplyTo(null);
         } catch (error) {
             console.error('[ProfileGroup] Erro ao enviar mensagem:', error);
-            setMessageError(getErrorMessage(error, 'Não foi possível enviar a mensagem. Tente novamente.'));
+            setMessageError(getErrorMessage(error, 'Could not send the message. Try again.'));
         } finally {
             sendInFlightRef.current = false;
             setIsSending(false);
@@ -295,7 +295,7 @@ export function useProfileGroup(groupId: string | number) {
                 restored.splice(messageIndex, 0, message);
                 return restored;
             });
-            setMessageError(getErrorMessage(error, 'Não foi possível excluir a mensagem.'));
+            setMessageError(getErrorMessage(error, 'Could not delete the message.'));
         }
     }, [deleteGroupChatMessage, groupId, messages]);
 
@@ -316,7 +316,7 @@ export function useProfileGroup(groupId: string | number) {
                     item.id === message.id ? { ...item, pinned: message.pinned } : item
                 )
             );
-            setMessageError(getErrorMessage(error, 'Não foi possível alterar a fixação da mensagem.'));
+            setMessageError(getErrorMessage(error, 'Could not change the message pin.'));
         }
     }, [groupId, toggleGroupChatMessagePin]);
 

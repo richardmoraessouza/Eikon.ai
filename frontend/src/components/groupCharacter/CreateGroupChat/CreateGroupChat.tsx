@@ -22,7 +22,7 @@ const getCreateGroupErrorMessage = (error: unknown) => {
         if (typeof response?.data?.message === 'string') return response.data.message;
     }
 
-    return error instanceof Error ? error.message : 'Não foi possível criar o grupo. Tente novamente.';
+    return error instanceof Error ? error.message : 'Could not create the group. Try again.';
 };
 
 // Tracks the editable form fields for one character in the group.
@@ -36,6 +36,8 @@ type GroupCharacter = {
     rules: string;
     sourceCharacterPublicId?: string;
     profileImage?: string;
+    profileImageFile?: File;
+    profileImagePreview?: string;
     profileImageIsGroupCopy?: boolean;
 };
 
@@ -158,6 +160,41 @@ function CreateGroupForm({ editGroupId }: { editGroupId: string | null }) {
         event.target.value = '';
     };
 
+    const handleCharacterFotoUpload = (
+        characterId: number,
+        event: ChangeEvent<HTMLInputElement>
+    ) => {
+        const file = event.target.files?.[0];
+
+        if (!file) return;
+
+        if (!file.type.startsWith('image/')) {
+            setSubmitError('Select a valid image file.');
+            event.target.value = '';
+            return;
+        }
+
+        const reader = new FileReader();
+        reader.onload = () => {
+            setCharacters((current) =>
+                current.map((character) =>
+                    character.id === characterId
+                        ? {
+                            ...character,
+                            profileImageFile: file,
+                            profileImagePreview: typeof reader.result === 'string'
+                                ? reader.result
+                                : undefined,
+                        }
+                        : character
+                )
+            );
+        };
+        reader.readAsDataURL(file);
+        setSubmitError('');
+        event.target.value = '';
+    };
+
     // Add an empty character row while respecting the maximum group size.
     const addCharacter = () => {
         if (characters.length >= MAX_CHARACTERS) {
@@ -266,11 +303,13 @@ function CreateGroupForm({ editGroupId }: { editGroupId: string | null }) {
                     personality: character.personality.trim() || undefined,
                     backstory: character.backstory.trim() || undefined,
                     rules: character.rules.trim() || undefined,
-                    profile_image: character.sourceCharacterPublicId && character.profileImage
-                        ? character.profileImageIsGroupCopy
-                            ? character.profileImage
-                            : (await copyMidiaToGroup(character.profileImage)).publicUrl
-                        : character.profileImage?.trim() || undefined,
+                    profile_image: character.profileImageFile
+                        ? (await uploadMidia(character.profileImageFile, 'grupo')).publicUrl
+                        : character.sourceCharacterPublicId && character.profileImage
+                            ? character.profileImageIsGroupCopy
+                                ? character.profileImage
+                                : (await copyMidiaToGroup(character.profileImage)).publicUrl
+                            : character.profileImage?.trim() || undefined,
                     source_character_public_id: character.sourceCharacterPublicId,
                 }))),
             ]);
@@ -292,10 +331,10 @@ function CreateGroupForm({ editGroupId }: { editGroupId: string | null }) {
                 : await postGroupCharacter(groupPayload);
             setSubmitSuccess(
                 editGroupId
-                    ? `O grupo "${savedGroup.name_group}" foi atualizado com sucesso.`
-                    : `O grupo "${savedGroup.name_group}" foi criado com sucesso.`
+                    ? `The group "${savedGroup.name_group}" was updated successfully.`
+                    : `The group "${savedGroup.name_group}" was created successfully.`
             );
-            router.push(`/group/${savedGroup.id}`);
+            router.push(`/group/${savedGroup.public_id}`);
         } catch (error) {
             console.error('[CreateGroupChat] Erro ao criar grupo:', error);
             setSubmitError(getCreateGroupErrorMessage(error));
@@ -352,8 +391,8 @@ function CreateGroupForm({ editGroupId }: { editGroupId: string | null }) {
                     </div>
                     <div className={styles.formGroup}>
                         <label htmlFor="group-description">Description</label>
-                        <input id="group-description" type="text" maxLength={100} placeholder="Group description" value={groupDescription} onChange={(e) => setGroupDescription(e.target.value)} />
-                        <p className={styles.helperText}>{groupDescription.length}/100</p>
+                        <input id="group-description" type="text" maxLength={500} placeholder="Group description" value={groupDescription} onChange={(e) => setGroupDescription(e.target.value)} />
+                        <p className={styles.helperText}>{groupDescription.length}/500</p>
                     </div>
                     <div className={styles.formGroup}>
                         <label htmlFor="group-conversation-style">How does the group speak?</label>
@@ -391,7 +430,7 @@ function CreateGroupForm({ editGroupId }: { editGroupId: string | null }) {
                                         >
                                             <Image
                                                 className={styles.characterAvatar}
-                                                src={character.profileImage || '/image/semPerfil.jpg'}
+                                                src={character.profileImagePreview || character.profileImage || '/image/semPerfil.jpg'}
                                                 alt={`Photo of ${character.name || 'member'}`}
                                                 width={42}
                                                 height={42}
@@ -428,6 +467,34 @@ function CreateGroupForm({ editGroupId }: { editGroupId: string | null }) {
                                             role="region"
                                             aria-labelledby={`character-${character.id}-toggle`}
                                         >
+                                            <div className={`${styles.formGroup} ${styles.characterPhotoGroup}`}>
+                                                <label htmlFor={`character-${character.id}-photo`}>Profile photo</label>
+                                                <div className={styles.characterPhotoRow}>
+                                                    <Image
+                                                        className={styles.characterPhotoPreview}
+                                                        src={character.profileImagePreview || character.profileImage || '/image/semPerfil.jpg'}
+                                                        alt={`Profile photo of ${character.name || 'member'}`}
+                                                        width={72}
+                                                        height={72}
+                                                        unoptimized
+                                                    />
+                                                    <input
+                                                        id={`character-${character.id}-photo`}
+                                                        type="file"
+                                                        accept="image/*"
+                                                        onChange={(event) => handleCharacterFotoUpload(character.id, event)}
+                                                        className={styles.hiddenInput}
+                                                    />
+                                                    <button
+                                                        type="button"
+                                                        className={styles.characterPhotoButton}
+                                                        onClick={() => document.getElementById(`character-${character.id}-photo`)?.click()}
+                                                    >
+                                                        <FiEdit2 size={15} />
+                                                        Change photo
+                                                    </button>
+                                                </div>
+                                            </div>
                                             <div className={styles.formGroup}>
                                                 <label htmlFor={`character-${character.id}-name`}>Name</label>
                                                 <input

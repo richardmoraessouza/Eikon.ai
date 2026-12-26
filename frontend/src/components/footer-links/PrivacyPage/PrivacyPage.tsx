@@ -17,91 +17,91 @@ const PrivacyPage: React.FC = () => {
           role="button"
           tabIndex={0}
         >
-          <span>‹</span> Política de Privacidade da Eikon.ai
+          <span>‹</span> Eikon.ai Privacy Policy
         </div>
 
-        <h1>Política de Privacidade</h1>
+        <h1>Privacy Policy</h1>
         
         <section>
-          <h2>1. Introdução</h2>
+          <h2>1. Introduction</h2>
           <p>
-            A privacidade de nossos usuários é de extrema importância. Esta Política de Privacidade explica detalhadamente como coletamos, 
-            processamos e protegemos suas informações de identificação e atividade ao interagir com a plataforma Eikon.ai.
+            Our users' privacy is extremely important. This Privacy Policy explains in detail how we collect,
+            process, and protect your identifying and activity information when you interact with the Eikon.ai platform.
           </p>
         </section>
 
         <section>
-          <h2>2. Coleta de Dados</h2>
-          <p>Coletamos e processamos os seguintes tipos de dados de forma estrita para o funcionamento da plataforma:</p>
+          <h2>2. Data Collection</h2>
+          <p>We collect and process the following types of data strictly for the platform's operation:</p>
           <ul>
-            <li><strong>Dados de Conta:</strong> Nome, endereço de email, e tokens/senhas de autenticação criptografados;</li>
-            <li><strong>Dados de Sessão:</strong> Identificadores e cookies essenciais de validação e privacidade de segurança;</li>
-            <li><strong>Dados de Chat:</strong> Históricos de conversação e mensagens processadas por nossos sistemas de linguagem;</li>
-            <li><strong>Dados de Navegação:</strong> Registro analítico de interações, páginas visitadas e tempos de resposta do sistema;</li>
-            <li><strong>Dados de Dispositivo:</strong> Endereços IP mapeados para auditoria de segurança, tipo de navegador e dados do sistema operacional.</li>
+            <li><strong>Account Data:</strong> Name, email address, and encrypted authentication tokens/passwords;</li>
+            <li><strong>Session Data:</strong> Essential validation and security-privacy identifiers and cookies;</li>
+            <li><strong>Chat Data:</strong> Conversation histories and messages processed by our language systems;</li>
+            <li><strong>Navigation Data:</strong> Analytics records of interactions, pages visited, and system response times;</li>
+            <li><strong>Device Data:</strong> IP addresses mapped for security auditing, browser type, and operating-system data.</li>
           </ul>
         </section>
 
         <section>
-          <h2>3. Uso de Dados</h2>
-          <p>Seus dados são aplicados exclusivamente para:</p>
+          <h2>3. Data Use</h2>
+          <p>Your data is used exclusively to:</p>
           <ul>
-            <li>Fornecer, sustentar e aprimorar os recursos de processamento da plataforma;</li>
-            <li>Assegurar a integridade e proteção das contas e sessões ativas contra acessos maliciosos;</li>
-            <li>Processar de forma otimizada as requisições de mensagens enviadas aos nossos modelos de IA;</li>
-            <li>Analisar logs gerais de performance operacional do sistema;</li>
-            <li>Comunicar atualizações críticas ou alterações em nossas diretrizes legais.</li>
+            <li>Provide, maintain, and improve the platform's processing features;</li>
+            <li>Ensure the integrity and protection of active accounts and sessions against unauthorized access;</li>
+            <li>Efficiently process message requests sent to our AI models;</li>
+            <li>Analyze general system performance logs;</li>
+            <li>Communicate critical updates or changes to our legal guidelines.</li>
           </ul>
         </section>
 
         <section>
-          <h2>4. Cookies e Identificadores Locais</h2>
+          <h2>4. Cookies and Local Identifiers</h2>
           <p>
-            Utilizamos identificadores divididos em duas categorias claras: <strong>essenciais</strong> (mecanismos nativos estritamente necessários para manter você autenticado e proteger as requisições contra ataques Cross-Site) e <strong>analíticos</strong> (dados de navegação opcionais e anônimos). Você pode revisar e ajustar essas permissões a qualquer momento através das preferências do seu navegador.
+            We use identifiers divided into two clear categories: <strong>essential</strong> (native mechanisms strictly necessary to keep you authenticated and protect requests against cross-site attacks) and <strong>analytics</strong> (optional and anonymous navigation data). You can review and adjust these permissions at any time through your browser preferences.
           </p>
         </section>
 
         <section>
-          <h2>5. Compartilhamento de Informações</h2>
+          <h2>5. Information Sharing</h2>
           <p>
-            A Eikon.ai adota uma política rigorosa de não comercialização de dados. Seus dados pessoais não são transferidos para terceiros, exceto sob as seguintes condições restritas:
+            Eikon.ai follows a strict policy of not selling data. Your personal data is not transferred to third parties, except under the following restricted conditions:
           </p>
           <ul>
-            <li>Provedores de infraestrutura técnica (banco de dados e hospedagem de servidores) operando sob contratos rígidos de confidencialidade;</li>
-            <li>Cumprimento estrito de obrigações ou requisições legais emitidas por autoridades competentes;</li>
-            <li>Casos explícitos de auditoria de segurança para resguardar a integridade física ou digital da plataforma.</li>
+            <li>Technical infrastructure providers (database and server hosting) operating under strict confidentiality contracts;</li>
+            <li>Strict compliance with legal obligations or requests issued by competent authorities;</li>
+            <li>Explicit security-audit cases to protect the platform's physical or digital integrity.</li>
           </ul>
         </section>
 
         <section>
-          <h2>6. Infraestrutura de Segurança</h2>
+          <h2>6. Security Infrastructure</h2>
           <p>
-            Implementamos camadas contínuas de proteção cibernética. Todas as conexões utilizam criptografia de transporte TLS/HTTPS, armazenamento seguro de sessões através de cookies configurados como HTTP-only (evitando interceptações via scripts maliciosos de terceiros) e estratégias validadas de prevenção contra CSRF.
+            We implement continuous cybersecurity protections. All connections use TLS/HTTPS transport encryption, secure session storage through HTTP-only cookies (preventing interception by third-party malicious scripts), and validated CSRF-prevention strategies.
           </p>
         </section>
 
         <section>
-          <h2>7. Período de Retenção de Dados</h2>
+          <h2>7. Data Retention Period</h2>
           <p>
-            As sessões de conversação e dados vinculados à conta permanecem armazenados unicamente enquanto o seu cadastro constar ativo na plataforma. Caso você decida solicitar o encerramento definitivo da sua conta, os dados pessoais e históricos associados serão completamente purgados do nosso banco de dados em até 30 dias.
+            Conversation sessions and account-linked data remain stored only while your registration is active on the platform. If you request permanent account closure, your personal data and associated history will be completely purged from our database within 30 days.
           </p>
         </section>
 
         <section>
-          <h2>8. Direitos do Usuário</h2>
-          <p>Garantimos controle total sobre os seus dados, assegurando o direito de:</p>
+          <h2>8. User Rights</h2>
+          <p>We guarantee full control over your data, including the right to:</p>
           <ul>
-            <li>Confirmar e visualizar a existência do processamento de seus dados pessoais;</li>
-            <li>Corrigir registros que porventura estejam desatualizados ou incompletos;</li>
-            <li>Requerer a eliminação permanente e total de suas informações de identificação;</li>
-            <li>Revogar consentimentos concedidos anteriormente com efeito imediato.</li>
+            <li>Confirm and view whether your personal data is being processed;</li>
+            <li>Correct records that may be outdated or incomplete;</li>
+            <li>Request permanent and complete deletion of your identifying information;</li>
+            <li>Withdraw previously granted consent with immediate effect.</li>
           </ul>
         </section>
 
         {/* Última atualização e Rodapé juntos lá embaixo igual ao Terms */}
         <footer className={styles.footer}>
-          <p className={styles.lastUpdated}>Última atualização: 19 de junho de 2026</p>
-          <p>© {new Date().getFullYear()} Eikon.ai — Todos os direitos reservados.</p>
+          <p className={styles.lastUpdated}>Last updated: June 19, 2026</p>
+          <p>© {new Date().getFullYear()} Eikon.ai — All rights reserved.</p>
         </footer>
       </div>
     </div>

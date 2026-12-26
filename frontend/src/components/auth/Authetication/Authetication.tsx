@@ -83,7 +83,7 @@ function Authentication({ verificar }: SituacaoProps) {
                 }
             } catch (err) {
                 if (axios.isAxiosError(err) && err.response?.status === 404) {
-                    if (condicaoUsuario) setLoginErro("Ops! Parece que você ainda não tem uma conta.");
+                    if (condicaoUsuario) setLoginErro("Oops! It looks like you don't have an account yet.");
                 } else {
                     console.error("Erro ao buscar usuário", err);
                 }
@@ -103,9 +103,9 @@ function Authentication({ verificar }: SituacaoProps) {
     // Valida o formato do username (usado tanto ao digitar quanto antes de enviar)
     const validarUsername = (value: string): string => {
         if (value.length === 0) return '';
-        if (value.length < USERNAME_MIN) return `O username precisa ter pelo menos ${USERNAME_MIN} caracteres.`;
-        if (value.length > USERNAME_MAX) return `O username pode ter no máximo ${USERNAME_MAX} caracteres.`;
-        if (!USERNAME_REGEX.test(value)) return 'Use apenas letras, números, ponto (.) e underscore (_) — sem espaços.';
+        if (value.length < USERNAME_MIN) return `Your username must have at least ${USERNAME_MIN} characters.`;
+        if (value.length > USERNAME_MAX) return `Your username can have at most ${USERNAME_MAX} characters.`;
+        if (!USERNAME_REGEX.test(value)) return 'Use only letters, numbers, periods (.), and underscores (_) — no spaces.';
         return '';
     };
 
@@ -123,7 +123,7 @@ function Authentication({ verificar }: SituacaoProps) {
         if (!file) return;
 
         if (!file.type.startsWith('image/')) {
-            setLoginErro('Selecione um arquivo de imagem válido.');
+            setLoginErro('Select a valid image file.');
             e.target.value = '';
             return;
         }
@@ -134,7 +134,7 @@ function Authentication({ verificar }: SituacaoProps) {
             const { publicUrl } = await uploadMidia(file, 'usuario');
             setImgPerfil(publicUrl);
         } catch (err: any) {
-            const mensagemErro = err?.message || 'Não foi possível enviar a imagem para o Supabase.';
+            const mensagemErro = err?.message || 'Could not upload the image to Supabase.';
             setLoginErro(mensagemErro);
         } finally {
             setSubindoFoto(false);
@@ -147,7 +147,7 @@ function Authentication({ verificar }: SituacaoProps) {
         setLoginErro('');
 
         if (!googleCredential) {
-            setLoginErro("É necessário concluir o login com o Google antes de continuar.");
+            setLoginErro("You must finish signing in with Google before continuing.");
             return;
         }
 
@@ -200,10 +200,10 @@ function Authentication({ verificar }: SituacaoProps) {
             }
         } catch (err: any) {
             console.error("Erro detalhado:", err.response?.data || err.message);
-            const mensagemErro = err.response?.data?.error || "Erro na autenticação.";
+            const mensagemErro = err.response?.data?.error || "Authentication error.";
             setLoginErro(mensagemErro);
             if (mensagemErro.includes('username')) {
-                setUsernameErro('Esse username já existe. Escolha outro.');
+                setUsernameErro('That username already exists. Choose another.');
             }
         }
     };
@@ -222,8 +222,8 @@ function Authentication({ verificar }: SituacaoProps) {
                     </div>
 
                     <div className={styles.authHeadline}>
-                        <h1 className='text-center'>Bem-vindo de volta</h1>
-                        <p className='text-center'>Entre com sua conta Google para continuar criando personagens.</p>
+                        <h1 className='text-center'>Welcome back</h1>
+                        <p className='text-center'>Sign in with your Google account to continue creating characters.</p>
                     </div>
 
                     <div className={styles.authDivider} />
@@ -234,19 +234,19 @@ function Authentication({ verificar }: SituacaoProps) {
 
                     <div className={styles.authFooter}>
                         <p className={styles.authPrivacy}>
-                            Ao entrar, você concorda com nossos{' '}
-                            <Link href="/terms">termos</Link> e{' '}
-                            <Link href="/privacy">política de privacidade</Link>.
+                            By signing in, you agree to our{' '}
+                            <Link href="/terms">terms</Link> and{' '}
+                            <Link href="/privacy">privacy policy</Link>.
                         </p>
                         <div className={styles.authDividerRow}>
                             <span className={styles.authDividerLine} />
-                            <span className={styles.authDividerText}>ou</span>
+                            <span className={styles.authDividerText}>or</span>
                             <span className={styles.authDividerLine} />
                         </div>
                         <p className={styles.authSwitch}>
                             {condicaoUsuario
-                                ? <>Não tem conta? <Link href="/register">Cadastrar</Link></>
-                                : <>Já tem conta? <Link href="/login">Entrar</Link></>
+                                ? <>Don't have an account? <Link href="/register">Sign up</Link></>
+                                : <>Already have an account? <Link href="/login">Sign in</Link></>
                             }
                         </p>
                     </div>
@@ -256,18 +256,18 @@ function Authentication({ verificar }: SituacaoProps) {
             {gmail && (
                 <div className={styles.authCard}>
                     <div className={styles.authHeadline}>
-                        <h1 className='text-center'>{condicaoUsuario ? 'Confirmar entrada' : 'Criar conta'}</h1>
-                        <p className='text-center'>Confirme seus dados para {condicaoUsuario ? 'entrar' : 'criar sua conta'}.</p>
+                        <h1 className='text-center'>{condicaoUsuario ? 'Confirm sign-in' : 'Create account'}</h1>
+                        <p className='text-center'>Confirm your details to {condicaoUsuario ? 'sign in' : 'create your account'}.</p>
                     </div>
 
                     <div className={styles.avatarWrap}>
                         <div className={styles.avatarRel}>
-                            <SafeImage src={imgPerfil || '/image/semPerfil.jpg'} alt="Foto de perfil" className={styles.avatarImg} width={100} height={100} />
+                            <SafeImage src={imgPerfil || '/image/semPerfil.jpg'} alt="Profile photo" className={styles.avatarImg} width={100} height={100} />
                             {getFrameImagePath(dados?.frame) && (
                                 <Image src={getFrameImagePath(dados?.frame)!} alt="Frame" className={styles.avatarFrame} width={100} height={100} />
                             )}
                             <div className={styles.avatarEdit}>
-                                <label htmlFor="foto" title="Alterar foto" style={{ cursor: 'pointer', margin: 0 }}>
+                                <label htmlFor="foto" title="Change photo" style={{ cursor: 'pointer', margin: 0 }}>
                                     <i className="fa-solid fa-pen" style={{ fontSize: '11px' }}></i>
                                 </label>
                                 <input
@@ -299,7 +299,7 @@ function Authentication({ verificar }: SituacaoProps) {
                                 disabled={condicaoUsuario}
                                 value={username}
                                 onChange={(e) => handleUsernameChange(e.target.value)}
-                                placeholder="Nome"
+                                placeholder="Name"
                                 maxLength={USERNAME_MAX}
                                 autoCapitalize="none"
                                 autoCorrect="off"
@@ -318,12 +318,12 @@ function Authentication({ verificar }: SituacaoProps) {
                                 required
                                 disabled
                                 value={gmail}
-                                placeholder="seu@gmail.com"
+                                placeholder="you@gmail.com"
                             />
                         </div>
 
                         <button type="submit" className={styles.submitBtn} disabled={!condicaoUsuario && (!!usernameErro || subindoFoto)}>
-                            {subindoFoto ? 'Enviando foto...' : (condicaoUsuario ? 'Entrar' : 'Cadastrar')}
+                            {subindoFoto ? 'Uploading photo...' : (condicaoUsuario ? 'Sign in' : 'Sign up')}
                         </button>
                     </form>
 
@@ -331,8 +331,8 @@ function Authentication({ verificar }: SituacaoProps) {
 
                     <p className={styles.authSwitch}>
                         {condicaoUsuario
-                            ? <>Não tem conta? <strong><Link href="/register">Cadastrar</Link></strong></>
-                            : <>Já tem conta? <strong><Link href="/login">Entrar</Link></strong></>
+                            ? <>Don't have an account? <strong><Link href="/register">Sign up</Link></strong></>
+                            : <>Already have an account? <strong><Link href="/login">Sign in</Link></strong></>
                         }
                     </p>
                 </div>

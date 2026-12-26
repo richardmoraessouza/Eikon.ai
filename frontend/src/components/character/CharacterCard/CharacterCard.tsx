@@ -20,9 +20,9 @@ interface CharacterCardProps {
 type CharacterComVisibilidade = ProfileCharacter & { publico?: boolean; is_public?: boolean };
 
 const EMPTY_MESSAGES: Record<CharacterCardProps["type"], string> = {
-  "meus-personagens": "Você ainda não criou nenhum personagem.",
-  favoritos: "Nenhum personagem favoritado.",
-  recentes: "Nenhum personagem visualizado recentemente."
+  "meus-personagens": "You haven't created any characters yet.",
+  favoritos: "No favorite characters.",
+  recentes: "No recently viewed characters."
 };
 
 const SKELETON_COUNT = 4;
@@ -153,15 +153,15 @@ function CharacterCard({ type, abaAtiva, usuarioId: externalUsuarioId, hideFavor
         "status" in err.response &&
         err.response.status === 401
       ) router.replace("/login");
-      setActionError("Não foi possível alterar a privacidade do personagem. Tente novamente.");
+      setActionError("Could not change the character's privacy. Try again.");
     }
   };
 
   const handleDelete = async (p: CharacterComVisibilidade) => {
     if (!requireAuth()) return;
-    if (!window.confirm(`Tem certeza que deseja excluir "${p.nome}"? Essa ação não pode ser desfeita.`)) return;
+    if (!window.confirm(`Are you sure you want to delete "${p.nome}"? This action cannot be undone.`)) return;
     if (!p.public_id) {
-      setActionError("Não foi possível identificar o personagem para exclusão.");
+      setActionError("Could not identify the character to delete.");
       return;
     }
 
@@ -172,7 +172,7 @@ function CharacterCard({ type, abaAtiva, usuarioId: externalUsuarioId, hideFavor
       setOpenMenuId(null);
     } catch (error) {
       console.error("Falha ao excluir personagem:", error);
-      setActionError("Não foi possível excluir o personagem. Tente novamente.");
+      setActionError("Could not delete the character. Try again.");
     }
   };
 
@@ -182,7 +182,7 @@ function CharacterCard({ type, abaAtiva, usuarioId: externalUsuarioId, hideFavor
 
   if (loading) {
     return (
-      <article className={styles.loadingWrapper} aria-busy="true" aria-label="Carregando personagens">
+      <article className={styles.loadingWrapper} aria-busy="true" aria-label="Loading characters">
         {Array.from({ length: SKELETON_COUNT }).map((_, index) => (
           <div key={index} className={styles.skeletonCard}>
             <div className={styles.skeletonAvatar} />
@@ -216,7 +216,7 @@ function CharacterCard({ type, abaAtiva, usuarioId: externalUsuarioId, hideFavor
         const menuOpen = openMenuId === menuKey;
         const canEdit = isOwnProfile && type === "meus-personagens";
         const publico = isPublicoPersonagem(p);
-        const characterName = typeof p.nome === "string" && p.nome.trim() ? p.nome.trim() : "Foto do personagem";
+        const characterName = typeof p.nome === "string" && p.nome.trim() ? p.nome.trim() : "Character photo";
 
         return (
           <div
@@ -248,7 +248,7 @@ function CharacterCard({ type, abaAtiva, usuarioId: externalUsuarioId, hideFavor
 
             <div className={styles.content}>
               <h3 className={styles.cardTitle}>{p.nome}</h3>
-              <p className={styles.cardBio}>{p.bio || "Sem bio para este personagem."}</p>
+              <p className={styles.cardBio}>{p.bio || "No bio for this character."}</p>
               <div className={styles.metadata}>
                 <span className={styles.metadataItem}>
                   <FiMessageSquare size={12} aria-hidden="true" />
@@ -272,7 +272,7 @@ function CharacterCard({ type, abaAtiva, usuarioId: externalUsuarioId, hideFavor
                   <button
                     type="button"
                     className={styles.actionBtn}
-                    aria-label={`Opções de ${p.nome}`}
+                    aria-label={`Options for ${p.nome}`}
                     aria-expanded={menuOpen}
                     onClick={(e) => {
                       e.stopPropagation();
@@ -295,7 +295,7 @@ function CharacterCard({ type, abaAtiva, usuarioId: externalUsuarioId, hideFavor
                         }}
                       >
                         <FiEdit2 size={14} />
-                        Editar
+                        Edit
                       </button>
 
                       <button
@@ -309,7 +309,7 @@ function CharacterCard({ type, abaAtiva, usuarioId: externalUsuarioId, hideFavor
                         }}
                       >
                         {publico ? <FiLock size={14} /> : <FiGlobe size={14} />}
-                        {publico ? "Tornar privado" : "Tornar público"}
+                        {publico ? "Make private" : "Make public"}
                       </button>
                       <button
                         type="button"
@@ -321,7 +321,7 @@ function CharacterCard({ type, abaAtiva, usuarioId: externalUsuarioId, hideFavor
                         }}
                       >
                         <FiTrash2 size={14} />
-                        Excluir
+                        Delete
                       </button>
                     </div>
                   )}

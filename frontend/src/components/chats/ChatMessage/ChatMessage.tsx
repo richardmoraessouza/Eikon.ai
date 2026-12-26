@@ -20,6 +20,7 @@ interface ChatMessageProps {
   onDelete: (msg: ChatMessageType) => void;
   onPin: (msg: ChatMessageType) => void;
   enableActions?: boolean;
+  enableReplyOnly?: boolean;
 }
 
 export function ChatMessage({
@@ -31,6 +32,7 @@ export function ChatMessage({
   onDelete,
   onPin,
   enableActions = true,
+  enableReplyOnly = false,
 }: ChatMessageProps) {
   const [menuOpen, setMenuOpen] = useState(false);
   const [menuPos, setMenuPos] = useState<{ top: number; left: number } | null>(null);
@@ -138,7 +140,9 @@ export function ChatMessage({
             {msg.quote && (
               <div className={styles.quoteBubble}>
                 <span className={styles.quoteBubbleLabel}>
-                  {msg.quote.sender === 'user' ? 'You' : characterName}
+                  {msg.quote.sender === 'user'
+                    ? 'You'
+                    : (msg.quote.authorName || characterName)}
                 </span>
                 <span className={styles.quoteBubbleText}>{msg.quote.text}</span>
               </div>
@@ -182,15 +186,19 @@ export function ChatMessage({
           <button className={styles.contextMenuItem} onClick={handleReply}>
             <FiCornerUpLeft size={15} /> Responder
           </button>
-          <button className={styles.contextMenuItem} onClick={handleCopy}>
-            <FiCopy size={15} /> Copiar
-          </button>
-          <button className={styles.contextMenuItem} onClick={handlePin}>
-            <BsPin size={15} /> {msg.pinned ? 'Desafixar' : 'Fixar'}
-          </button>
-          <button className={`${styles.contextMenuItem} ${styles.contextMenuItemDanger}`} onClick={handleDelete}>
-            <FiTrash2 size={15} /> Deletar
-          </button>
+          {!enableReplyOnly && (
+            <>
+              <button className={styles.contextMenuItem} onClick={handleCopy}>
+                <FiCopy size={15} /> Copiar
+              </button>
+              <button className={styles.contextMenuItem} onClick={handlePin}>
+                <BsPin size={15} /> {msg.pinned ? 'Desafixar' : 'Fixar'}
+              </button>
+              <button className={`${styles.contextMenuItem} ${styles.contextMenuItemDanger}`} onClick={handleDelete}>
+                <FiTrash2 size={15} /> Deletar
+              </button>
+            </>
+          )}
         </div>
       )}
     </article>

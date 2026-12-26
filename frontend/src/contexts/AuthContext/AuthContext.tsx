@@ -147,7 +147,11 @@ export const AuthProvider: React.FC<AuthProviderProps> = ({ children }) => {
     const logout = async () => {
         const clearClientAuthState = () => {
             clearCurrentAuthToken();
+            const savedTheme = localStorage.getItem('appTheme');
             localStorage.clear();
+            if (savedTheme) {
+                localStorage.setItem('appTheme', savedTheme);
+            }
             sessionStorage.clear();
             document.cookie = 'token=; expires=Thu, 01 Jan 1970 00:00:00 UTC; path=/;';
 

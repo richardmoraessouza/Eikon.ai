@@ -5,6 +5,7 @@ import "@/styles/themes.css";
 import { AuthProvider } from "@/contexts/AuthContext/AuthContext";
 import { GoogleOAuthProvider } from "@react-oauth/google";
 import { setupAxiosInterceptors } from "@/config/axiosConfig";
+import { useTheme } from "@/hooks/useTheme/useTheme";
 
 setupAxiosInterceptors();
 
@@ -21,6 +22,8 @@ export default function RootLayout({
 }: {
   children: React.ReactNode;
 }) {
+  useTheme();
+
   return (
     <html lang="en">
       <body>

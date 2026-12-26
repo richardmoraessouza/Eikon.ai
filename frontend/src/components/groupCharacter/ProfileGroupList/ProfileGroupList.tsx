@@ -27,7 +27,7 @@ const emptyMessages = {
 
 // Display groups from profile APIs and navigate to group chat rather than solo-character chat.
 export default function ProfileGroupList({ userId, kind }: ProfileGroupListProps) {
-  const { usuarioId, token } = useAuth();
+  const { usuarioId } = useAuth();
   const router = useRouter();
   const [loadedResult, setLoadedResult] = useState<{
     key: string;
@@ -97,7 +97,7 @@ export default function ProfileGroupList({ userId, kind }: ProfileGroupListProps
   }
 
   const handleTogglePrivacy = async (groupId: number) => {
-    if (!token || !usuarioId) {
+    if (!canManageGroups) {
       router.replace("/login");
       return;
     }
@@ -115,7 +115,7 @@ export default function ProfileGroupList({ userId, kind }: ProfileGroupListProps
   };
 
   const handleDelete = async (groupId: number, groupName: string) => {
-    if (!token || !usuarioId) {
+    if (!canManageGroups) {
       router.replace("/login");
       return;
     }

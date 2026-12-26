@@ -101,11 +101,12 @@ export const getGroupChatMessagesService = async (
 // Submit a group message and return its generated character responses.
 export const sendGroupChatMessageService = async (
     groupId: string | number,
-    message: string
+    message: string,
+    replyToId?: number | null
 ): Promise<SendGroupChatMessageResponse> => {
     const response = await axios.post<SendGroupChatMessageResponse>(
         `${API_URL}/group-chat/${groupId}/messages`,
-        { message }
+        { message, reply_to_id: replyToId ?? null }
     );
     return response.data;
 };

@@ -5,9 +5,15 @@ import { useAuth } from '@/contexts/AuthContext/AuthContext';
 import { useGroupCharacter } from '@/hooks/useGroupCharacter/useGroupCharacter';
 import { searchCharacterById } from '@/services/characters/characters';
 import { getMiniProfileService } from '@/services/users/userService';
-import type { ChatMessage } from '@/types/chat/chat';
+import type { ChatMessage, ReplyQuote } from '@/types/chat/chat';
 import type { GroupCharacter, GroupChat } from '@/types/groupCharacter/groupCharacter';
-import { getErrorMessage, toChatMessage } from './profile_group.utils';
+import {
+    getErrorMessage,
+    getStoredGroupQuotes,
+    storeGroupQuote,
+    toChatMessage,
+    toChatMessages,
+} from './profile_group.utils';
 
 export function useProfileGroup(groupId: string | number) {
     const { getGroupCharacter, getGroupChatMessages, sendGroupChatMessage } = useGroupCharacter();
@@ -25,11 +31,13 @@ export function useProfileGroup(groupId: string | number) {
     const [isProfileOpen, setIsProfileOpen] = useState(false);
     const [messages, setMessages] = useState<ChatMessage[]>([]);
     const [message, setMessage] = useState('');
+    const [replyTo, setReplyTo] = useState<ReplyQuote | null>(null);
     const [isLoadingMessages, setIsLoadingMessages] = useState(true);
     const [isSending, setIsSending] = useState(false);
     const [messageError, setMessageError] = useState('');
     const messageListRef = useRef<HTMLElement | null>(null);
     const requestedSourcePhotosRef = useRef(new Set<string>());
+    const sendInFlightRef = useRef(false);
 
     useEffect(() => {
         let isCurrent = true;
@@ -121,7 +129,16 @@ export function useProfileGroup(groupId: string | number) {
 
         getGroupChatMessages(groupId)
             .then((result) => {
-                if (isCurrent) setMessages(result.map(toChatMessage));
+                if (isCurrent) {
+                    const storedQuotes = getStoredGroupQuotes(groupId);
+                    setMessages(
+                        toChatMessages(result).map((message) =>
+                            storedQuotes[message.id]
+                                ? { ...message, quote: storedQuotes[message.id] }
+                                : message
+                        )
+                    );
+                }
             })
             .catch((error: unknown) => {
                 if (!isCurrent) return;
@@ -157,25 +174,48 @@ export function useProfileGroup(groupId: string | number) {
 
     const handleSendMessage = useCallback(async () => {
         const trimmedMessage = message.trim();
-        if (!trimmedMessage || isSending) return;
+        if (!trimmedMessage || isSending || sendInFlightRef.current) return;
 
+        sendInFlightRef.current = true;
         setIsSending(true);
         setMessageError('');
         try {
-            const result = await sendGroupChatMessage(groupId, trimmedMessage);
+            const result = await sendGroupChatMessage(groupId, trimmedMessage, replyTo?.id);
+            const userChatMessage = toChatMessage(result.userMessage);
+            if (replyTo) {
+                userChatMessage.quote = {
+                    sender: replyTo.sender,
+                    text: replyTo.text,
+                    authorName: replyTo.authorName,
+                };
+                storeGroupQuote(groupId, userChatMessage.id, userChatMessage.quote);
+            }
+            const replyQuote = {
+                sender: userChatMessage.sender,
+                text: userChatMessage.text,
+            };
+            const replyMessages = result.replies.map((reply) => ({
+                ...toChatMessage(reply),
+                quote: replyQuote,
+            }));
+            replyMessages.forEach((replyMessage) =>
+                storeGroupQuote(groupId, replyMessage.id, replyMessage.quote)
+            );
             setMessages((current) => [
                 ...current,
-                toChatMessage(result.userMessage),
-                ...result.replies.map(toChatMessage),
+                userChatMessage,
+                ...replyMessages,
             ]);
             setMessage('');
+            setReplyTo(null);
         } catch (error) {
             console.error('[ProfileGroup] Erro ao enviar mensagem:', error);
             setMessageError(getErrorMessage(error, 'Não foi possível enviar a mensagem. Tente novamente.'));
         } finally {
+            sendInFlightRef.current = false;
             setIsSending(false);
         }
-    }, [groupId, isSending, message, sendGroupChatMessage]);
+    }, [groupId, isSending, message, replyTo, sendGroupChatMessage]);
 
     const handleInputKeyPress = (event: ReactKeyboardEvent<HTMLInputElement>) => {
         if (event.key === 'Enter' && !event.shiftKey) {
@@ -208,6 +248,8 @@ export function useProfileGroup(groupId: string | number) {
         messageError,
         message,
         setMessage,
+        replyTo,
+        setReplyTo,
         isSending,
         isProfileOpen,
         setIsProfileOpen,

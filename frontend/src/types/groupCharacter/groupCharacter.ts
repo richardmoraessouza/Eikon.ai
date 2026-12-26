@@ -68,6 +68,10 @@ export interface GroupChatMessage {
   role: 'user' | 'model';
   sender_name: string | null;
   content: string;
+  reply_to_id?: number | null;
+  quoted_role?: 'user' | 'model' | null;
+  quoted_sender_name?: string | null;
+  quoted_content?: string | null;
   criado_em: string;
 }
 

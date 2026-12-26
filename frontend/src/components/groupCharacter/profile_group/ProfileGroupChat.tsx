@@ -4,7 +4,7 @@ import { FiUsers } from 'react-icons/fi';
 import { ChatInput } from '@/components/chats/ChatInput/ChatInput';
 import { ChatMessage } from '@/components/chats/ChatMessage/ChatMessage';
 import { ChatMessageSkeleton } from '@/components/chats/ChatMessage/ChatMessageSkeleton/ChatMessageSkeleton';
-import type { ChatMessage as ChatMessageType } from '@/types/chat/chat';
+import type { ChatMessage as ChatMessageType, ReplyQuote } from '@/types/chat/chat';
 import type { GroupCharacter, GroupChat } from '@/types/groupCharacter/groupCharacter';
 import styles from './profile_group.module.css';
 
@@ -16,11 +16,14 @@ type ProfileGroupChatProps = {
     messageError: string;
     messages: ChatMessageType[];
     message: string;
+    replyTo: ReplyQuote | null;
     isSending: boolean;
     messageListRef: RefObject<HTMLElement | null>;
     getCharacterPhoto: (character: GroupCharacter | undefined) => string;
     onMessageChange: (message: string) => void;
     onSend: () => void;
+    onReply: (message: ChatMessageType) => void;
+    onCancelReply: () => void;
     onKeyPress: (event: ReactKeyboardEvent<HTMLInputElement>) => void;
     onOpenDetails: () => void;
 };
@@ -33,11 +36,14 @@ export function ProfileGroupChat({
     messageError,
     messages,
     message,
+    replyTo,
     isSending,
     messageListRef,
     getCharacterPhoto,
     onMessageChange,
     onSend,
+    onReply,
+    onCancelReply,
     onKeyPress,
     onOpenDetails,
 }: ProfileGroupChatProps) {
@@ -89,10 +95,11 @@ export function ProfileGroupChat({
                                 msg={msg}
                                 characterName={messageCharacter?.name || group.name_group}
                                 characterPhoto={getCharacterPhoto(messageCharacter)}
-                                onReply={() => undefined}
+                                onReply={onReply}
                                 onDelete={() => undefined}
                                 onPin={() => undefined}
-                                enableActions={false}
+                                enableActions
+                                enableReplyOnly
                             />
                         );
                     })
@@ -119,12 +126,12 @@ export function ProfileGroupChat({
                 perfilAberto={isProfileOpen}
                 groupChat
                 isLoading={isSending}
-                replyTo={null}
+                replyTo={replyTo}
                 placeholder=" Digite uma mensagem"
                 onChange={onMessageChange}
                 onSend={onSend}
                 onKeyPress={onKeyPress}
-                onCancelReply={() => undefined}
+                onCancelReply={onCancelReply}
             />
         </>
     );

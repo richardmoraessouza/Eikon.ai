@@ -1,6 +1,6 @@
 "use client"; // Necessário por conta dos eventos de input (onChange, onKeyDown) e interações de botões
 
-import React, { useRef, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { FiSend, FiX, FiImage } from 'react-icons/fi';
 import type { ReplyQuote } from '../../../types/chat/chat';
 import { uploadMidia } from '../../../services/supabaseUpload';
@@ -37,7 +37,15 @@ export function ChatInput({
 }: ChatInputProps) {
   const [uploadStatus, setUploadStatus] = useState<string | null>(null);
   const fileInputRef = useRef<HTMLInputElement | null>(null);
+  const inputRef = useRef<HTMLInputElement | null>(null);
+  const wasLoadingRef = useRef(false);
 
+  useEffect(() => {
+    if (wasLoadingRef.current && !isLoading) {
+      inputRef.current?.focus();
+    }
+    wasLoadingRef.current = isLoading;
+  }, [isLoading]);
 
   return (
     <div
@@ -48,7 +56,9 @@ export function ChatInput({
         <div className={styles.quotePreviewInput}>
           <div className={styles.quotePreviewInputContent}>
             <span className={styles.quotePreviewInputLabel}>
-              {replyTo.sender === 'user' ? 'You' : characterName}
+              {replyTo.sender === 'user'
+                ? 'You'
+                : (replyTo.authorName || characterName)}
             </span>
             <span className={styles.quotePreviewInputText}>
               {replyTo.text}
@@ -62,6 +72,7 @@ export function ChatInput({
 
       <div style={{ display: 'flex', gap: '8px', alignItems: 'center' }}>
         <input
+          ref={inputRef}
           className={styles.mensagem}
           type="text"
           value={message}

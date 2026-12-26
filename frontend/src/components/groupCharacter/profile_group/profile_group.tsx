@@ -22,6 +22,8 @@ function ProfileGroupContent({ groupId }: ProfileGroupProps) {
         messageError,
         message,
         setMessage,
+        replyTo,
+        setReplyTo,
         isSending,
         isProfileOpen,
         setIsProfileOpen,
@@ -64,11 +66,19 @@ function ProfileGroupContent({ groupId }: ProfileGroupProps) {
                         messageError={messageError}
                         messages={messages}
                         message={message}
+                        replyTo={replyTo}
                         isSending={isSending}
                         messageListRef={messageListRef}
                         getCharacterPhoto={getCharacterPhoto}
                         onMessageChange={setMessage}
                         onSend={() => void handleSendMessage()}
+                        onReply={(msg) => setReplyTo({
+                            sender: msg.sender,
+                            text: msg.text,
+                            id: msg.id,
+                            authorName: msg.authorName,
+                        })}
+                        onCancelReply={() => setReplyTo(null)}
                         onKeyPress={handleInputKeyPress}
                         onOpenDetails={openDetails}
                     />

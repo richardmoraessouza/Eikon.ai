@@ -17,6 +17,7 @@ export interface ReplyQuote {
   sender: 'user' | 'model'; 
   text: string;
   id?: number; 
+  authorName?: string;
 }
 
 export interface ChatMessage {
@@ -29,6 +30,7 @@ export interface ChatMessage {
   quote?: {
     sender: 'user' | 'model';
     text: string;
+    authorName?: string;
   };
   authorName?: string;
 }

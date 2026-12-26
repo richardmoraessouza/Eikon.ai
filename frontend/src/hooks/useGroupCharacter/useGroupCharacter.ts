@@ -48,8 +48,12 @@ export function useGroupCharacter() {
 
     // Send a group message and receive the stored user message plus character replies.
     const sendGroupChatMessage = useCallback(
-        async (groupId: string | number, message: string): Promise<SendGroupChatMessageResponse> => {
-            return await sendGroupChatMessageService(groupId, message);
+        async (
+            groupId: string | number,
+            message: string,
+            replyToId?: number | null
+        ): Promise<SendGroupChatMessageResponse> => {
+            return await sendGroupChatMessageService(groupId, message, replyToId);
         },
         []
     );

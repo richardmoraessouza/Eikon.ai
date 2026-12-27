@@ -39,7 +39,6 @@ function CreateCharacter() {
     const [descricao, setDescricao] = useState('');
     const [obra, setObra] = useState('');
     const [tipo_personagem, setTipo_personagem] = useState('person');
-    const [aparencia, setAparencia] = useState('');
     const [gostos, setGostos] = useState('');
     const [desgostos, setDesgostos] = useState('');
     const [objetivos, setObjetivos] = useState('');
@@ -69,45 +68,13 @@ function CreateCharacter() {
             ? params.id[0]
             : null;
 
-    // Substitui location.state — lê do localStorage como fallback ou usa a rota dinâmica /character/[id]
-    const [modoEdicao, setModoEdicao] = useState(false);
-    const [personagemIdentifier, setPersonagemIdentifier] = useState<string | null>(null);
+    const modoEdicao = Boolean(routeCharacterId);
+    const personagemIdentifier = routeCharacterId;
+    const [personagemDatabaseId, setPersonagemDatabaseId] = useState<number | null>(null);
 
     useEffect(() => {
-        if (routeCharacterId) {
-            setModoEdicao(true);
-            setPersonagemIdentifier(routeCharacterId);
-            return;
-        }
-
-        const raw = localStorage.getItem("editarPersonagem");
-        if (raw) {
-            try {
-                const data = JSON.parse(raw);
-                if (data?.editar && data?.personagem) {
-                    setModoEdicao(true);
-
-                    const personagem = data.personagem;
-                    const identifier = typeof personagem?.public_id === 'string' && personagem.public_id.trim()
-                        ? personagem.public_id
-                        : personagem?.id != null
-                            ? String(personagem.id)
-                            : null;
-                    setPersonagemIdentifier(identifier);
-
-                    if (personagem?.tipo_personagem) {
-                        setTipo_personagem(normalizarTipoPersonagem(personagem.tipo_personagem));
-                    }
-
-                    if (typeof personagem?.is_public === 'boolean') {
-                        setIsPublic(personagem.is_public);
-                    } else if (typeof personagem?.publico === 'boolean') {
-                        setIsPublic(personagem.publico);
-                    }
-                }
-            } catch {
-                // ignorar erro de parse
-            }
+        if (!routeCharacterId) {
+            localStorage.removeItem("editarPersonagem");
         }
     }, [routeCharacterId]);
 
@@ -124,7 +91,9 @@ function CreateCharacter() {
             }
 
             try {
+                setPersonagemDatabaseId(null);
                 const dados = await searchCharacterById(personagemIdentifier);
+                setPersonagemDatabaseId(dados.id);
                 setNome(dados.nome || '');
                 setBio(dados.bio || '');
                 setHistoria(dados.historia || '');
@@ -134,7 +103,6 @@ function CreateCharacter() {
                 setDescricao(dados.descricao || '');
                 setObra(dados.obra || '');
                 setTipo_personagem(normalizarTipoPersonagem(dados.tipo_personagem || 'person'));
-                setAparencia(dados.aparencia || '');
                 setGostos(dados.gostos || '');
                 setDesgostos(dados.desgostos || '');
                 setObjetivos(dados.objetivos || '');
@@ -190,7 +158,6 @@ function CreateCharacter() {
             setHistoria('');
             setPersonalidade('');
             setRegras('');
-            setAparencia('');
             setGostos('');
             setDesgostos('');
             setObjetivos('');
@@ -265,7 +232,6 @@ function CreateCharacter() {
                         personalidade,
                         regras,
                         historia,
-                        aparencia,
                         gostos,
                         desgostos,
                         objetivos,
@@ -282,7 +248,7 @@ function CreateCharacter() {
             }
 
             const result = await (modoEdicao && personagemIdentifier
-                ? updateCharacter(personagemIdentifier, payload, token)
+                ? updateCharacter(personagemDatabaseId ?? personagemIdentifier, payload, token)
                 : createCharacter(usuarioId, payload, token)
             );
 
@@ -301,6 +267,7 @@ function CreateCharacter() {
                 return;
             }
             const mensagemErro = err?.response?.data?.message ||
+                                err?.response?.data?.error ||
                                 err?.message ||
                                 "Could not save to the server. Try again later.";
             setErro(mensagemErro);
@@ -444,13 +411,6 @@ function CreateCharacter() {
                             <textarea placeholder="Example: Curious, direct, and slightly impatient with vague answers" value={personalidade} maxLength={200}
                                 onChange={(e) => setPersonalidade(e.target.value)} />
                             <p className={styles.helperText}>{personalidade.length}/200 characters</p>
-                        </div>
-
-                        <div className={styles.formGroup}>
-                            <label>Appearance</label>
-                            <textarea placeholder="Example: Short dark hair, brown eyes, always wearing a denim jacket" value={aparencia} maxLength={200}
-                                onChange={(e) => setAparencia(e.target.value)} />
-                            <p className={styles.helperText}>{aparencia.length}/200 characters</p>
                         </div>
 
                         <div className={styles.formGroup}>

@@ -29,6 +29,7 @@ const getCreateGroupErrorMessage = (error: unknown) => {
 type GroupCharacter = {
     id: number;
     name: string;
+    gender: string;
     description: string;
     bio: string;
     personality: string;
@@ -41,11 +42,12 @@ type GroupCharacter = {
     profileImageIsGroupCopy?: boolean;
 };
 
-type GroupCharacterField = 'name' | 'description' | 'bio' | 'personality' | 'backstory' | 'rules';
+type GroupCharacterField = 'name' | 'gender' | 'description' | 'bio' | 'personality' | 'backstory' | 'rules';
 
 const createEmptyCharacter = (id: number): GroupCharacter => ({
     id,
     name: '',
+    gender: '',
     description: '',
     bio: '',
     personality: '',
@@ -114,6 +116,7 @@ function CreateGroupForm({ editGroupId }: { editGroupId: string | null }) {
                 const loadedCharacters = group.personagens.map((character, index) => ({
                     id: index + 1,
                     name: character.name,
+                    gender: character.gender ?? '',
                     description: character.description ?? '',
                     bio: character.bio ?? '',
                     personality: character.personality ?? '',
@@ -227,6 +230,7 @@ function CreateGroupForm({ editGroupId }: { editGroupId: string | null }) {
             {
                 id,
                 name: existingCharacter.nome,
+                gender: existingCharacter.genero?.trim() || '',
                 description: existingCharacter.descricao?.trim() || '',
                 bio: existingCharacter.bio?.trim() || '',
                 personality: existingCharacter.personalidade?.trim() || '',
@@ -298,6 +302,7 @@ function CreateGroupForm({ editGroupId }: { editGroupId: string | null }) {
                 groupFoto ? uploadMidia(groupFoto, 'grupo') : Promise.resolve(null),
                 Promise.all(charactersToAdd.map(async (character) => ({
                     name: character.name.trim(),
+                    gender: character.gender.trim() || undefined,
                     description: character.description.trim() || undefined,
                     bio: character.bio.trim() || undefined,
                     personality: character.personality.trim() || undefined,
@@ -508,6 +513,19 @@ function CreateGroupForm({ editGroupId }: { editGroupId: string | null }) {
                                                     onChange={(event) => updateCharacter(character.id, 'name', event.target.value)}
                                                 />
                                                 <p className={styles.helperText}>{character.name.length}/30</p>
+                                            </div>
+                                            <div className={styles.formGroup}>
+                                                <label htmlFor={`character-${character.id}-gender`}>Gender</label>
+                                                <input
+                                                    id={`character-${character.id}-gender`}
+                                                    name={`characters[${index}][gender]`}
+                                                    type="text"
+                                                    placeholder="Character's gender"
+                                                    value={character.gender}
+                                                    maxLength={50}
+                                                    onChange={(event) => updateCharacter(character.id, 'gender', event.target.value)}
+                                                />
+                                                <p className={styles.helperText}>{character.gender.length}/50</p>
                                             </div>
                                             <div className={styles.formGroup}>
                                                 <label htmlFor={`character-${character.id}-description`}>Description</label>

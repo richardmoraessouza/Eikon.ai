@@ -1,6 +1,7 @@
 // One character configuration stored in the group's JSONB "personagens" field.
 export interface GroupCharacter {
   name: string;
+  gender?: string | null;
   description?: string | null;
   bio?: string | null;
   personality?: string | null;

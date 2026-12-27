@@ -1,6 +1,7 @@
 export interface Character {
     id: number;
     nome: string;
+    genero?: string;
     usuario_id?: number;
     bio?: string;
     descricao?: string;
@@ -38,7 +39,6 @@ export interface CharacterbyId {
   usuario_id: number;
   bio?: string;
   objetivos?: string;
-  aparencia?: string;
   desgostos?: string;
   gostos?: string;
   primeiramensagem?: string;

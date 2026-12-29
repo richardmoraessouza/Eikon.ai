@@ -77,3 +77,13 @@ export const storeGroupQuote = (
     quotes[messageId] = quote;
     window.localStorage.setItem(getStoredQuotesKey(groupId), JSON.stringify(quotes));
 };
+
+export const clearStoredGroupQuotes = (groupId: string | number) => {
+    if (typeof window === 'undefined') return;
+
+    try {
+        window.localStorage.removeItem(getStoredQuotesKey(groupId));
+    } catch (error) {
+        console.warn('[ProfileGroup] Não foi possível limpar as citações salvas:', error);
+    }
+};

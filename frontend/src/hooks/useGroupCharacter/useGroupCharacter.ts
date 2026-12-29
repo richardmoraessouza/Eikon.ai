@@ -13,6 +13,7 @@ import {
     updateGroupCharacterService,
     sendGroupChatMessageService,
     deleteGroupChatMessageService,
+    clearGroupChatMessagesService,
     toggleGroupChatMessagePinService,
     saveGroupConversationTimeService,
     getGroupConversationTimeService,
@@ -69,6 +70,13 @@ export function useGroupCharacter() {
         []
     );
 
+    const clearGroupChatMessages = useCallback(
+        async (groupId: string | number): Promise<{ success: boolean; deletedCount: number }> => {
+            return await clearGroupChatMessagesService(groupId);
+        },
+        []
+    );
+
     const toggleGroupChatMessagePin = useCallback(
         async (
             groupId: string | number,
@@ -109,6 +117,7 @@ export function useGroupCharacter() {
         updateGroupCharacter,
         sendGroupChatMessage,
         deleteGroupChatMessage,
+        clearGroupChatMessages,
         toggleGroupChatMessagePin,
         saveGroupConversationTime,
         getGroupConversationTime,

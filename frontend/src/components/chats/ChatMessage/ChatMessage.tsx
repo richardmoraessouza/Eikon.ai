@@ -153,7 +153,7 @@ export function ChatMessage({
                 <ReactMarkdown
                   components={{
                     em: ({ node, ...props }) => (
-                      <em style={{ color: 'rgba(255,255,255,0.6)', fontStyle: 'italic' }} {...props} />
+                      <em style={{ color: 'var(--chat-emphasis-text)', fontStyle: 'italic' }} {...props} />
                     ),
                     p: ({ node, ...props }) => (
                       <p style={{ margin: 0, display: 'inline' }} {...props} />

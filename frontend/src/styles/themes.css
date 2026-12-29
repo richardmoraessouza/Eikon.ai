@@ -3,6 +3,8 @@
    ========================================================================== */
 :root {
   color-scheme: light dark;
+  --navigation-menu-border: rgba(0, 0, 0, 0.12);
+  --chat-emphasis-text: rgba(26, 26, 26, 0.72);
   --chat-font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
   --chat-letter-spacing: 0.2px;
 }
@@ -13,6 +15,8 @@
 [data-theme="dark"] {
   --bg-main: #1e1e1e;
   --text-main: #e4e4e7;
+  --navigation-menu-border: rgba(255, 255, 255, 0.08);
+  --chat-emphasis-text: rgba(255, 255, 255, 0.6);
   
   /* chatInput */
   --quotePreviewInput-bg: rgba(255, 255, 255, 0.05);
@@ -90,6 +94,8 @@
   :root:not([data-theme]) {
     --bg-main: #1e1e1e;
     --text-main: #e4e4e7;
+    --navigation-menu-border: rgba(255, 255, 255, 0.08);
+    --chat-emphasis-text: rgba(255, 255, 255, 0.6);
     
     /* chatInput */
     --quotePreviewInput-bg: rgba(255, 255, 255, 0.05);
@@ -169,6 +175,8 @@
 [data-theme="light"] {
   --bg-main: #fafbfc;
   --text-main: #1a1a1a;
+  --navigation-menu-border: rgba(0, 0, 0, 0.12);
+  --chat-emphasis-text: rgba(26, 26, 26, 0.72);
   
   /* chatInput */
   --quotePreviewInput-bg: rgba(0, 0, 0, 0.08);
@@ -251,6 +259,8 @@
   :root:not([data-theme]) {
     --bg-main: #fafbfc;
     --text-main: #1a1a1a;
+    --navigation-menu-border: rgba(0, 0, 0, 0.12);
+    --chat-emphasis-text: rgba(26, 26, 26, 0.72);
 
     /* chatInput */
     --quotePreviewInput-bg: rgba(0, 0, 0, 0.08);

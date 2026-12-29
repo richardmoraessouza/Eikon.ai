@@ -33,6 +33,10 @@ function ProfileGroupContent({ groupId }: ProfileGroupProps) {
         handleSendMessage,
         handleInputKeyPress,
         handleDeleteMessage,
+        handleClearConversation,
+        isClearing,
+        isClearDisabled,
+        canClearConversation,
         handleTogglePinMessage,
         conversationSeconds,
         getCharacterPhoto,
@@ -54,7 +58,11 @@ function ProfileGroupContent({ groupId }: ProfileGroupProps) {
                 isLoading={isLoading}
                 menuOpen={menuOpen}
                 isProfileOpen={isProfileOpen}
+                canClearConversation={canClearConversation}
+                isClearing={isClearing}
+                isClearDisabled={isClearDisabled}
                 onOpen={openDetails}
+                onClearConversation={handleClearConversation}
             />
 
             <main className={`${styles.content} ${menuOpen ? styles.menuOpen : ''} ${isProfileOpen ? styles.profileOpen : ''}`}>

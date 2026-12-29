@@ -201,7 +201,7 @@ const CharacterProfileTabs: React.FC<CharacterProfileTabsProps> = ({
                           <ReactMarkdown
                             components={{
                               em: (props) => (
-                                <em style={{ color: 'rgba(255,255,255,0.6)', fontStyle: 'italic' }} {...props} />
+                                <em style={{ color: 'var(--chat-emphasis-text)', fontStyle: 'italic' }} {...props} />
                               ),
                               p: (props) => (
                                 <p style={{ margin: 0, display: 'inline' }} {...props} />

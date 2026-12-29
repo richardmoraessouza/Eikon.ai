@@ -3,7 +3,7 @@
     width: var(--navigation-menu-width, 280px);
     height: 100dvh;
     z-index: 999;
-    border-right: 1px solid rgba(255, 255, 255, 0.08);
+    border-right: 1px solid var(--navigation-menu-border, rgba(0, 0, 0, 0.12));
     background-color: var(--light-background);
     display: flex;
     overflow: hidden;

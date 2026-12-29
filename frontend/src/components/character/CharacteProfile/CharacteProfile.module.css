@@ -6,8 +6,7 @@
   width: 100%;
   left: 0;
   background: var(--profile-header-bg);
-  border-bottom: 1px solid var(--profile-border);
-  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.2);
+  border-bottom: 1px solid rgba(0, 0, 0, 0.12);
   transition: padding 0.3s ease;
   z-index: 2;
   padding: 5px 16px;
@@ -297,8 +296,8 @@
     height: 100%;
     border-radius: 0;
     border: none;
-    border-left: 1px solid #2a2a2a;
-    box-shadow: -4px 0 16px rgba(0, 0, 0, 0.3);
+    border-left: 1px solid rgba(0, 0, 0, 0.12);
+    box-shadow: none;
     animation: slideRight 0.3s ease-out;
   }
 

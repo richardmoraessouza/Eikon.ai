@@ -118,6 +118,15 @@ export const deleteGroupChatMessageService = async (
     await axios.delete(`${API_URL}/group-chat/${groupId}/messages/${messageId}`);
 };
 
+export const clearGroupChatMessagesService = async (
+    groupId: string | number
+): Promise<{ success: boolean; deletedCount: number }> => {
+    const response = await axios.delete<{ success: boolean; deletedCount: number }>(
+        `${API_URL}/group-chat/${groupId}/messages`
+    );
+    return response.data;
+};
+
 export const toggleGroupChatMessagePinService = async (
     groupId: string | number,
     messageId: number,

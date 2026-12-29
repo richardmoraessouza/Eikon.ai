@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useEffect, useRef } from 'react';
+import { createPortal } from 'react-dom';
 import Image from 'next/image';
 import styles from './ChatCallModal.module.css';
 import { FiPhoneOff, FiMic, FiMicOff, FiVolume2 } from 'react-icons/fi';
@@ -251,16 +252,16 @@ export function ChatCallModal({
     }
   };
 
-  if (!isOpen) return null;
+  if (!isOpen || typeof document === 'undefined') return null;
 
-  return (
-    <div className="fixed inset-0 z-50 flex flex-col items-center justify-between bg-zinc-950 p-8 text-white">
+  return createPortal(
+    <div className={`${styles.overlay} fixed inset-0 z-[10000] flex flex-col items-center justify-between p-8`}>
 
       {/* Topo da chamada */}
       <div className="flex flex-col items-center mt-12 text-center">
         <h2 className="text-3xl font-extrabold tracking-wide">{characterName}</h2>
 
-        <p className="mt-2 text-zinc-400 font-medium">
+        <p className={`${styles.callStatus} mt-2 font-medium`}>
           {status === 'conectando' && 'Connecting...'}
           {status === 'ouvindo' && (isMuted ? 'Microphone muted' : '🎙️ You can speak, I’m listening...')}
           {status === 'processando' && 'Thinking of a response...'}
@@ -284,7 +285,7 @@ export function ChatCallModal({
       </div>
 
 {/* Indicador de fala em tempo real (sem exibir o texto) */}
-<div className="w-full max-w-md min-h-16 px-4 py-3 bg-zinc-900/60 rounded-xl border border-zinc-800 text-center mb-8 flex flex-col items-center justify-center gap-2">
+<div className={`${styles.transcriptionPanel} w-full max-w-md min-h-16 px-4 py-3 rounded-xl text-center mb-8 flex flex-col items-center justify-center gap-2`}>
   {status === 'ouvindo' && !isMuted && (
     <div className={`${styles.waveform} ${transcription ? styles.active : ''}`}>
       <span className={styles.bar} />
@@ -296,7 +297,7 @@ export function ChatCallModal({
     </div>
   )}
 
-  <p className="text-zinc-500 text-xs font-medium">
+  <p className={`${styles.transcriptionText} text-xs font-medium`}>
     {status === 'ouvindo' && !isMuted && !transcription && "Say something to get started..."}
     {status === 'ouvindo' && !isMuted && transcription && "Listening to you..."}
     {status === 'falando' && "The AI is answering you by voice..."}
@@ -309,11 +310,7 @@ export function ChatCallModal({
       <div className="flex items-center gap-8 mb-12">
         <button
           onClick={handleToggleMute}
-          className={`p-4 rounded-full text-lg transition-all border ${
-            isMuted
-              ? 'bg-zinc-800 border-zinc-700 text-red-400'
-              : 'bg-zinc-900/40 border-zinc-800 text-zinc-300 hover:bg-zinc-800'
-          }`}
+          className={`${styles.controlButton} ${isMuted ? styles.controlButtonMuted : ''} p-4 rounded-full text-lg transition-all`}
         >
           {isMuted ? <FiMicOff size={22} /> : <FiMic size={22} />}
         </button>
@@ -325,11 +322,12 @@ export function ChatCallModal({
           <FiPhoneOff size={28} />
         </button>
 
-        <div className={`p-4 rounded-full border border-zinc-800 bg-zinc-900/40 ${status === 'falando' ? 'text-emerald-400' : 'text-zinc-500'}`}>
+        <div className={`${styles.volumeIndicator} ${status === 'falando' ? styles.volumeIndicatorSpeaking : ''} p-4 rounded-full border`}>
           <FiVolume2 size={22} />
         </div>
       </div>
 
-    </div>
+    </div>,
+    document.body
   );
 }

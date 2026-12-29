@@ -8,6 +8,7 @@ import { getMiniProfileService } from '@/services/users/userService';
 import type { ChatMessage, ReplyQuote } from '@/types/chat/chat';
 import type { GroupCharacter, GroupChat } from '@/types/groupCharacter/groupCharacter';
 import {
+    clearStoredGroupQuotes,
     getErrorMessage,
     getStoredGroupQuotes,
     storeGroupQuote,
@@ -21,6 +22,7 @@ export function useProfileGroup(groupId: string | number) {
         getGroupChatMessages,
         sendGroupChatMessage,
         deleteGroupChatMessage,
+        clearGroupChatMessages,
         toggleGroupChatMessagePin,
         saveGroupConversationTime,
         getGroupConversationTime,
@@ -42,6 +44,7 @@ export function useProfileGroup(groupId: string | number) {
     const [replyTo, setReplyTo] = useState<ReplyQuote | null>(null);
     const [isLoadingMessages, setIsLoadingMessages] = useState(true);
     const [isSending, setIsSending] = useState(false);
+    const [isClearing, setIsClearing] = useState(false);
     const [messageError, setMessageError] = useState('');
     const [conversationSeconds, setConversationSeconds] = useState(0);
     const messageListRef = useRef<HTMLElement | null>(null);
@@ -308,6 +311,43 @@ export function useProfileGroup(groupId: string | number) {
         }
     }, [deleteGroupChatMessage, groupId, messages]);
 
+    const handleClearConversation = useCallback(async () => {
+        if (
+            !group
+            || Number(group.create_user) !== Number(usuarioId)
+            || isLoadingMessages
+            || isSending
+            || isClearing
+        ) return;
+
+        const confirmed = window.confirm(
+            'Tem certeza de que deseja apagar todas as mensagens deste grupo para todos os participantes? Esta ação não pode ser desfeita.'
+        );
+        if (!confirmed) return;
+
+        setIsClearing(true);
+        setMessageError('');
+        try {
+            await clearGroupChatMessages(groupId);
+            setMessages([]);
+            setReplyTo(null);
+            clearStoredGroupQuotes(groupId);
+        } catch (error) {
+            console.error('[ProfileGroup] Erro ao limpar conversa:', error);
+            setMessageError(getErrorMessage(error, 'Could not clear the group conversation.'));
+        } finally {
+            setIsClearing(false);
+        }
+    }, [
+        clearGroupChatMessages,
+        group,
+        groupId,
+        isClearing,
+        isLoadingMessages,
+        isSending,
+        usuarioId,
+    ]);
+
     const handleTogglePinMessage = useCallback(async (message: ChatMessage) => {
         const nextPinnedState = !message.pinned;
         setMessages((current) =>
@@ -365,6 +405,11 @@ export function useProfileGroup(groupId: string | number) {
         handleSendMessage,
         handleInputKeyPress,
         handleDeleteMessage,
+        handleClearConversation,
+        isClearing,
+        isClearDisabled: isClearing || isLoadingMessages || isSending,
+        canClearConversation: group?.create_user != null
+            && Number(group.create_user) === Number(usuarioId),
         handleTogglePinMessage,
         getCharacterPhoto,
         groupCreatorName,

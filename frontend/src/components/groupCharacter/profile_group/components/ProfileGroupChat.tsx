@@ -6,7 +6,7 @@ import { ChatMessage } from '@/components/chats/ChatMessage/ChatMessage';
 import { ChatMessageSkeleton } from '@/components/chats/ChatMessage/ChatMessageSkeleton/ChatMessageSkeleton';
 import type { ChatMessage as ChatMessageType, ReplyQuote } from '@/types/chat/chat';
 import type { GroupCharacter, GroupChat } from '@/types/groupCharacter/groupCharacter';
-import styles from './profile_group.module.css';
+import styles from '../profile_group.module.css';
 
 type ProfileGroupChatProps = {
     group: GroupChat;

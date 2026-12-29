@@ -70,7 +70,6 @@ function CreateCharacter() {
 
     const modoEdicao = Boolean(routeCharacterId);
     const personagemIdentifier = routeCharacterId;
-    const [personagemDatabaseId, setPersonagemDatabaseId] = useState<number | null>(null);
 
     useEffect(() => {
         if (!routeCharacterId) {
@@ -91,9 +90,7 @@ function CreateCharacter() {
             }
 
             try {
-                setPersonagemDatabaseId(null);
                 const dados = await searchCharacterById(personagemIdentifier);
-                setPersonagemDatabaseId(dados.id);
                 setNome(dados.nome || '');
                 setBio(dados.bio || '');
                 setHistoria(dados.historia || '');
@@ -248,7 +245,7 @@ function CreateCharacter() {
             }
 
             const result = await (modoEdicao && personagemIdentifier
-                ? updateCharacter(personagemDatabaseId ?? personagemIdentifier, payload, token)
+                ? updateCharacter(personagemIdentifier, payload, token)
                 : createCharacter(usuarioId, payload, token)
             );
 
@@ -267,7 +264,6 @@ function CreateCharacter() {
                 return;
             }
             const mensagemErro = err?.response?.data?.message ||
-                                err?.response?.data?.error ||
                                 err?.message ||
                                 "Could not save to the server. Try again later.";
             setErro(mensagemErro);

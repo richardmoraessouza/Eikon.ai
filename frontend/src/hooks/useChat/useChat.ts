@@ -20,12 +20,11 @@ const storage = {
 };
 
 const MISSION_LABELS: Record<string, string> = {
-  CHAT_MESSAGES:        '🏆 Mission complete: Send messages!',
-  TALK_CHARACTER:       '🏆 Mission complete: New character!',
-  MAKE_CHARACTER_ANGRY: '🏆 Mission complete: Angry character!',
-  MAKE_CHARACTER_SAD:   '🏆 Mission complete: Sad character!',
-  MAKE_CHARACTER_HAPPY: '🏆 Mission complete: Happy character!',
-  MAKE_CHARACTER_LOVE:  '🏆 Mission complete: Character in love!',
+  CHAT_MESSAGES: '🏆 Mission complete: Send 3 messages!',
+  SEND_GOOD_MORNING: '🏆 Mission complete: Say good morning!',
+  MAKE_CHARACTER_HAPPY: '🏆 Mission complete: Make the character happy!',
+  ASK_QUESTION: '🏆 Mission complete: Ask a question!',
+  SEND_COMPLIMENT: '🏆 Mission complete: Send a compliment!',
 };
 
 export function useChat(personagemId: string | number | undefined) {

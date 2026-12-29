@@ -19,9 +19,29 @@ const DARK_LOGO = "/image/logo-white.png";
 export default function MissionsTabs({ coletadas, coletandoMissao, onColetar }: MissionsProps) {
   const { usuarioId } = useAuth();
   const usuarioIdNum = usuarioId ? Number(usuarioId) : undefined;
-  const { missions, loading, error } = useMissions(usuarioIdNum);
+  const { missions, loading, error, refreshMissions } = useMissions(usuarioIdNum);
   const { carouselRef, hasDragged, dragProps } = useDragScroll({ axis: "y" });
   const [isDarkTheme, setIsDarkTheme] = useState(false);
+
+  useEffect(() => {
+    if (!usuarioId) return;
+
+    let lastLoadedDay = new Date().toDateString();
+    const refreshOnNewDay = () => {
+      const currentDay = new Date().toDateString();
+      if (currentDay === lastLoadedDay) return;
+      lastLoadedDay = currentDay;
+      void refreshMissions();
+    };
+
+    const intervalId = window.setInterval(refreshOnNewDay, 60_000);
+    document.addEventListener("visibilitychange", refreshOnNewDay);
+
+    return () => {
+      window.clearInterval(intervalId);
+      document.removeEventListener("visibilitychange", refreshOnNewDay);
+    };
+  }, [refreshMissions, usuarioId]);
 
   useEffect(() => {
     const updateTheme = () => {
@@ -80,7 +100,7 @@ export default function MissionsTabs({ coletadas, coletandoMissao, onColetar }: 
         {!loading && error && renderState(error, true)}
         {!loading && !error && missions.length === 0 && renderState("No missions available right now.")}
 
-        {!loading && !error && missions.map((m) => {
+        {!loading && !error && missions.slice(0, 5).map((m) => {
           const concluida = m.progresso >= m.objetivo;
           const jáColetada = Boolean(m.coletada_em);
           const coletada = jáColetada || (coletadas?.has(m.mission_id) ?? false);
@@ -139,7 +159,7 @@ export default function MissionsTabs({ coletadas, coletandoMissao, onColetar }: 
                 onClick={() => podeColeta && onColetar?.(m.mission_id, m.titulo)}
                 disabled={!podeColeta}
               >
-                {coletando ? "..." : coletada ? "Collected" : concluida ? "Completed" : "Incomplete"}
+                {coletando ? "..." : coletada ? "Collected" : concluida ? "Collect XP" : "Incomplete"}
               </button>
             </article>
           );

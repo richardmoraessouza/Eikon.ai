@@ -1,5 +1,6 @@
 'use client';
 
+import { useMemo } from 'react';
 import { FiStar, FiTrendingUp } from 'react-icons/fi';
 import SearchBar from '../navigation/SearchBar/SearchBar';
 import CardExplore from '../character/CardExplore/CardExplore';
@@ -15,10 +16,13 @@ import styles from './Explore.module.css';
 const Explore = () => {
   const { usuarioId: usuarioLogadoId } = useAuth();
   const popularData = useDiscovery();
-  const popularCharacters = popularData.characters.map((character) => ({
-    ...character,
-    public_id: character.public_id ?? String(character.id),
-  }));
+  const popularCharacters = useMemo(
+    () => popularData.characters.map((character) => ({
+      ...character,
+      public_id: character.public_id ?? String(character.id),
+    })),
+    [popularData.characters]
+  );
   const {
     characters: recCharacters,
     loading: recLoading,

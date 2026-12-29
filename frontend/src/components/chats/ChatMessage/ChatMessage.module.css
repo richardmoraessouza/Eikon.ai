@@ -106,7 +106,7 @@
 }
 
 .senderNameUser {
-  color: var(--sender-name-user);
+  color: var(--text-main);
 }
 
 .senderNameBot {
@@ -150,15 +150,12 @@
 
 .botMessage .bubble {
   background-color: var(--bot-bubble-message-bg);
-  border: 1px solid var(--bot-bubble-message-border);
   color: var(--text-main);
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
 }
 
 .userMessage .bubble {
   background-color: var(--user-bubble-message-bg);
   color: var(--text-main);
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
 }
 
 .erroMensagem {

@@ -19,3 +19,13 @@ export interface ProgressResponse {
   xpGanho: number;
   message?: string;
 }
+
+export interface MissionClaimResponse {
+  xp_awarded: number;
+  updated: {
+    nivel: number;
+    xp_atual: number;
+    frame: string | null;
+  };
+  mission: DailyMission;
+}

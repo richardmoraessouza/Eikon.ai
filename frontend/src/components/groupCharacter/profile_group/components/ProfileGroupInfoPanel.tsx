@@ -8,8 +8,8 @@ import { FiArrowLeft, FiLock, FiMessageCircle, FiShare2, FiX } from 'react-icons
 import { BsPin } from 'react-icons/bs';
 import type { ChatMessage } from '@/types/chat/chat';
 import type { GroupCharacter, GroupChat } from '@/types/groupCharacter/groupCharacter';
-import styles from './profile_group.module.css';
-import { formatCreatedAt } from './profile_group.utils';
+import styles from '../profile_group.module.css';
+import { formatCreatedAt } from '../utils/profile_group.utils';
 
 type ProfileGroupInfoPanelProps = {
     group: GroupChat;

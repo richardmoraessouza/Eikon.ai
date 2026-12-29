@@ -36,11 +36,13 @@ function xpParaNivel(nivel: number) {
 const MissionsModal: React.FC<MissionsModalProps> = ({ isOpen, onClose }) => {
   const { usuarioId, token } = useAuth();
   const usuarioIdNum = useMemo(() => (usuarioId ? Number(usuarioId) : undefined), [usuarioId]);
-  const { getUserLevel, getUserXp } = useMissions(usuarioIdNum);
+  const { getUserLevel, getUserXp, claimMission } = useMissions(usuarioIdNum);
 
   const [activeTab, setActiveTab] = useState<MissionTab>('nivel');
   const [currentLevel, setCurrentLevel] = useState(1);
   const [xpAtual, setXpAtual] = useState(0);
+  const [coletadas, setColetadas] = useState<Set<number>>(new Set());
+  const [coletandoMissao, setColetandoMissao] = useState<number | null>(null);
   const [loading, setLoading] = useState(true);
   const [isPaymentModalOpen, setIsPaymentModalOpen] = useState(false);
   const [frameUnlocks, setFrameUnlocks] = useState<FrameUnlock[]>([]);
@@ -50,6 +52,22 @@ const MissionsModal: React.FC<MissionsModalProps> = ({ isOpen, onClose }) => {
   const xpNecessario = xpParaNivel(currentLevelNum);
   const pct = Math.min(Math.round((xpAtualNum / Math.max(xpNecessario, 1)) * 100), 100);
   const fillPx = Math.min((currentLevelNum - 1) * TICK_SPACING, TRACK_WIDTH);
+
+  const coletarMissao = async (missionId: number) => {
+    if (!usuarioIdNum || coletandoMissao !== null || coletadas.has(missionId)) return;
+
+    try {
+      setColetandoMissao(missionId);
+      const resultado = await claimMission(missionId);
+      setCurrentLevel(resultado.updated.nivel);
+      setXpAtual(resultado.updated.xp_atual);
+      setColetadas((prev) => new Set(prev).add(missionId));
+    } catch (error) {
+      console.error('Erro ao coletar recompensa da missão:', error);
+    } finally {
+      setColetandoMissao(null);
+    }
+  };
 
   useEffect(() => {
     if (!isOpen) return;
@@ -140,7 +158,13 @@ const MissionsModal: React.FC<MissionsModalProps> = ({ isOpen, onClose }) => {
           />
         );
       case 'principais':
-        return <MissionsTab />;
+        return (
+          <MissionsTab
+            coletadas={coletadas}
+            coletandoMissao={coletandoMissao}
+            onColetar={(missionId) => void coletarMissao(missionId)}
+          />
+        );
       default:
         return null;
     }

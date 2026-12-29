@@ -45,7 +45,7 @@ const CharacterProfile: React.FC<ProfilePersonProps> = ({
   onLimparConversa,
   isClearing,
 }) => {
-  const { token, usuarioId } = useAuth();
+  const { token, usuarioId, username: meuUsername } = useAuth();
   const { searchCharacterById } = useCharacters();
   
   const { 
@@ -115,10 +115,12 @@ const CharacterProfile: React.FC<ProfilePersonProps> = ({
   const handleAuthorRedirect = (e: React.MouseEvent, userId: number) => {
     e.stopPropagation();
     setPerfilPerson(false);
-    if (userId === usuarioIdAtual) {
-      router.push(`/perfil/${usuarioIdAtual}`);
-    } else {
-      router.push(`/OutroPerfil/${userId}`);
+    const usernameDoCriador = userId === usuarioIdAtual
+      ? meuUsername || nome?.username
+      : nome?.username;
+
+    if (usernameDoCriador) {
+      router.push(`/profile/${encodeURIComponent(usernameDoCriador)}`);
     }
   };
 

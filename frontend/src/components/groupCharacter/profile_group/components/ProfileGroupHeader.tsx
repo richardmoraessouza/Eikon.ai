@@ -1,7 +1,7 @@
 import Image from 'next/image';
 import { FiInfo } from 'react-icons/fi';
 import type { GroupChat } from '@/types/groupCharacter/groupCharacter';
-import styles from './profile_group.module.css';
+import styles from '../profile_group.module.css';
 
 type ProfileGroupHeaderProps = {
     group: GroupChat | null;

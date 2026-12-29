@@ -1,11 +1,11 @@
 "use client";
 
 import { useMenu } from '@/contexts/MenuContext/MenuContext';
-import { ProfileGroupChat } from './ProfileGroupChat';
-import { ProfileGroupHeader } from './ProfileGroupHeader';
-import { ProfileGroupInfoPanel } from './ProfileGroupInfoPanel';
+import { ProfileGroupChat } from './components/ProfileGroupChat';
+import { ProfileGroupHeader } from './components/ProfileGroupHeader';
+import { ProfileGroupInfoPanel } from './components/ProfileGroupInfoPanel';
 import styles from './profile_group.module.css';
-import { useProfileGroup } from './useProfileGroup';
+import { useProfileGroup } from './hooks/useProfileGroup';
 
 type ProfileGroupProps = {
     groupId: string | number;

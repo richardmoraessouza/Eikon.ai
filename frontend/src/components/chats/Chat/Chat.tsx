@@ -149,6 +149,7 @@ function Chat() {
                   key={msg.id}
                   msg={msg}
                   characterName={character?.nome ?? 'Character'}
+                  characterPhoto={character?.fotoia}
                   onReply={(msg) => setReplyTo({ sender: msg.sender, text: msg.text, id: msg.id })}
                   onDelete={(msg) => handleDeleteMessage(msg)}
                   onPin={(msg) => handleTogglePinMessage(msg)}

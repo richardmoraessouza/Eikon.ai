@@ -36,14 +36,14 @@ const TapsPerfil = ({
 
     return (
         <section className="w-full flex flex-col justify-center items-center gap-7 mb-4 text-sm">
-            <nav className="w-full flex flex-wrap justify-center items-center gap-4 mb-4 text-sm text-gray-400">
+            <nav className="w-full flex flex-wrap justify-center items-center gap-4 mb-4 text-sm text-[var(--profile-text-muted)]">
                 {tabs.map((tab) => (
                     <button
                         key={tab.key}
                         type="button"
                         onClick={() => setAbaAtiva(tab.key)}
-                        className={`transition-colors duration-200 cursor-pointer hover:text-white ${
-                            activeTab === tab.key ? 'text-white font-medium' : ''
+                        className={`transition-colors duration-200 cursor-pointer hover:text-[var(--text-main)] ${
+                            activeTab === tab.key ? 'text-[var(--text-main)] font-medium' : ''
                         }`}
                     >
                         {tab.label}

@@ -72,12 +72,6 @@
   z-index: 1;
 }
 
-.xpRingTrack {
-  fill: none;
-  stroke: rgba(255, 255, 255, 0.12);
-  stroke-width: 4;
-}
-
 .xpRingFill {
   fill: none;
   stroke: var(--accent-strong);

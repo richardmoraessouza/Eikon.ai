@@ -40,7 +40,7 @@
   /* user */
   --user-bubble-message-border: #3b82f6;
   --user-bubble-message-shadow: 0 2px 8px rgba(59, 130, 246, 0.2);
-  --user-bubble-message-bg: #3b82f6;
+  --user-bubble-message-bg: #2A2A2A;
   --user-bubble-hover: #2563eb;
 
   --send-message: #1a1a1a;
@@ -118,7 +118,7 @@
     /* user */
     --user-bubble-message-border: #2a2a2a;
     --user-bubble-message-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
-    --user-bubble-message-bg: #2a2a2a;
+    --user-bubble-message-bg: #2A2A2A;
     --user-bubble-hover: #333;
 
     --send-message: #1a1a1a;
@@ -197,7 +197,7 @@
   /* user */
   --user-bubble-message-border: #3b82f6;
   --user-bubble-message-shadow: 0 2px 8px rgba(59, 130, 246, 0.2);
-  --user-bubble-message-bg: #3b82f6;
+  --user-bubble-message-bg: #E6E6E9;
   --user-bubble-hover: #2563eb;
 
   --send-message: #ffffff;
@@ -279,7 +279,7 @@
     /* user */
     --user-bubble-message-border: #3b82f6;
     --user-bubble-message-shadow: 0 2px 8px rgba(59, 130, 246, 0.2);
-    --user-bubble-message-bg: #3b82f6;
+    --user-bubble-message-bg: #E6E6E9;
     --user-bubble-hover: #2563eb;
 
     --send-message: #ffffff;

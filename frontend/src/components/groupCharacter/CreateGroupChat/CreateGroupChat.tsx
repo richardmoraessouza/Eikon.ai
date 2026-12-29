@@ -9,7 +9,7 @@ import { useGroupCharacter } from '@/hooks/useGroupCharacter/useGroupCharacter';
 import { copyMidiaToGroup, uploadMidia } from '@/services/supabaseUpload';
 import type { Character } from '@/types/characters/characters';
 import type { CreateGroupPayload } from '@/types/groupCharacter/groupCharacter';
-import ExistingCharacterPicker from '../ExistingCharacterPicker/ExistingCharacterPicker';
+import ExistingCharacterPicker from './ExistingCharacterPicker/ExistingCharacterPicker';
 import PremiumModal from '@/components/payments/PaymentModal/PaymentModal';
 import styles from './CreateGroupChat.module.css';
 import { useRouter, useSearchParams } from 'next/navigation';
@@ -78,7 +78,7 @@ function CreateGroupForm({ editGroupId }: { editGroupId: string | null }) {
     ]);
     const [expandedCharacterId, setExpandedCharacterId] = useState<number | null>(1);
     const nextCharacterId = useRef(2);
-    const { usuarioId, loading: authLoading } = useAuth();
+    const { usuarioId, estaLogado, loading: authLoading } = useAuth();
     const { postGroupCharacter, getGroupCharacter, updateGroupCharacter } = useGroupCharacter();
     const { characters: existingCharacters, loading: loadingExistingCharacters } = useProfileCharacters(
         'meus-personagens',
@@ -93,6 +93,12 @@ function CreateGroupForm({ editGroupId }: { editGroupId: string | null }) {
             }
         };
     }, [previewFoto]);
+
+    useEffect(() => {
+        if (!authLoading && (!estaLogado || !usuarioId)) {
+            router.replace('/login');
+        }
+    }, [authLoading, estaLogado, usuarioId, router]);
 
     useEffect(() => {
         if (!editGroupId || authLoading || !usuarioId) return;
@@ -275,8 +281,8 @@ function CreateGroupForm({ editGroupId }: { editGroupId: string | null }) {
         setSubmitError('');
         setSubmitSuccess('');
 
-        if (!usuarioId) {
-            setSubmitError(editGroupId ? 'Sign in to edit a group.' : 'Sign in to create a group.');
+        if (!estaLogado || !usuarioId) {
+            router.replace('/login');
             return;
         }
         if (editGroupId && !groupLoaded) {
@@ -351,8 +357,8 @@ function CreateGroupForm({ editGroupId }: { editGroupId: string | null }) {
     const groupLoaded = Boolean(editGroupId && loadedGroupId === editGroupId);
     const loadingGroup = Boolean(editGroupId && !groupLoaded && !submitError && !authLoading && usuarioId);
 
-    if (editGroupId && !authLoading && !usuarioId) {
-        return <main className={styles.criacaoGrupo} role="alert">Sign in to edit a group.</main>;
+    if (authLoading || !estaLogado || !usuarioId) {
+        return <main className={styles.criacaoGrupo} role="status">Redirecting to sign in...</main>;
     }
 
     if (loadingGroup) {

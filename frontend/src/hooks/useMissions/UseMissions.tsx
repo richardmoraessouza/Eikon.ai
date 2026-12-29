@@ -5,44 +5,71 @@ import type { DailyMission } from "../../types/missions/missions";
 
 export function useMissions(usuarioId: number | undefined) {
   const { token } = useAuth();
-  const [missions, setMissions] = useState<DailyMission[]>([]);
-  const [loading, setLoading] = useState<boolean>(false);
-  const [error, setError] = useState<string | null>(null);
+  const [missionState, setMissionState] = useState<{
+    usuarioId: number | undefined;
+    missions: DailyMission[];
+    loading: boolean;
+    error: string | null;
+  }>(() => ({
+    usuarioId,
+    missions: [],
+    loading: usuarioId != null,
+    error: null,
+  }));
 
-  // Reseta o estado local de missões caso o usuário logado mude
+  const hasValidUserId = usuarioId != null && !Number.isNaN(usuarioId);
+  const missions = hasValidUserId && missionState.usuarioId === usuarioId
+    ? missionState.missions
+    : [];
+  const loading = hasValidUserId &&
+    (missionState.usuarioId !== usuarioId || missionState.loading);
+  const error = hasValidUserId && missionState.usuarioId === usuarioId
+    ? missionState.error
+    : null;
+
   useEffect(() => {
-    setMissions([]);
-    setError(null);
-  }, [usuarioId]);
+    if (usuarioId == null || Number.isNaN(usuarioId)) return;
 
-  // Carrega as missões diárias do banco de dados
-  
-  useEffect(() => {
-    if (usuarioId == null || Number.isNaN(usuarioId)) {
-      setMissions([]);
-      setLoading(false);
-      setError(null);
-      return;
-    }
-
+    let active = true;
     const id = usuarioId;
 
-    async function loadMissions() {
-      try {
-        setLoading(true);
-        setError(null);
-
-        const data = await getDailyMissions(id, token ?? undefined);
-        setMissions(data);
-      } catch (err) {
-        console.error("Error loading daily missions hook:", err);
-        setError("Could not load daily missions.");
-      } finally {
-        setLoading(false);
+    getDailyMissions(id, token ?? undefined).then((data) => {
+      if (active) {
+        setMissionState({ usuarioId: id, missions: data, loading: false, error: null });
       }
-    }
+    }).catch((err) => {
+      console.error("Error loading daily missions hook:", err);
+      if (active) {
+        setMissionState({
+          usuarioId: id,
+          missions: [],
+          loading: false,
+          error: "Could not load daily missions.",
+        });
+      }
+    });
 
-    loadMissions();
+    return () => {
+      active = false;
+    };
+  }, [usuarioId, token]);
+
+  const refreshMissions = useCallback(async () => {
+    if (usuarioId == null || Number.isNaN(usuarioId)) return;
+
+    const id = usuarioId;
+    try {
+      const data = await getDailyMissions(id, token ?? undefined);
+      setMissionState({ usuarioId: id, missions: data, loading: false, error: null });
+    } catch (err) {
+      console.error("Error refreshing daily missions hook:", err);
+      setMissionState({
+        usuarioId: id,
+        missions: [],
+        loading: false,
+        error: "Could not load daily missions.",
+      });
+    }
   }, [usuarioId, token]);
 
   // Fetch current level of a user by ID
@@ -62,5 +89,5 @@ export function useMissions(usuarioId: number | undefined) {
     [token]
   );
 
-  return { missions, loading, error, getUserLevel, getUserXp, claimMission };
+  return { missions, loading, error, getUserLevel, getUserXp, claimMission, refreshMissions };
 }

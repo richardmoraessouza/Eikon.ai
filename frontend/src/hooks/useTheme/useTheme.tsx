@@ -42,8 +42,13 @@ export function useTheme() {
     applyTheme(savedTheme);
     applyChatStyle(savedChatStyle);
 
-    if (savedBotBg)  document.body.style.setProperty('--bot-bubble-message-bg',  savedBotBg);
-    if (savedUserBg) document.body.style.setProperty('--user-bubble-message-bg', savedUserBg);
+    if (savedBotBg) document.body.style.setProperty('--bot-bubble-message-bg', savedBotBg);
+    if (savedUserBg && savedUserBg.toLowerCase() !== '#2a2a2a') {
+      document.body.style.setProperty('--user-bubble-message-bg', savedUserBg);
+    } else {
+      if (savedUserBg) localStorage.removeItem('userBg');
+      document.body.style.removeProperty('--user-bubble-message-bg');
+    }
 
     const mediaQuery = window.matchMedia('(prefers-color-scheme: dark)');
     const handleChange = () => {

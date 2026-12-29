@@ -8,7 +8,7 @@ interface TapsPreferencesThemeProps {
 }
 
 const TapsPreferencesTheme: React.FC<TapsPreferencesThemeProps> = ({ onThemeChange }) => {
-  const DEFAULT_USER_BG = '#2a2a2a';
+  const LEGACY_DEFAULT_USER_BG = '#2a2a2a';
 
   // Pega o default do bot de forma segura, garantindo que o código rode apenas no cliente
   const getDefaultBotBg = () => {
@@ -19,11 +19,19 @@ const TapsPreferencesTheme: React.FC<TapsPreferencesThemeProps> = ({ onThemeChan
     return '#1e1e1e';
   };
 
+  const getDefaultUserBg = () => {
+    if (typeof window !== 'undefined') {
+      return getComputedStyle(document.documentElement)
+        .getPropertyValue('--user-bubble-message-bg').trim() || '#E6E6E9';
+    }
+    return '#E6E6E9';
+  };
+
   const [theme, setTheme]         = useState<string>('sistema');
   const [styleChat, setStyleChat] = useState<string>('padrao');
   const [fontSize, setFontSize]   = useState<string>('medium');
   const [botBg, setBotBg]         = useState<string>('#1e1e1e');
-  const [userBg, setUserBg]       = useState<string>(DEFAULT_USER_BG);
+  const [userBg, setUserBg]       = useState<string>('#E6E6E9');
 
   // Efeito executado apenas no cliente após a montagem do componente
   useEffect(() => {
@@ -32,17 +40,23 @@ const TapsPreferencesTheme: React.FC<TapsPreferencesThemeProps> = ({ onThemeChan
     const savedTheme    = localStorage.getItem('appTheme')     || 'sistema';
     const savedStyle    = localStorage.getItem('chatStyle')    || 'padrao';
     const savedFontSize = localStorage.getItem('chatFontSize') || 'medium';
-    const savedUserBg   = localStorage.getItem('userBg')       || DEFAULT_USER_BG;
+    const savedUserBg   = localStorage.getItem('userBg');
 
     setTheme(savedTheme);
     setStyleChat(savedStyle);
     setFontSize(savedFontSize);
-    setUserBg(savedUserBg);
 
     applyTheme(savedTheme);
     applyChatStyle(savedStyle);
     applyFontSize(savedFontSize);
-    applyUserColor(savedUserBg);
+    if (savedUserBg && savedUserBg.toLowerCase() !== LEGACY_DEFAULT_USER_BG) {
+      setUserBg(savedUserBg);
+      applyUserColor(savedUserBg);
+    } else {
+      if (savedUserBg) localStorage.removeItem('userBg');
+      document.body.style.removeProperty('--user-bubble-message-bg');
+      setUserBg(getDefaultUserBg());
+    }
 
     // Restaura cor do bot só se o usuário tiver salvo uma customização
     const savedBotBg = localStorage.getItem('botBg');
@@ -99,6 +113,11 @@ const TapsPreferencesTheme: React.FC<TapsPreferencesThemeProps> = ({ onThemeChan
     applyTheme(val);
     onThemeChange?.(val);
 
+    if (!localStorage.getItem('userBg')) {
+      document.body.style.removeProperty('--user-bubble-message-bg');
+      setTimeout(() => setUserBg(getDefaultUserBg()), 0);
+    }
+
     // Se não tem customização do bot, atualiza o picker pro valor do novo tema
     if (!localStorage.getItem('botBg')) {
       setTimeout(() => setBotBg(getDefaultBotBg()), 0);
@@ -136,8 +155,10 @@ const TapsPreferencesTheme: React.FC<TapsPreferencesThemeProps> = ({ onThemeChan
     localStorage.removeItem('userBg');
     document.body.style.removeProperty('--bot-bubble-message-bg');
     document.body.style.removeProperty('--user-bubble-message-bg');
-    setUserBg(DEFAULT_USER_BG);
-    setTimeout(() => setBotBg(getDefaultBotBg()), 0);
+    setTimeout(() => {
+      setBotBg(getDefaultBotBg());
+      setUserBg(getDefaultUserBg());
+    }, 0);
   };
 
   const Dot = () => <span className={styles.checkmark} />;

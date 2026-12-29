@@ -13,7 +13,7 @@ import {
     storeGroupQuote,
     toChatMessage,
     toChatMessages,
-} from './profile_group.utils';
+} from '../utils/profile_group.utils';
 
 export function useProfileGroup(groupId: string | number) {
     const {
@@ -245,17 +245,26 @@ export function useProfileGroup(groupId: string | number) {
                 };
                 storeGroupQuote(groupId, userChatMessage.id, userChatMessage.quote);
             }
-            const replyQuote = {
-                sender: userChatMessage.sender,
-                text: userChatMessage.text,
-            };
-            const replyMessages = result.replies.map((reply) => ({
-                ...toChatMessage(reply),
-                quote: replyQuote,
-            }));
-            replyMessages.forEach((replyMessage) =>
-                storeGroupQuote(groupId, replyMessage.id, replyMessage.quote)
+            const replyMessages = result.replies.map(toChatMessage);
+            const messagesById = new Map<number, ChatMessage>(
+                [userChatMessage, ...replyMessages].map((chatMessage) => [
+                    chatMessage.id,
+                    chatMessage,
+                ])
             );
+            replyMessages.forEach((replyMessage) => {
+                const quotedMessage = replyMessage.reply_to_id == null
+                    ? userChatMessage
+                    : messagesById.get(replyMessage.reply_to_id);
+                if (!quotedMessage) return;
+
+                replyMessage.quote = {
+                    sender: quotedMessage.sender,
+                    text: quotedMessage.text,
+                    authorName: quotedMessage.authorName,
+                };
+                storeGroupQuote(groupId, replyMessage.id, replyMessage.quote);
+            });
             setMessages((current) => [
                 ...current,
                 userChatMessage,

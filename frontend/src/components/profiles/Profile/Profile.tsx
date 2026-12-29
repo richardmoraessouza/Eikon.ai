@@ -47,6 +47,7 @@ function Profile() {
     frame: meuFrame,
     hideFavoriteCharacter: meuHideFav,
     hideRecentCharacter: meuHideRec,
+    estaLogado,
     loading: authLoading,
   } = useAuth();
 
@@ -189,7 +190,12 @@ function Profile() {
   }, [getUserLevel, getUserXp, idAlvo, token]);
 
   const seguirUsuario = async () => {
-    if (!idAlvo || !meuId || !token) return;
+    if (authLoading) return;
+    if (!estaLogado || !meuId || !token) {
+      router.push('/login');
+      return;
+    }
+    if (!idAlvo) return;
 
     try {
       if (estaSeguindo) {
@@ -270,12 +276,6 @@ function Profile() {
             <div className={styles.profileHeader}>
               <div className={styles.avatarWrapper}>
                 <svg className={styles.xpRing} viewBox="0 0 100 100" aria-hidden="true">
-                  <circle
-                    className={styles.xpRingTrack}
-                    cx="50"
-                    cy="50"
-                    r={RING_RADIUS}
-                  />
                   <circle
                     className={styles.xpRingFill}
                     cx="50"
